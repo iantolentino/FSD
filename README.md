@@ -14,13 +14,15 @@ Double-click **`index.html`**. It opens in your browser, with no internet or ins
 
 ## Last Read
 
-Each topic's date is stored in its `.md` file, on the line `**Last Read:** MM/DD/YYYY`, so it is saved in Git with everything else.
+Each topic's date is stored in its `.md` file, on the line `**Last Read:** MM/DD/YYYY`, so it's saved in Git.
 
-To update it, change the date under a topic's button on the home page:
-- **Chrome or Edge:** the first time, click **Connect folder** and pick this folder. After that, changing a date writes it straight into the `.md` file. Then commit and push to save it on GitHub.
-- **Other browsers:** the date is kept in that browser only. You can also edit the line in the `.md` file by hand.
+To change a date and save it to GitHub automatically:
+1. Double-click **`start.bat`**. A small window opens and the reviewer opens in your browser at `http://127.0.0.1:8765`.
+2. Change the date under a topic's button on the home page.
+3. It's written into the `.md` file, the pages are rebuilt, and the change is committed and pushed. The card says "Saved … and pushed to GitHub".
+4. Close the `start.bat` window when you're done.
 
-Run `python build.py` afterwards so the pages show the new dates.
+If you open `index.html` directly or on GitHub Pages, a date you change is kept in that browser only.
 
 ## Topics
 
@@ -39,6 +41,7 @@ Topics still to write are listed on the home page under "Still missing".
 | `*.md` | The content. Edit these. |
 | `*.html` | The pages you read. Generated, so don't edit them by hand. |
 | `build.py` | Turns the `.md` files into the `.html` pages. |
+| `serve.py`, `start.bat` | Run the reviewer locally and auto-save Last Read to GitHub. |
 
 ## Updating the pages
 
