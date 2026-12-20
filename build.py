@@ -110,6 +110,29 @@ details[open] summary::before{transform:rotate(90deg)}
 @media (max-width:1000px){.layout{display:block}.toc{display:none}}
 @media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+.dots{display:flex;gap:8px}
+.mside{display:contents}
+.mbtn{display:none;align-items:center;justify-content:center;width:34px;height:34px;border:0;background:none;color:var(--muted);border-radius:8px;cursor:pointer;padding:0;text-decoration:none}
+.mbtn:hover,.mbtn[aria-expanded="true"]{background:var(--soft);color:var(--fg)}
+.mbtn svg{width:20px;height:20px}
+.scrim{display:none}
+@media (max-width:768px){
+.bar{display:grid;grid-template-columns:1fr auto 1fr;padding:0 6px;z-index:6}
+.mside{display:flex;align-items:center;gap:2px;grid-row:1}
+.mside.l{grid-column:1;justify-self:start}
+.mside.r{grid-column:3;justify-self:end}
+.dots{grid-column:2;grid-row:1}
+.mbtn{display:inline-flex}
+.bar nav{position:fixed;top:44px;right:0;bottom:0;width:min(280px,80vw);margin:0;padding:12px;display:flex;flex-direction:column;gap:2px;background:var(--paper);border-left:1px solid var(--line);font-size:15px;white-space:normal;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.bar nav a{margin:0;padding:10px 12px;border-radius:8px}
+.bar nav a[href="index.html"]{display:none}
+.bar nav a.here{background:var(--soft);color:var(--accent)}
+body.nav-open .bar nav{transform:none;visibility:visible}
+.layout .toc{display:block;position:fixed;top:44px;left:0;bottom:0;z-index:5;width:min(300px,85vw);max-height:none;background:var(--paper);transform:translateX(-100%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+body.toc-open .layout .toc{transform:none;visibility:visible}
+.scrim{position:fixed;inset:44px 0 0;z-index:4;background:rgba(0,0,0,.5)}
+body.nav-open .scrim,body.toc-open .scrim{display:block}
+}
 """
 
 PAGE = """<!DOCTYPE html>
@@ -124,12 +147,13 @@ PAGE = """<!DOCTYPE html>
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav>{nav}</nav></div>
+<div class="bar"><span class="mside l">{mleft}</span><span class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></span><nav id="topics">{nav}</nav><span class="mside r">{mright}</span></div><div class="scrim"></div>
 {content}
 </div>
 <script>{script}</script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script>{transition}</script>
+<script>{menu}</script>
 </body>
 </html>
 """
@@ -236,9 +260,45 @@ def nav(current):
     return "".join(out)
 
 
+ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
+ICON_BACK = ICON.format('<path d="M15 18l-6-6 6-6"/>')
+ICON_TOC = ICON.format('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>')
+ICON_MENU = ICON.format('<path d="M4 6h16M4 12h16M4 18h16"/>')
+
+
+def mobile_buttons(name):
+    """Phone-only top bar: back arrow + contents button (left), topics menu (right)."""
+    if name == "index.html":
+        return {"mleft": "", "mright": ""}
+    return {
+        "mleft": f'<a class="mbtn" href="index.html" aria-label="Back to home">{ICON_BACK}</a>'
+                 f'<button class="mbtn" data-open="toc" aria-label="Contents of this topic" aria-expanded="false">{ICON_TOC}</button>',
+        "mright": f'<button class="mbtn" data-open="nav" aria-label="Other topics" aria-controls="topics" aria-expanded="false">{ICON_MENU}</button>',
+    }
+
+
+MENU_SCRIPT = r"""
+(function(){
+  const btns=document.querySelectorAll('.mbtn[data-open]');
+  if(!btns.length) return;
+  const close=()=>{document.body.classList.remove('nav-open','toc-open');btns.forEach(b=>b.setAttribute('aria-expanded','false'));};
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const cls=b.dataset.open+'-open', was=document.body.classList.contains(cls);
+    close();
+    if(!was){document.body.classList.add(cls);b.setAttribute('aria-expanded','true');}
+  }));
+  document.querySelector('.scrim').addEventListener('click',close);
+  document.querySelectorAll('.toc a').forEach(a=>a.addEventListener('click',close));
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  matchMedia('(min-width:769px)').addEventListener('change',close);
+})();
+"""
+
+
 def write(name, title, content, script):
     (ROOT / name).write_text(
-        PAGE.format(title=title, css=CSS, nav=nav(name), content=content, script=script, transition=TRANSITION), encoding="utf-8"
+        PAGE.format(title=title, css=CSS, nav=nav(name), content=content, script=script, transition=TRANSITION,
+                    menu=MENU_SCRIPT, **mobile_buttons(name)), encoding="utf-8"
     )
     print("Built", name)
 
