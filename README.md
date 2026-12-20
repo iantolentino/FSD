@@ -48,7 +48,7 @@ No cloning needed. You install one file, `SKILLS.md`, and the AI reads the topic
 
 ### Claude Code: install as a skill command
 
-One command (works in Terminal on macOS, Linux and Windows):
+One command (macOS, Linux, or Git Bash on Windows):
 
 ```
 curl -fsSL --create-dirs -o ~/.claude/skills/fsd/SKILL.md https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
