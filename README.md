@@ -30,6 +30,7 @@ If you open `index.html` directly or on GitHub Pages, a date you change is kept 
 |-------|-------------|------|
 | Frontend + UI/UX | `FRONTEND.md` | `frontend.html` |
 | Backend (includes databases) | `BACKEND.md` | `backend.html` |
+| Security, privacy and compliance | `SECURITY.md` | `security.html` |
 | Testing | `TESTING.md` | `testing.html` |
 
 Topics still to write are listed on the home page under "Still missing".

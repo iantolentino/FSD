@@ -19,13 +19,14 @@ TOPICS = [
      "Public sites, login screens, forms, data screens, UI/UX design, accessibility, speed, SEO, browser security."),
     ("BACKEND.md", "backend.html", "be", "Backend",
      "APIs, business logic, databases (in depth), authentication, permissions, background jobs, server security."),
+    ("SECURITY.md", "security.html", "se", "Security, privacy and compliance",
+     "Threat modeling, secure development, team access, secrets, infrastructure, incident response, privacy, Philippine Data Privacy Act, GDPR."),
     ("TESTING.md", "testing.html", "te", "Testing",
      "Test strategy, unit, integration and end-to-end tests, test data, CI, accessibility, load and security testing."),
 ]
 
 # Full stack topics not written yet: (title, what it covers)
 MISSING = [
-    ("Security, privacy and compliance", "Threat modeling, OWASP ASVS, secure SDLC, secrets management, incident response, pen tests; GDPR, Philippine Data Privacy Act, cookie consent, data retention, audit logs, accessibility law."),
     ("DevOps, cloud and hosting", "Git workflow, CI/CD, Docker, environments (dev, staging, production), cloud basics (Vercel, AWS, Azure, GCP), domains, DNS, HTTPS, CDN, infrastructure as code, rollbacks, costs."),
     ("Monitoring and observability", "Logs, metrics, traces (OpenTelemetry), error tracking, uptime checks, alerts, dashboards."),
     ("System design and architecture", "Monolith vs microservices, caching, queues, scaling, load balancing, high availability, architecture decision records."),
@@ -96,7 +97,6 @@ details[open] summary::before{transform:rotate(90deg)}
 .card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
 .card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
-.connect{font-size:12px;color:var(--muted);margin-top:16px}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card .lastread-home{margin-top:10px;font-size:12px}
@@ -144,9 +144,6 @@ HOME_SCRIPT = """
 // Last Read: when the page is opened through serve.py (start.bat), changing a date saves it into the
 // topic's .md file, rebuilds the pages, commits and pushes to GitHub.
 const served=['127.0.0.1','localhost'].includes(location.hostname);
-const note=document.querySelector('.connect');
-note.textContent=served?'Changing a date saves it to GitHub automatically.'
-  :'Dates you change here are kept in this browser only. To save them to GitHub, open FSD on your computer with start.bat.';
 document.querySelectorAll('.lr input').forEach(inp=>{
   const md=inp.dataset.md, msg=inp.closest('.card').querySelector('.saved');
   const local=!served&&localStorage.getItem('fsd-lastread-'+md);
@@ -220,6 +217,8 @@ def build_doc(md_text, p):
 
 
 def nav(current):
+    if current == "index.html":
+        return ""
     items = [("index.html", "Home")] + [(page, title) for _, page, _, title, _ in TOPICS]
     out = []
     for href, label in items:
@@ -260,7 +259,6 @@ def main():
         '<p class="lead">Full Stack Development and AI/LLM development, based on current industry standards. '
         'Pick a topic to review.</p>'
         f'<div class="cards">{ready}</div>'
-        '<p class="connect"></p>'
         f'<h2>Still missing for full stack development ({len(MISSING)})</h2>'
         '<p class="lead">Topics to write next. Each one gets its own page in the same format.</p>'
         f'<div class="cards">{todo}</div></main>'
