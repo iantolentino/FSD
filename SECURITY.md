@@ -1,7 +1,5 @@
 # Security, privacy and compliance
 
-**Last Read:** 12/20/2026
-
 **Security** = keeping the whole system and its data safe from attackers and mistakes. **Privacy** = handling people's personal data fairly and only as they'd expect. **Compliance** = following the laws and standards that apply to you, and being able to prove it.
 This page covers security for the **whole system and team**. Security inside the code is on the Frontend and Backend pages.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

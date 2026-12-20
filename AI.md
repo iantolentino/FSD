@@ -1,7 +1,5 @@
 # AI / LLM development
 
-**Last Read:** not yet
-
 **AI / LLM development** = building features and products on top of large language models (Claude, GPT, Gemini, open models): chat, search over your own documents (RAG), extracting data, writing help, and agents that use tools.
 The model is one part of the system; most of the work is the code around it: prompts, data, tools, testing (evals), safety, cost and monitoring.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

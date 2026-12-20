@@ -1,7 +1,5 @@
 # Team and process
 
-**Last Read:** not yet
-
 **Team and process** = how developers work together to ship good software: planning work, writing tickets, reviewing code, documenting, communicating, estimating and improving. At big companies, how you work matters as much as what you code.
 Git, CI/CD and DORA metrics are on the DevOps page; incident response is on the Security page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

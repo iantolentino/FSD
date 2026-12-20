@@ -180,9 +180,14 @@ HOME_SCRIPT = ""
 
 
 def last_read(md):
-    """The '**Last Read:** MM/DD/YYYY' line from the .md file, or 'not yet'."""
-    m = re.search(r"^\*\*Last Read:\*\*\s*(\d{2}/\d{2}/\d{4})", (ROOT / md).read_text(encoding="utf-8"), re.M)
-    return m.group(1) if m else "not yet"
+    """The date for this topic from the table in LR.md, or 'not yet'."""
+    lr = ROOT / "LR.md"
+    if lr.exists():
+        for line in lr.read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 3 and cells[1].strip("`") == md and re.fullmatch(r"\d{2}/\d{2}/\d{4}", cells[2]):
+                return cells[2]
+    return "not yet"
 
 
 def slug(text):

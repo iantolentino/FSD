@@ -1,7 +1,5 @@
 # Backend
 
-**Last Read:** 12/20/2026
-
 **Backend** = everything that runs on the server: it receives requests, applies the rules, stores data, and sends answers back to the frontend.
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.

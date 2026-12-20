@@ -1,7 +1,5 @@
 # Programming fundamentals
 
-**Last Read:** not yet
-
 **Programming fundamentals** = the skills under every other page: writing clean, readable code, structuring it well, choosing the right data structures and algorithms, and knowing your language deeply. Big companies test these in interviews and expect them in every pull request.
 Team rules for code review are on the Team page; testing is on the Testing page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

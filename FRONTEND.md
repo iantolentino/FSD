@@ -1,7 +1,5 @@
 # Frontend + UI/UX
 
-**Last Read:** 12/20/2026
-
 **Frontend** = everything the user sees and touches in the browser. **UI/UX** = deciding what it looks like (UI) and making it easy and pleasant to use (UX).
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.
