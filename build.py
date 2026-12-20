@@ -102,7 +102,7 @@ details[open] summary::before{transform:rotate(90deg)}
 .card.topic:hover{border-color:var(--accent)}
 .card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
 .card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
-.card .lr{margin:14px 0 0;font-size:12px;color:var(--muted)}
+.card .cardfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}.card .cardfoot .open{margin:0}.card .lr{font-size:12px;color:var(--muted);text-align:right}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card .lastread-home{margin-top:10px;font-size:12px}
@@ -305,8 +305,8 @@ def main():
 
     ready = "".join(
         f'<div class="card topic"><h3>{title}</h3><p>{html.escape(desc)}</p>'
-        f'<a class="open" href="{page}">Open {title} →</a>'
-        f'<p class="lr">Last read: {last_read(md)}</p>'
+        f'<div class="cardfoot"><a class="open" href="{page}" aria-label="Read {title}">Read →</a>'
+        f'<span class="lr">Last read: {last_read(md)}</span></div>'
         '</div>'
         for md, page, p, title, desc in TOPICS
     )
