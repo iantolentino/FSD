@@ -18,21 +18,21 @@ TOPICS = [
     ("FRONTEND.md", "frontend.html", "fe", "Frontend + UI/UX",
      "Public sites, login screens, forms, data screens, UI/UX design, accessibility, speed, SEO, browser security."),
     ("BACKEND.md", "backend.html", "be", "Backend",
-     "APIs, business logic, databases (in depth), authentication, permissions, background jobs, server security."),
+     "APIs, business logic, databases (in depth), authentication, permissions, payments and integrations, background jobs, server security."),
     ("SECURITY.md", "security.html", "se", "Security, privacy and compliance",
      "Threat modeling, secure development, team access, secrets, infrastructure, incident response, privacy, Philippine Data Privacy Act, GDPR."),
     ("TESTING.md", "testing.html", "te", "Testing",
      "Test strategy, unit, integration and end-to-end tests, test data, CI, accessibility, load and security testing."),
+    ("DEVOPS.md", "devops.html", "do", "DevOps, cloud and hosting",
+     "Git workflow, CI/CD, Docker, environments, releases and rollbacks, hosting choices, cloud basics, DNS, HTTPS, CDN, costs."),
 ]
 
 # Full stack topics not written yet: (title, what it covers)
 MISSING = [
-    ("DevOps, cloud and hosting", "Git workflow, CI/CD, Docker, environments (dev, staging, production), cloud basics (Vercel, AWS, Azure, GCP), domains, DNS, HTTPS, CDN, infrastructure as code, rollbacks, costs."),
     ("Monitoring and observability", "Logs, metrics, traces (OpenTelemetry), error tracking, uptime checks, alerts, dashboards."),
     ("System design and architecture", "Monolith vs microservices, caching, queues, scaling, load balancing, high availability, architecture decision records."),
     ("AI / LLM development", "Calling LLM APIs, prompt design, structured output, tool use, RAG, agents, MCP, evals, AI security and cost control."),
     ("Web fundamentals", "How the web works: HTTP, DNS, browsers, cookies, CORS, caching headers, WebSockets."),
-    ("Payments and integrations", "Stripe/PayMongo, webhooks, email/SMS services, OAuth with third parties, file storage."),
     ("Mobile and cross-platform", "Responsive web vs PWA vs native, React Native/Flutter basics, app store release."),
     ("Team and process", "Agile/Scrum, tickets, code reviews, documentation, estimating, working with designers and product owners."),
 ]
@@ -115,6 +115,8 @@ PAGE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
+<meta name="theme-color" content="#1c1c1e">
 <style>{css}</style>
 </head>
 <body>

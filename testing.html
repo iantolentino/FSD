@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Testing — FSD</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
+<meta name="theme-color" content="#1c1c1e">
 <style>
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
 *{box-sizing:border-box}
@@ -78,7 +80,7 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="security.html">Security, privacy and compliance</a><a href="testing.html" class="here">Testing</a></nav></div>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="security.html">Security, privacy and compliance</a><a href="testing.html" class="here">Testing</a><a href="devops.html">DevOps, cloud and hosting</a></nav></div>
 <div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What testing covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Strategy</a></li><li class="l3"><a href="#3b">B. Static checks</a></li><li class="l3"><a href="#3c">C. Unit tests</a></li><li class="l3"><a href="#3d">D. Integration tests</a></li><li class="l3"><a href="#3e">E. End-to-end tests</a></li><li class="l3"><a href="#3f">F. Non-functional tests</a></li><li class="l3"><a href="#3g">G. Test data</a></li><li class="l3"><a href="#3h">H. CI and test process</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-permission-tests">Permission tests</a></li><li class="l3"><a href="#4-input-and-login-tests">Input and login tests</a></li><li class="l3"><a href="#4-automated-security-scanning">Automated security scanning</a></li><li class="l3"><a href="#4-test-environment-safety">Test environment safety</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="te">Testing</h1>
 <p><strong>Testing</strong> = automatically checking that your app does what it should, so you can change code without breaking things.
 Read each section, then test yourself with the review questions.

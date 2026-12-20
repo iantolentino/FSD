@@ -18,7 +18,7 @@ Sources and what's new are at the bottom.
 | Authentication | Who you are: login, sessions, tokens, passwords, passkeys, MFA |
 | Authorization | What you're allowed to do: roles, ownership, permissions |
 | Background work | Emails, reports, scheduled jobs, queues |
-| Integrations | Payments, email services, AI APIs, webhooks from other services |
+| Payments and integrations | Payment providers, checkout, refunds, webhooks, email/SMS, OAuth with other services, file storage, AI APIs |
 | Operations | Logging, monitoring, configuration, deployment, scaling |
 
 ---
@@ -42,7 +42,7 @@ The "Where to read" column tells you which section below explains how to do that
 | 10. Features | Build each feature: route → service → repository | Feature works with real data | Code structure (Section 3B), Business logic and background work (Section 3D) |
 | 11. Errors and logging | One standard error format; structured logs | Every error returns the standard format | Errors and logging (Section 3E) |
 | 12. Background jobs | Move slow work (emails, reports) to a queue | Jobs retry safely on failure | Business logic and background work (Section 3D) |
-| 13. Integrations | Payments, email, AI, webhooks | Integrations tested in their test mode | Business logic and background work (Section 3D), Security: Outside code and services (Section 4) |
+| 13. Payments and integrations | Payments, email, file storage, AI, webhooks | Each integration tested end to end in its test mode | Payments and integrations (Section 3I), Security: Outside code and services (Section 4) |
 | 14. Tests | Unit, integration, and permission tests | Tests pass in CI | Testing (Section 3H) |
 | 15. Performance check | Fix slow queries, add indexes and caching, load test | Key endpoints answer fast under load | Performance (Section 3G) |
 | 16. API docs | Publish the OpenAPI docs | Docs match the real API | API design (Section 3A) |
@@ -127,8 +127,6 @@ The "Where to read" column tells you which section below explains how to do that
 - All rules that matter (prices, totals, permissions, limits) are calculated on the server — never trust numbers from the frontend.
 - Slow work (emails, file processing, reports, AI calls) goes to a background queue.
 - Background jobs can safely run twice (idempotent) and retry with increasing delay.
-- Calls to outside services have timeouts and retries; the app still works (or fails clearly) if they are down.
-- Webhooks you receive are verified (signature check) and processed only once.
 
 ### E. Errors and logging
 - All errors use **one standard format** — RFC 9457 "Problem Details" (`type`, `title`, `status`, `detail`).
@@ -160,6 +158,51 @@ The "Where to read" column tells you which section below explains how to do that
 - Tests for errors and edge cases: bad input, missing data, duplicates, very large input.
 - Contract tests or schema checks so the API matches the OpenAPI spec.
 - Nothing gets merged if tests fail.
+
+### I. Payments and integrations
+**Working with any outside service**
+- Wrap each service in one module (`payments.service.ts`, `email.service.ts`) so the rest of the code doesn't depend on the vendor directly — easier to test and to switch.
+- Every call has a **timeout** and retries with increasing delay; the app still works, or fails clearly, when the service is down.
+- Use the vendor's **test mode / sandbox** in development and staging; live keys only in production.
+- Store the outside service's IDs (customer ID, payment ID) in your database so you can match records later.
+- Watch rate limits and quotas; queue bulk work instead of sending it all at once.
+- Read the vendor's changelog — APIs change and old versions get switched off.
+
+**Webhooks (events sent to you by other services)**
+- **Verify the signature** of every webhook before trusting it.
+- Respond fast (200 OK), then do the work in a background job.
+- Webhooks can arrive **twice or out of order** — store the event ID and skip ones already processed.
+- Don't trust the webhook body alone for important things: fetch the latest state from the vendor's API (e.g., confirm a payment really succeeded).
+
+**Payments**
+- Use a payment provider — **Stripe** internationally, **PayMongo** or **Xendit** in the Philippines (cards, GCash, Maya, bank transfers).
+- Use **hosted checkout or the provider's payment form** so card numbers never touch your servers (keeps you out of most PCI DSS work — see the Security page).
+- The **server decides the price**: create the payment from your own product data, never from an amount sent by the browser.
+- Send an **idempotency key** with every payment request so a retry never charges twice.
+- Mark an order paid only after the **webhook confirms** payment — not when the user returns to your success page.
+- Handle every state: pending, succeeded, failed, refunded, partially refunded, disputed (chargeback).
+- Store money as integers in the smallest unit (centavos/cents) with the currency code.
+- Subscriptions: let the provider handle billing cycles, retries for failed cards and customer billing portals.
+- Send receipts and keep an audit trail of every payment event.
+- Reconcile regularly: your records must match the provider's payouts.
+
+**Email and SMS**
+- Use a sending service (Resend, Postmark, SendGrid, Amazon SES; Semaphore or Twilio for SMS in the Philippines) — never send directly from your server.
+- Send in a background job; retry on failure.
+- Separate transactional email (receipts, password resets) from marketing email; marketing needs consent and an unsubscribe link.
+- Set up SPF, DKIM and DMARC for your domain (see the DevOps page).
+
+**Sign in with other services (OAuth)**
+- Use a proven library or auth provider; never handle the OAuth steps by hand.
+- Ask only for the permissions (scopes) you need.
+- Check the `state` parameter (and use PKCE) to block fake login callbacks.
+- Store other services' access tokens encrypted; refresh them before they expire.
+
+**File uploads and storage**
+- Store files in object storage (S3, Cloudflare R2, Supabase Storage), not on the app server or in the database.
+- Upload directly from the browser using **short-lived signed URLs**; your server only approves the upload.
+- Files are private by default; share with expiring signed links.
+- Check type and size; resize images in the background.
 
 ---
 
@@ -246,6 +289,10 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>15. How do you find out why a query is slow?</summary>Run <code>EXPLAIN ANALYZE</code> and look for full table scans or missing indexes; check <code>pg_stat_statements</code> for the slowest queries.</details>
 <details><summary>16. Two ways to stop two users changing the same row at once?</summary>Lock the row (<code>SELECT ... FOR UPDATE</code>) or use a version number (optimistic locking).</details>
 <details><summary>17. Which pgvector index should you use by default?</summary>HNSW. Use IVFFlat only for very large, mostly static data when build time or memory matters.</details>
+<details><summary>18. When should an order be marked as paid?</summary>Only after the payment provider's webhook confirms it — not when the user lands on the success page.</details>
+<details><summary>19. Why must you handle the same webhook arriving twice?</summary>Providers retry deliveries, so events can repeat or arrive out of order. Store the event ID and skip duplicates.</details>
+<details><summary>20. How do you keep card numbers off your servers?</summary>Use the provider's hosted checkout or payment form (Stripe, PayMongo), so card data goes straight to them.</details>
+<details><summary>21. How should large file uploads work?</summary>The server creates a short-lived signed URL; the browser uploads straight to object storage.</details>
 
 ---
 
