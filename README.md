@@ -44,36 +44,17 @@ Every topic file has the same five parts, which the AI uses in this order:
 
 ## Install
 
-No cloning needed. You install one file, `SKILLS.md`, and the AI reads the topic files from this GitHub repo when a task needs them, so you always get the latest standards.
-
-### Claude Code: install as a skill command
-
-One command (macOS, Linux, or Git Bash on Windows):
+No commands to run. Send this message to Claude Code, Cursor, Copilot, Codex or any AI assistant:
 
 ```
-curl -fsSL --create-dirs -o ~/.claude/skills/fsd/SKILL.md https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
+Install the FSD skill from https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
 ```
 
-Or just tell Claude Code: *"Install the skill from https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md as fsd."*
+The AI saves it where it keeps skills or project instructions. For example, Claude Code saves it as the `/fsd` skill, and Cursor saves it as a rule. If the AI can't save files (a plain chat), it reads the skill and follows it for the rest of the conversation.
 
-**Use it:**
-- Type **`/fsd`** in Claude Code to start it, or `/fsd audit`, `/fsd audit security`, `/fsd plan login page`, `/fsd review`.
-- Claude also uses it on its own for full stack work.
-- To update to the newest version, run the install command again.
+The AI reads the topic files from GitHub only when a task needs them, so you always get the latest standards. To update, send the same message again.
 
-### Cursor, GitHub Copilot, Codex and other assistants
-
-Save `SKILLS.md` as your assistant's instructions file: `.cursor/rules/fsd.mdc` (Cursor), `.github/copilot-instructions.md` (Copilot) or `AGENTS.md` (Codex and others). For example:
-
-```
-curl -fsSL -o AGENTS.md https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
-```
-
-If you already have that file, add the contents of `SKILLS.md` to it instead of replacing it.
-
-### Any chat assistant
-
-Paste the contents of [SKILLS.md](SKILLS.md) into the chat. The assistant will read the topic files from GitHub, or you can paste the ones the task needs.
+**Use it:** type `/fsd` in Claude Code, or just say the commands below, such as `audit`, `audit security`, `plan login page` or `review`. The AI also uses the skill on its own for full stack work.
 
 ---
 
