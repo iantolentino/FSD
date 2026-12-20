@@ -17,6 +17,8 @@ Read each section, then test yourself with the review questions. Sources and wha
 | Communication | Status updates, writing clearly, async work, meetings, asking for help |
 | Quality habits | Definition of done, tech debt, coding standards, pair programming |
 | Using AI in the team | AI coding assistants, reviewing AI-written code, team rules |
+| Requirements and product | Understanding problems, MVPs, success metrics, build vs buy |
+| Ethics | ACM Code of Ethics, honesty, no dark patterns |
 | Growing as a developer | Feedback, mentoring, career levels, learning |
 
 ---
@@ -121,14 +123,36 @@ The "Where to read" column tells you which section below explains how to do that
 - Follow company rules: never paste secrets, customer data or confidential code into tools that aren't approved.
 - Write project instructions (e.g., `CLAUDE.md`, coding guidelines) so AI tools follow team standards.
 
-### I. Growing as a developer
-- Ask for and give **feedback** regularly; be specific and kind.
-- Learn the **career levels** (junior → mid → senior → staff): seniors are measured by impact, ownership and helping others, not just code.
-- Take ownership: see work through to production and follow up on problems.
-- Mentor others and teach what you learn (writing it down counts).
-- Keep a "brag document": what you shipped and its impact — useful for reviews and promotions.
-- Read code from good open-source projects; keep learning steadily (like this book).
+### I. Requirements and product thinking
+- Understand the **problem before the solution**: who has it, how often, what it costs them, how they solve it today.
+- Talk to users or watch them use the product; read support tickets and analytics.
+- Turn requests into requirements: what must happen (functional) and how well (speed, security, accessibility, cost).
+- Ask "what's the smallest thing we can ship to learn if this works?" (MVP).
+- Define a **success metric** before building, and check it after launch.
+- Say no or "not now" with reasons; every feature has a maintenance cost.
+- **Build vs buy:** buy or use a service (auth, payments, email, search, monitoring) when it isn't your product's core; build when it's what makes you different. Compare total cost: build time, maintenance, on-call, security, vendor price and lock-in.
 
+### J. Professional ethics
+- Follow the spirit of the **ACM Code of Ethics**: avoid harm, be honest, respect privacy, be fair and don't discriminate, and do quality work.
+- Say clearly when something is unsafe, illegal or misleading — and escalate if needed.
+- No dark patterns: no tricking users into sign-ups, purchases or sharing data; cancelling is as easy as joining.
+- Be honest about estimates, risks, mistakes and what you don't know.
+- Respect licenses, other people's code and credit.
+- Protect user data as if it were your own; access only what the task needs.
+
+### K. Growing to senior and beyond
+- Learn the **career levels** (junior → mid → senior → staff → principal). Big-company frameworks (Dropbox, GitLab, Google, Meta) promote on **demonstrated** behavior, not knowledge alone.
+- **Junior:** completes well-defined tasks with guidance. **Mid:** owns features end to end. **Senior:** owns a whole area or project, makes sound technical decisions and trade-offs, unblocks and mentors others, and anticipates problems. **Staff+:** sets direction across teams, solves problems that span the organization, multiplies others' impact.
+- What seniors are measured on:
+  - **Scope and impact:** results the business can see, not just tickets closed.
+  - **Ownership:** sees work through to production, monitors it, fixes what breaks, follows up.
+  - **Technical judgment:** picks the simplest design that works, explains trade-offs, writes it down (design docs, ADRs).
+  - **Influence:** good reviews, clear writing, mentoring, improving how the team works.
+  - **Reliability:** delivers what was promised, raises risks early.
+- Ask for and give **feedback** regularly; be specific and kind.
+- Keep a **brag document**: what you shipped, the impact, decisions you led, people you helped — for reviews and promotions.
+- Mentor others and teach what you learn (writing it down counts).
+- Practice deliberately: build real projects, run an FSD audit on them, fix the findings, write down decisions.
 ---
 
 ## 4. Security checks
@@ -157,6 +181,9 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>10. How should tech debt be handled?</summary>Track it as tickets, explain its cost, and spend regular time on it each sprint.</details>
 <details><summary>11. What makes a retrospective useful?</summary>Honest, blameless discussion that ends with 1–2 concrete actions, checked next time.</details>
 <details><summary>12. What do seniors get measured on beyond code?</summary>Impact, ownership, good decisions, and helping others grow.</details>
+<details><summary>13. When should you buy instead of build?</summary>When it isn't your product's core (auth, payments, email, monitoring). Compare total cost: build, maintenance, on-call, security, price, lock-in.</details>
+<details><summary>14. What is a dark pattern?</summary>A design that tricks users into things they didn't mean to do — hidden costs, pre-ticked boxes, hard-to-cancel subscriptions. Never use them.</details>
+<details><summary>15. What separates a senior from a mid-level developer?</summary>Seniors own a whole area, make and explain sound trade-offs, anticipate problems, and help others grow — shown in real work, not just knowledge.</details>
 
 ---
 

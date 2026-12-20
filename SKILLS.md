@@ -23,6 +23,9 @@ Read the topic files that match the work before you start. Each one has the same
 | AI / LLM development | [AI.md](https://raw.githubusercontent.com/iantolentino/FSD/main/AI.md) | Prompts, model calls, RAG, tools, agents, MCP, evals |
 | Mobile and cross-platform | [MOBILE.md](https://raw.githubusercontent.com/iantolentino/FSD/main/MOBILE.md) | iOS, Android, React Native/Expo, Flutter, app stores |
 | Team and process | [TEAM.md](https://raw.githubusercontent.com/iantolentino/FSD/main/TEAM.md) | Tickets, pull requests, code review, docs, estimates |
+| Computer and network foundations | [FOUNDATIONS.md](https://raw.githubusercontent.com/iantolentino/FSD/main/FOUNDATIONS.md) | Concurrency, memory, networking, servers, command line, encoding, metrics |
+| Maintenance and legacy code | [MAINTENANCE.md](https://raw.githubusercontent.com/iantolentino/FSD/main/MAINTENANCE.md) | Existing projects: upgrades, deprecations, data migrations, tech debt |
+| Glossary | [GLOSSARY.md](https://raw.githubusercontent.com/iantolentino/FSD/main/GLOSSARY.md) | Explaining any term in plain words |
 
 Fetch each file from its link above when you need it (they are plain Markdown on GitHub). If a copy of the file is in this skill's folder or the project, you may read that instead. Only read the topics the task needs.
 

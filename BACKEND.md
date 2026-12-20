@@ -19,6 +19,7 @@ Sources and what's new are at the bottom.
 | Authorization | What you're allowed to do: roles, ownership, permissions |
 | Background work | Emails, reports, scheduled jobs, queues |
 | Payments and integrations | Payment providers, checkout, refunds, webhooks, email/SMS, OAuth with other services, file storage, AI APIs |
+| Data and analytics | Reporting SQL, window functions, ETL, data warehouses, dashboards |
 | Operations | Logging, monitoring, configuration, deployment, scaling |
 
 ---
@@ -202,6 +203,15 @@ The full testing guide is on the Testing page. Backend-specific must-haves:
 - Files are private by default; share with expiring signed links.
 - Check type and size; resize images in the background.
 
+
+### J. Data and analytics
+- Keep **reporting separate from the app**: heavy reports on a read replica or a data warehouse, not the main database.
+- Learn **analytics SQL**: `GROUP BY`, `HAVING`, joins on large tables, **window functions** (`ROW_NUMBER`, `LAG`, running totals), CTEs (`WITH`).
+- **ETL / ELT:** copy data from the app, payment provider and analytics into one place (BigQuery, Snowflake, ClickHouse, or PostgreSQL for small setups), then transform it with versioned SQL (dbt).
+- Keep **events** (what happened) separate from **state** (what is now); events let you answer new questions later.
+- Define each metric once (what counts as an "active user"?) and document it.
+- Remove or mask personal data before it goes into analytics; follow retention rules.
+- Dashboards (Metabase, Looker Studio, Grafana) for business numbers; check numbers against the source regularly.
 ---
 
 ## 4. Security checks
@@ -292,6 +302,8 @@ The full testing guide is on the Testing page. Backend-specific must-haves:
 <details><summary>19. Why must you handle the same webhook arriving twice?</summary>Providers retry deliveries, so events can repeat or arrive out of order. Store the event ID and skip duplicates.</details>
 <details><summary>20. How do you keep card numbers off your servers?</summary>Use the provider's hosted checkout or payment form (Stripe, PayMongo), so card data goes straight to them.</details>
 <details><summary>21. How should large file uploads work?</summary>The server creates a short-lived signed URL; the browser uploads straight to object storage.</details>
+<details><summary>22. Why shouldn't heavy reports run on the main database?</summary>They slow down the app for users. Run them on a read replica or a data warehouse.</details>
+<details><summary>23. What does a window function let you do?</summary>Calculate across related rows without grouping them away — rankings, previous values (LAG), running totals.</details>
 
 ---
 

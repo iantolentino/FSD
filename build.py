@@ -35,6 +35,12 @@ TOPICS = [
      "Web vs PWA vs React Native/Expo vs Flutter vs native, mobile UI, offline data, permissions, performance, store release, mobile security."),
     ("TEAM.md", "team.html", "tm", "Team and process",
      "Agile, tickets and user stories, estimating, code review, documentation, communication, quality habits, AI in the team, growing as a developer."),
+    ("FOUNDATIONS.md", "foundations.html", "fo", "Computer and network foundations",
+     "Operating systems, processes and threads, concurrency, memory, TCP/IP and TLS, Linux command line, encoding, statistics for developers."),
+    ("MAINTENANCE.md", "maintenance.html", "ma", "Maintenance and legacy code",
+     "Learning a codebase, safe changes, upgrades, deprecation, zero-downtime data migrations, rewrites, technical debt, ownership."),
+    ("GLOSSARY.md", "glossary.html", "gl", "Glossary",
+     "Every important term in FSD with a one-line plain meaning and the page that explains it."),
 ]
 
 # Full stack topics not written yet: (title, what it covers)
@@ -252,7 +258,7 @@ def build_doc(md_text, p):
 def nav(current):
     if current == "index.html":
         return ""
-    short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps", "fundamentals.html": "Fundamentals",
+    short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps", "fundamentals.html": "Fundamentals", "foundations.html": "Foundations", "maintenance.html": "Maintenance",
              "system.html": "System design", "ai.html": "AI / LLM", "mobile.html": "Mobile", "team.html": "Team"}
     items = [("index.html", "Home")] + [(page, short.get(page, title)) for _, page, _, title, _ in TOPICS]
     out = []

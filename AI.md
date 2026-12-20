@@ -17,6 +17,7 @@ Read each section, then test yourself with the review questions. Sources and wha
 | Tools and agents | Tool calling, agent loops, MCP (Model Context Protocol), human approval |
 | Evals | Test sets, scoring, LLM-as-judge, regression checks |
 | Production | Cost, speed, monitoring, fallbacks, privacy |
+| Responsible AI | Fairness, transparency, human oversight, EU AI Act, NIST AI RMF |
 | AI security | Prompt injection, data leaks, unsafe output, excessive agent power |
 
 ---
@@ -120,6 +121,15 @@ The "Where to read" column tells you which section below explains how to do that
 - Collect user feedback (thumbs up/down) and review bad answers regularly.
 - Tell users when they're talking to AI and that answers can be wrong.
 
+
+### H. Responsible AI
+- **Fairness:** test outputs across different groups (names, languages, regions); watch for bias in hiring, lending, health or ratings.
+- **Transparency:** tell users they're using AI, what it's for, and that it can be wrong; label AI-generated content where expected.
+- **Human oversight:** a person reviews high-stakes decisions (money, health, jobs, legal); users can appeal or reach a human.
+- **Privacy:** don't send personal data to models unless needed and allowed; know the provider's retention and training terms.
+- **Safety:** block harmful requests your feature shouldn't handle; test misuse cases in evals.
+- **Accountability:** log which model and prompt version produced each important output.
+- **Rules:** the **EU AI Act** applies in stages (prohibited practices since Feb 2025, general-purpose AI rules since Aug 2025, high-risk system rules later) — check if your feature is "high-risk". **NIST AI Risk Management Framework** is a widely used voluntary guide.
 ---
 
 ## 4. Security checks
@@ -176,6 +186,8 @@ Based on the **OWASP Top 10 for LLM Applications 2025**.
 <details><summary>13. Name two ways to cut LLM cost.</summary>Smaller models where they pass evals, prompt caching, batch APIs, shorter prompts and fewer chunks, per-user limits.</details>
 <details><summary>14. How do you keep RAG from leaking documents?</summary>Filter by the user's permissions before retrieval, and separate or strictly filter data per customer.</details>
 <details><summary>15. When should you fine-tune instead of prompting or RAG?</summary>Only when prompting can't give a consistent style, format or narrow skill, you have many good examples, and evals show it helps. For knowledge, use RAG.</details>
+<details><summary>16. What does human oversight mean for AI features?</summary>A person reviews high-stakes outputs (money, health, jobs, legal), and users can appeal or reach a human.</details>
+<details><summary>17. Name two widely used AI governance references.</summary>The EU AI Act (law, in force in stages) and the NIST AI Risk Management Framework (voluntary guide).</details>
 
 ---
 

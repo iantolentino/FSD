@@ -1,8 +1,8 @@
 # FSD — Full Stack Development skill for AI
 
-FSD is a skill you give to an AI coding assistant (Claude Code, Cursor, GitHub Copilot, Codex and others). Once it's installed, the AI builds, reviews and **audits** your projects to big-company standards across 10 topics of full stack and AI/LLM development, and asks you before changing anything.
+FSD is a skill you give to an AI coding assistant (Claude Code, Cursor, GitHub Copilot, Codex and others). Once it's installed, the AI builds, reviews and **audits** your projects to big-company standards across 12 topics of full stack and AI/LLM development, and asks you before changing anything.
 
-The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 10 topic files in this repo, based on current sources such as OWASP, WCAG 2.2, NIST, Google Core Web Vitals, DORA and the National Privacy Commission.
+The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 12 topic files in this repo, based on current sources such as OWASP, WCAG 2.2, NIST, Google Core Web Vitals, DORA and the National Privacy Commission.
 
 ---
 
@@ -10,7 +10,7 @@ The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 10 topic f
 
 | The AI gets | What it means in practice |
 |-------------|---------------------------|
-| **10 sets of standards** | Fundamentals, frontend + UI/UX, backend, security and privacy, testing, DevOps, system design, AI/LLM, mobile, and team process |
+| **12 sets of standards + a glossary** | Fundamentals, computer and network foundations, frontend + UI/UX, backend, security and privacy, testing, DevOps, system design, AI/LLM, mobile, team process, and maintenance |
 | **A build order for each topic** | The AI plans features step by step (design → tests → security → launch) instead of jumping straight to code |
 | **Complete best-practice lists** | Clean code, accessibility, API design, database design, payments, CI/CD, RAG, agents and more |
 | **Security checks for each topic** | Based on the OWASP Top 10, the OWASP API, LLM and Mobile lists, and ASVS. The AI checks them before calling work done |
@@ -18,7 +18,7 @@ The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 10 topic f
 | **An audit command** | It finds critical problems and missing parts in a project, explains them, and asks you which ones to fix |
 | **Safety rules** | It never weakens security to make something work, and asks before deleting, rewriting large parts, or adding big dependencies |
 
-### The 10 topics
+### The 12 topics + glossary
 
 | Topic | File | The AI uses it for |
 |-------|------|--------------------|
@@ -32,6 +32,9 @@ The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 10 topic f
 | AI / LLM development | [AI.md](AI.md) | Prompts, model calls, RAG, tools, agents, MCP, evals |
 | Mobile and cross-platform | [MOBILE.md](MOBILE.md) | React Native/Expo, Flutter, native, app store release |
 | Team and process | [TEAM.md](TEAM.md) | Tickets, pull requests, code review, docs, estimates |
+| Computer and network foundations | [FOUNDATIONS.md](FOUNDATIONS.md) | Concurrency, memory, networking, command line, encoding, statistics |
+| Maintenance and legacy code | [MAINTENANCE.md](MAINTENANCE.md) | Upgrades, deprecations, data migrations, tech debt in existing projects |
+| Glossary | [GLOSSARY.md](GLOSSARY.md) | Plain meanings of every term |
 
 Every topic file has the same five parts, which the AI uses in this order:
 1. **What it covers**
