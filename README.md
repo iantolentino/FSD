@@ -44,44 +44,44 @@ Every topic file has the same five parts, which the AI uses in this order:
 
 ## Install
 
-### Claude Code
+No cloning needed. You install one file, `SKILLS.md`, and the AI reads the topic files from this GitHub repo when a task needs them, so you always get the latest standards.
 
-Skills live in a folder that has a `SKILL.md` in it. Put the topic files in the same folder so the skill can read them.
+### Claude Code: install as a skill command
 
-**For one project** (run in your project folder):
-
-```powershell
-git clone https://github.com/iantolentino/FSD.git $env:TEMP\fsd
-```
+**For all your projects** (PowerShell):
 
 ```powershell
-New-Item -ItemType Directory -Force .claude\skills\fsd-full-stack
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\fsd" | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile "$HOME\.claude\skills\fsd\SKILL.md"
 ```
 
-```powershell
-Copy-Item $env:TEMP\fsd\SKILLS.md .claude\skills\fsd-full-stack\SKILL.md; Copy-Item $env:TEMP\fsd\*.md .claude\skills\fsd-full-stack\ -Exclude README.md,SKILLS.md
+**For all your projects** (macOS / Linux):
+
+```bash
+mkdir -p ~/.claude/skills/fsd && curl -fsSL https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -o ~/.claude/skills/fsd/SKILL.md
 ```
 
-**For all your projects:** use `$HOME\.claude\skills\fsd-full-stack` instead of `.claude\skills\fsd-full-stack`.
+**For one project only:** use `.claude\skills\fsd` (or `.claude/skills/fsd`) in the project folder instead of the home folder.
 
-Claude Code then uses the skill on its own for full stack work. You can also ask for it by name: *"use the fsd-full-stack skill"*.
+**Use it:**
+- Type **`/fsd`** in Claude Code to start it, or `/fsd audit`, `/fsd audit security`, `/fsd plan login page`, `/fsd review`.
+- Claude also uses it on its own for full stack work.
+- To update to the newest version, run the install command again.
 
 ### Cursor, GitHub Copilot, Codex and other assistants
 
-Add the contents of `SKILLS.md` to the file your assistant reads for project instructions:
+Download `SKILLS.md` into the file your assistant reads for project instructions:
 
-| Assistant | File |
-|-----------|------|
-| Cursor | `.cursor/rules/fsd.mdc` |
-| GitHub Copilot | `.github/copilot-instructions.md` |
-| Codex and other agents | `AGENTS.md` |
-| Claude Code (without the skill folder) | `CLAUDE.md` |
+| Assistant | Command (run in your project folder) |
+|-----------|--------------------------------------|
+| Cursor | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile .cursor\rules\fsd.mdc` |
+| GitHub Copilot | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile .github\copilot-instructions.md` |
+| Codex and other agents | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile AGENTS.md` |
 
-If the topic files aren't in the project, the skill tells the AI to read them from this GitHub repo.
+Make the folder first if it doesn't exist (`New-Item -ItemType Directory -Force .cursor\rules`). If you already have one of these files, add the contents of `SKILLS.md` to it instead of replacing it.
 
 ### Any chat assistant
 
-Paste `SKILLS.md` into the chat, then attach or paste the topic files the task needs.
+Paste the contents of [SKILLS.md](SKILLS.md) into the chat. The assistant will read the topic files from GitHub, or you can paste the ones the task needs.
 
 ---
 
@@ -134,7 +134,7 @@ Reviews your current changes like a senior reviewer, using the code review rules
 
 The same standards are a study book you can read in the browser.
 
-- Open **`index.html`** for a home page with a card for each topic. Each topic page has a menu on the left, links that jump between sections, and review questions that reveal their answers when you click.
+- Read it online at **https://daily-fsd.vercel.app**, or run `python build.py` and open **`index.html`** for a home page with a card for each topic. Each topic page has a menu on the left, links that jump between sections, and review questions that reveal their answers when you click.
 - **Last Read:** run **`start.bat`** and change a topic's date on the home page. The date is saved into the topic's `.md` file, committed and pushed to GitHub. If you open the pages directly or on GitHub Pages, the date stays in that browser only.
 
 ## Maintaining FSD

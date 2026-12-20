@@ -1,5 +1,5 @@
 ---
-name: fsd-full-stack
+name: fsd
 description: Build and audit full stack and AI/LLM software to big-company standards (programming fundamentals, frontend, backend, security and privacy, testing, DevOps, system design, AI, mobile, team process). Use when writing, reviewing or planning any web, API, mobile or LLM feature, or when the user says "audit".
 ---
 
@@ -13,18 +13,18 @@ Read the topic files that match the work before you start. Each one has the same
 
 | Topic | File | Read it when the work touches |
 |-------|------|-------------------------------|
-| Programming fundamentals | [FUNDAMENTALS.md](FUNDAMENTALS.md) | Every code change: clean code, structure, data structures, language skills, debugging |
-| Frontend + UI/UX | [FRONTEND.md](FRONTEND.md) | Pages, components, forms, login screens, design, accessibility, SEO, browser security |
-| Backend | [BACKEND.md](BACKEND.md) | APIs, database, auth, permissions, jobs, payments, integrations, file uploads |
-| Security, privacy and compliance | [SECURITY.md](SECURITY.md) | Personal data, secrets, access, infrastructure, incidents, Data Privacy Act / GDPR |
-| Testing | [TESTING.md](TESTING.md) | Any code change (tests are part of done), CI, test data |
-| DevOps, cloud and hosting | [DEVOPS.md](DEVOPS.md) | Git, CI/CD, Docker, environments, deploys, hosting, DNS, monitoring |
-| System design and architecture | [SYSTEM.md](SYSTEM.md) | New systems, new services, scaling, queues, caching, big design decisions |
-| AI / LLM development | [AI.md](AI.md) | Prompts, model calls, RAG, tools, agents, MCP, evals |
-| Mobile and cross-platform | [MOBILE.md](MOBILE.md) | iOS, Android, React Native/Expo, Flutter, app stores |
-| Team and process | [TEAM.md](TEAM.md) | Tickets, pull requests, code review, docs, estimates |
+| Programming fundamentals | [FUNDAMENTALS.md](https://raw.githubusercontent.com/iantolentino/FSD/main/FUNDAMENTALS.md) | Every code change: clean code, structure, data structures, language skills, debugging |
+| Frontend + UI/UX | [FRONTEND.md](https://raw.githubusercontent.com/iantolentino/FSD/main/FRONTEND.md) | Pages, components, forms, login screens, design, accessibility, SEO, browser security |
+| Backend | [BACKEND.md](https://raw.githubusercontent.com/iantolentino/FSD/main/BACKEND.md) | APIs, database, auth, permissions, jobs, payments, integrations, file uploads |
+| Security, privacy and compliance | [SECURITY.md](https://raw.githubusercontent.com/iantolentino/FSD/main/SECURITY.md) | Personal data, secrets, access, infrastructure, incidents, Data Privacy Act / GDPR |
+| Testing | [TESTING.md](https://raw.githubusercontent.com/iantolentino/FSD/main/TESTING.md) | Any code change (tests are part of done), CI, test data |
+| DevOps, cloud and hosting | [DEVOPS.md](https://raw.githubusercontent.com/iantolentino/FSD/main/DEVOPS.md) | Git, CI/CD, Docker, environments, deploys, hosting, DNS, monitoring |
+| System design and architecture | [SYSTEM.md](https://raw.githubusercontent.com/iantolentino/FSD/main/SYSTEM.md) | New systems, new services, scaling, queues, caching, big design decisions |
+| AI / LLM development | [AI.md](https://raw.githubusercontent.com/iantolentino/FSD/main/AI.md) | Prompts, model calls, RAG, tools, agents, MCP, evals |
+| Mobile and cross-platform | [MOBILE.md](https://raw.githubusercontent.com/iantolentino/FSD/main/MOBILE.md) | iOS, Android, React Native/Expo, Flutter, app stores |
+| Team and process | [TEAM.md](https://raw.githubusercontent.com/iantolentino/FSD/main/TEAM.md) | Tickets, pull requests, code review, docs, estimates |
 
-If the files are not in the project, read them from `https://raw.githubusercontent.com/iantolentino/FSD/main/<FILE>.md`.
+Fetch each file from its link above when you need it (they are plain Markdown on GitHub). If a copy of the file is in this skill's folder or the project, you may read that instead. Only read the topics the task needs.
 
 ## How to work
 
@@ -35,6 +35,8 @@ If the files are not in the project, read them from `https://raw.githubuserconte
 5. **Never weaken security** to make something work (no disabling auth, CORS `*` with cookies, secrets in code, skipping validation). If a shortcut is needed for local testing, say so and keep it out of production.
 
 ## Commands
+
+The user may type these directly or after the skill command, e.g. `/fsd audit security`. With no command, ask what they want to build or check.
 
 ### `audit`
 
