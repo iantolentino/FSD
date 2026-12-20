@@ -39,7 +39,7 @@ CSS = """
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-html{overflow-x:hidden}body{overflow-x:hidden;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
 .window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
