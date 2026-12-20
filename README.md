@@ -1,97 +1,160 @@
-# FSD
+# FSD — Full Stack Development skill for AI
 
-My daily book for **Full Stack Development (FSD)** and AI/LLM development, based on current industry standards (OWASP, WCAG, NIST, Google Core Web Vitals, Nielsen Norman Group).
+FSD is a skill you give to an AI coding assistant (Claude Code, Cursor, GitHub Copilot, Codex and others). Once it's installed, the AI builds, reviews and **audits** your projects to big-company standards across 10 topics of full stack and AI/LLM development, and asks you before changing anything.
 
-Each topic explains what the area covers, the order to build things in, the best practices, the security checks, and review questions to test yourself.
+The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 10 topic files in this repo, based on current sources such as OWASP, WCAG 2.2, NIST, Google Core Web Vitals, DORA and the National Privacy Commission.
 
-## How to open it
+---
 
-Double-click **`index.html`**. It opens in your browser, with no internet or install needed.
+## What the skill gives the AI
 
-- The home page has a button for each topic, and a **Last Read** date you set yourself.
-- Inside a topic, the menu on the left jumps to any section. In the build-order table, click a name in the "Where to read" column to jump to its section.
-- Review questions show the question first. Click to see the answer.
+| The AI gets | What it means in practice |
+|-------------|---------------------------|
+| **10 sets of standards** | Fundamentals, frontend + UI/UX, backend, security and privacy, testing, DevOps, system design, AI/LLM, mobile, and team process |
+| **A build order for each topic** | The AI plans features step by step (design → tests → security → launch) instead of jumping straight to code |
+| **Complete best-practice lists** | Clean code, accessibility, API design, database design, payments, CI/CD, RAG, agents and more |
+| **Security checks for each topic** | Based on the OWASP Top 10, the OWASP API, LLM and Mobile lists, and ASVS. The AI checks them before calling work done |
+| **Privacy and compliance rules** | Philippine Data Privacy Act (72-hour breach notice), GDPR, PCI DSS, accessibility law, open-source licenses |
+| **An audit command** | It finds critical problems and missing parts in a project, explains them, and asks you which ones to fix |
+| **Safety rules** | It never weakens security to make something work, and asks before deleting, rewriting large parts, or adding big dependencies |
 
-## Last Read
+### The 10 topics
 
-Each topic's date is stored in its `.md` file, on the line `**Last Read:** MM/DD/YYYY`, so it's saved in Git.
+| Topic | File | The AI uses it for |
+|-------|------|--------------------|
+| Programming fundamentals | [FUNDAMENTALS.md](FUNDAMENTALS.md) | Every code change: clean code, SOLID, patterns, data structures, debugging |
+| Frontend + UI/UX | [FRONTEND.md](FRONTEND.md) | Pages, components, forms, login screens, design, accessibility, SEO, analytics |
+| Backend | [BACKEND.md](BACKEND.md) | APIs, databases, auth, permissions, jobs, payments, integrations |
+| Security, privacy and compliance | [SECURITY.md](SECURITY.md) | Threat modeling, secrets, access, incidents, privacy laws |
+| Testing | [TESTING.md](TESTING.md) | Unit, integration, end-to-end, accessibility, load and security tests |
+| DevOps, cloud and hosting | [DEVOPS.md](DEVOPS.md) | Git, CI/CD, Docker, deploys, hosting, DNS, monitoring |
+| System design and architecture | [SYSTEM.md](SYSTEM.md) | New systems, scaling, caching, queues, design decisions |
+| AI / LLM development | [AI.md](AI.md) | Prompts, model calls, RAG, tools, agents, MCP, evals |
+| Mobile and cross-platform | [MOBILE.md](MOBILE.md) | React Native/Expo, Flutter, native, app store release |
+| Team and process | [TEAM.md](TEAM.md) | Tickets, pull requests, code review, docs, estimates |
 
-To change a date and save it to GitHub automatically:
-1. Double-click **`start.bat`**. A small window opens and FSD opens in your browser at `http://127.0.0.1:8765`.
-2. Change the date under a topic's button on the home page.
-3. It's written into the `.md` file, the pages are rebuilt, and the change is committed and pushed. The card says "Saved … and pushed to GitHub".
-4. Close the `start.bat` window when you're done.
+Every topic file has the same five parts, which the AI uses in this order:
+1. **What it covers**
+2. **Build order** (used for planning)
+3. **Best practices** (used while building)
+4. **Security checks** (used before calling work done)
+5. **Review questions**
 
-If you open `index.html` directly or on GitHub Pages, a date you change is kept in that browser only.
+---
 
-## Topics
+## Install
 
-| Topic | Source file | Page |
-|-------|-------------|------|
-| Frontend + UI/UX | `FRONTEND.md` | `frontend.html` |
-| Backend (includes databases) | `BACKEND.md` | `backend.html` |
-| Security, privacy and compliance | `SECURITY.md` | `security.html` |
-| Testing | `TESTING.md` | `testing.html` |
-| DevOps, cloud and hosting | `DEVOPS.md` | `devops.html` |
-| System design and architecture | `SYSTEM.md` | `system.html` |
-| AI / LLM development | `AI.md` | `ai.html` |
-| Mobile and cross-platform | `MOBILE.md` | `mobile.html` |
-| Team and process | `TEAM.md` | `team.html` |
-| Programming fundamentals | `FUNDAMENTALS.md` | `fundamentals.html` |
+### Claude Code
 
-Topics still to write are listed on the home page under "Still missing".
+Skills live in a folder that has a `SKILL.md` in it. Put the topic files in the same folder so the skill can read them.
 
-## Use FSD as an AI skill
+**For one project** (run in your project folder):
 
-[SKILLS.md](SKILLS.md) turns this book into a skill for AI coding assistants (Claude Code, Cursor, Copilot and others). With it, the assistant follows the FSD standards when it builds, and can audit a project.
+```powershell
+git clone https://github.com/iantolentino/FSD.git $env:TEMP\fsd
+```
 
-**Set it up**
-- **Claude Code:** copy `SKILLS.md` to `.claude/skills/fsd-full-stack/SKILL.md` in your project (or `~/.claude/skills/fsd-full-stack/SKILL.md` for all projects). Copy the topic `.md` files next to it, or let it read them from GitHub.
-- **Other assistants:** add `SKILLS.md` to the project's instructions file (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, `.github/copilot-instructions.md`), or paste it into the chat.
+```powershell
+New-Item -ItemType Directory -Force .claude\skills\fsd-full-stack
+```
 
-**Commands**
-| Say | What happens |
-|-----|--------------|
-| `audit` | Checks the whole project against every topic that applies, lists Critical, High, Medium, Missing and Low findings with where and how to fix, then **asks you** which ones to change |
-| `audit security` (or any topic) | Same, for one topic |
-| `plan <feature>` | Writes the build-order steps for the feature before any code |
-| `review` | Reviews the current changes like a senior reviewer |
+```powershell
+Copy-Item $env:TEMP\fsd\SKILLS.md .claude\skills\fsd-full-stack\SKILL.md; Copy-Item $env:TEMP\fsd\*.md .claude\skills\fsd-full-stack\ -Exclude README.md,SKILLS.md
+```
 
-## Folder contents
+**For all your projects:** use `$HOME\.claude\skills\fsd-full-stack` instead of `.claude\skills\fsd-full-stack`.
+
+Claude Code then uses the skill on its own for full stack work. You can also ask for it by name: *"use the fsd-full-stack skill"*.
+
+### Cursor, GitHub Copilot, Codex and other assistants
+
+Add the contents of `SKILLS.md` to the file your assistant reads for project instructions:
+
+| Assistant | File |
+|-----------|------|
+| Cursor | `.cursor/rules/fsd.mdc` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Codex and other agents | `AGENTS.md` |
+| Claude Code (without the skill folder) | `CLAUDE.md` |
+
+If the topic files aren't in the project, the skill tells the AI to read them from this GitHub repo.
+
+### Any chat assistant
+
+Paste `SKILLS.md` into the chat, then attach or paste the topic files the task needs.
+
+---
+
+## Commands
+
+Type these to the AI as plain messages.
+
+### `audit`
+
+Checks the whole project against every topic that applies.
+
+1. **It only reads.** The AI looks at the code, config, CI, database schema, tests and docs, and changes nothing.
+2. **It reports findings by severity:**
+
+   | Severity | Meaning |
+   |----------|---------|
+   | **Critical** | Security hole, data loss or legal risk. Fix now |
+   | **High** | A core standard is missing and will cause real problems |
+   | **Medium** | Below standard. Fix soon |
+   | **Missing** | A part the project doesn't have yet |
+   | **Low** | Polish |
+
+   Each finding says **what** is wrong, **where** (file and line), **why it matters**, **which FSD rule** it breaks, and the **fix** it proposes. The report ends with a count per severity and the top 3 things to fix first.
+3. **It asks you** which findings to fix, for example "all Critical" or "1, 3 and 7".
+4. **It fixes only what you approve,** then checks those items again and reports what changed.
+
+Example finding:
+
+> **Critical — Secrets in Git**
+> `src/config.ts:4` has a live Stripe key.
+> Anyone with access to the repo can charge cards in your name.
+> Breaks: SECURITY.md, Secrets and keys (Section 3E).
+> Fix: revoke the key, move it to an environment variable or secret manager, and add secret scanning to CI.
+
+### `audit <topic>`
+
+The same audit, for one topic: `audit security`, `audit frontend`, `audit backend`, `audit testing`, `audit devops`, `audit ai`, `audit mobile` and so on.
+
+### `plan <feature>`
+
+Writes the build-order steps for a feature, each with its "Done when" check, before any code. You confirm the plan before it starts building.
+
+### `review`
+
+Reviews your current changes like a senior reviewer, using the code review rules (TEAM.md, Section 3E) and the security checks. Each comment is labeled **blocking**, **nit** or **question**. It doesn't change code unless you ask.
+
+---
+
+## Reading it yourself
+
+The same standards are a study book you can read in the browser.
+
+- Open **`index.html`** for a home page with a card for each topic. Each topic page has a menu on the left, links that jump between sections, and review questions that reveal their answers when you click.
+- **Last Read:** run **`start.bat`** and change a topic's date on the home page. The date is saved into the topic's `.md` file, committed and pushed to GitHub. If you open the pages directly or on GitHub Pages, the date stays in that browser only.
+
+## Maintaining FSD
 
 | File | What it is |
 |------|------------|
-| `*.md` | The content. Edit these. |
-| `SKILLS.md` | The AI skill version of FSD (see above). |
-| `*.html` | The pages you read. Generated, so don't edit them by hand. |
-| `build.py` | Turns the `.md` files into the `.html` pages. |
-| `serve.py`, `start.bat` | Run FSD locally and auto-save Last Read to GitHub. |
+| `SKILLS.md` | The skill: how the AI uses the standards, and the commands |
+| Topic `.md` files | The standards. Edit these |
+| `*.html` | The generated pages. Don't edit them by hand |
+| `build.py` | Turns the `.md` files into `.html` pages and checks every "Where to read" link |
+| `serve.py`, `start.bat` | Run FSD locally and save Last Read to GitHub |
 
-## Updating the pages
-
-After editing any `.md` file, rebuild the pages:
+After editing a topic, rebuild the pages (needs Python 3 and `pip install markdown`):
 
 ```powershell
 python build.py
 ```
 
-This needs Python 3 and the `markdown` package (`pip install markdown`).
-
-`build.py` checks every "Where to read" link. If a name doesn't match a real heading, it stops and tells you which link is broken.
-
-## Writing a topic
-
-Every topic `.md` file follows the same layout:
-
-1. **What it covers**: a table of areas.
-2. **Build order**: the steps from first to last. The "Where to read" column links to sections, written like `Database (Section 3C)` or `Security: Login screens (Section 4)`.
-3. **Best practices**: groups labeled `### A.`, `### B.`, and so on.
-4. **Security checks**: groups with plain headings.
-5. **Review questions**: `<details><summary>Question</summary>Answer</details>`.
-6. **Sources and what's new**: a table of standards, versions and links.
-
-Then, in `build.py`:
-
-1. Add the topic to `TOPICS`.
-2. Remove it from `MISSING`.
-3. Run `python build.py`.
+**Adding a topic:**
+1. Write the `.md` file in the same five-part layout. "Where to read" links are written like `Database (Section 3C)` or `Security: Login screens (Section 4)`.
+2. Add it to `TOPICS` in `build.py`.
+3. Add it to the topics table in `SKILLS.md`.
+4. Run `python build.py`.
