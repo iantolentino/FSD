@@ -1,5 +1,7 @@
 # Testing — Reviewer
 
+**Last Read:** 12/20/2026
+
 **Testing** = automatically checking that your app does what it should, so you can change code without breaking things.
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.
