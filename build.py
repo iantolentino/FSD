@@ -95,7 +95,7 @@ summary::-webkit-details-marker{display:none}
 summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
 details[open] summary::before{transform:rotate(90deg)}
 .answer{padding:0 0 10px 16px;color:var(--muted)}
-.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home{padding:32px clamp(20px,5vw,80px) 80px}
 .home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
