@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing — FSD Reviewer</title>
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.connect{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:16px}
+.connect:hover{color:var(--fg);border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="testing.html" class="here">Testing</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What testing covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Strategy</a></li><li class="l3"><a href="#3b">B. Static checks</a></li><li class="l3"><a href="#3c">C. Unit tests</a></li><li class="l3"><a href="#3d">D. Integration tests</a></li><li class="l3"><a href="#3e">E. End-to-end tests</a></li><li class="l3"><a href="#3f">F. Non-functional tests</a></li><li class="l3"><a href="#3g">G. Test data</a></li><li class="l3"><a href="#3h">H. CI and test process</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-permission-tests">Permission tests</a></li><li class="l3"><a href="#4-input-and-login-tests">Input and login tests</a></li><li class="l3"><a href="#4-automated-security-scanning">Automated security scanning</a></li><li class="l3"><a href="#4-test-environment-safety">Test environment safety</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="te">Testing — Reviewer</h1>
+<p><strong>Testing</strong> = automatically checking that your app does what it should, so you can change code without breaking things.
+Read each section, then test yourself with the review questions.
+Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What testing covers</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Static checks</td>
+<td>TypeScript type checking, linting, formatting — catch mistakes before code even runs</td>
+</tr>
+<tr>
+<td>Unit tests</td>
+<td>One function or class on its own (e.g., price calculation)</td>
+</tr>
+<tr>
+<td>Integration tests</td>
+<td>Several parts working together: API + database, component + data fetching</td>
+</tr>
+<tr>
+<td>End-to-end (E2E) tests</td>
+<td>A real browser clicking through the whole app like a user (sign up, checkout)</td>
+</tr>
+<tr>
+<td>Contract tests</td>
+<td>Frontend and backend agree on the API shape</td>
+</tr>
+<tr>
+<td>Non-functional tests</td>
+<td>Accessibility, performance, load, visual changes, security</td>
+</tr>
+<tr>
+<td>AI tests (evals)</td>
+<td>Checking the quality of LLM answers with sample inputs</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>CI pipeline, coverage, test data, flaky tests, bug fixing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>How to set up testing in a project. Start testing on day one — adding tests later is much harder.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Decide the strategy</td>
+<td>Choose what kinds of tests you need and roughly how many of each</td>
+<td>Strategy written in the README</td>
+<td><a href="#3a">Strategy</a></td>
+</tr>
+<tr>
+<td>2. Static checks</td>
+<td>Turn on TypeScript strict mode, ESLint and Prettier</td>
+<td>Checks run before every commit</td>
+<td><a href="#3b">Static checks</a></td>
+</tr>
+<tr>
+<td>3. Test runner</td>
+<td>Install the test tools and write one example test</td>
+<td><code>npm test</code> runs and passes</td>
+<td><a href="#3c">Unit tests</a></td>
+</tr>
+<tr>
+<td>4. CI pipeline</td>
+<td>Run all checks and tests automatically on every push</td>
+<td>Pull requests are blocked if tests fail</td>
+<td><a href="#3h">CI and test process</a></td>
+</tr>
+<tr>
+<td>5. Test data</td>
+<td>Test database in Docker, factories for sample data, a clean reset between tests</td>
+<td>Tests don't depend on each other or on production data</td>
+<td><a href="#3g">Test data</a></td>
+</tr>
+<tr>
+<td>6. Unit tests</td>
+<td>Test business rules as you write them</td>
+<td>Every rule has tests for normal, edge and error cases</td>
+<td><a href="#3c">Unit tests</a></td>
+</tr>
+<tr>
+<td>7. Integration tests</td>
+<td>Test each API endpoint with a real test database; test components with their data</td>
+<td>Main endpoints and components covered</td>
+<td><a href="#3d">Integration tests</a></td>
+</tr>
+<tr>
+<td>8. Permission tests</td>
+<td>Prove users can't see or change other users' data</td>
+<td>Tests for every protected endpoint</td>
+<td><a href="#4-permission-tests">Security: Permission tests</a></td>
+</tr>
+<tr>
+<td>9. E2E tests</td>
+<td>Cover the most important user journeys in a real browser</td>
+<td>Sign up, login and main flows pass</td>
+<td><a href="#3e">End-to-end tests</a></td>
+</tr>
+<tr>
+<td>10. Accessibility and visual checks</td>
+<td>Automatic accessibility scan; screenshot comparison for key pages</td>
+<td>No serious accessibility issues</td>
+<td><a href="#3f">Non-functional tests</a></td>
+</tr>
+<tr>
+<td>11. Security tests</td>
+<td>Dependency, secret and code scanning in CI; scan staging</td>
+<td>No high or critical findings</td>
+<td><a href="#s4">All security checks</a></td>
+</tr>
+<tr>
+<td>12. Performance and load tests</td>
+<td>Measure page speed; load test key endpoints</td>
+<td>Targets met under expected traffic</td>
+<td><a href="#3f">Non-functional tests</a></td>
+</tr>
+<tr>
+<td>13. Before each release</td>
+<td>Run everything on staging, then a short manual test of new features</td>
+<td>All green; new features checked by a person</td>
+<td><a href="#3h">CI and test process</a></td>
+</tr>
+<tr>
+<td>14. After release</td>
+<td>Every bug found gets a test that reproduces it before it's fixed</td>
+<td>Bug can't come back unnoticed</td>
+<td><a href="#3h">CI and test process</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools:</strong> Vitest or Jest (JS/TS), pytest (Python) · React Testing Library · Playwright (E2E and browser tests) · MSW (fake APIs) · Testcontainers / Docker (test databases) · axe (accessibility) · Lighthouse (speed) · k6 (load) · Semgrep, CodeQL, gitleaks, npm audit (security) · GitHub Actions (CI)</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. Strategy</h3>
+<ul>
+<li><strong>Test pyramid:</strong> many fast unit tests, fewer integration tests, a few E2E tests. Fits apps with lots of business logic.</li>
+<li><strong>Testing trophy:</strong> most effort on integration tests, plus static checks at the base. Fits typical web apps, where bugs happen where parts connect.</li>
+<li>Both agree on the main idea: <strong>the more a test looks like real use, the more you can trust it</strong> — but slower tests should be fewer.</li>
+<li>Test what matters most first: money, login, permissions, data that can't be lost, main user journeys.</li>
+<li>Don't test the framework or libraries themselves — test your code.</li>
+</ul>
+<h3 id="3b">B. Static checks</h3>
+<ul>
+<li>TypeScript <code>strict</code> mode: catches wrong types before running anything.</li>
+<li>ESLint: catches common bugs and bad patterns.</li>
+<li>Prettier: consistent formatting, so reviews focus on logic.</li>
+<li>Run them before each commit (Husky + lint-staged) and again in CI.</li>
+</ul>
+<h3 id="3c">C. Unit tests</h3>
+<ul>
+<li>Test <strong>one behavior per test</strong>, with a clear name: "gives 10% discount when order is over ₱5,000".</li>
+<li>Use the <strong>AAA pattern:</strong> Arrange (set up), Act (run the code), Assert (check the result).</li>
+<li>Test behavior (what goes in and comes out), not internal details — so refactoring doesn't break tests.</li>
+<li>Cover normal cases, <strong>edge cases</strong> (empty, zero, negative, very large, missing) and <strong>error cases</strong>.</li>
+<li>Tests must be <strong>fast</strong> (milliseconds) and <strong>repeatable</strong>: no real network, no real time or random values — fix the clock and the random seed.</li>
+<li>Mock only what you don't control (outside APIs, email, time). Too many mocks means you're testing the mocks.</li>
+<li>Write tests while you code. With <strong>TDD</strong>: write a failing test → make it pass → clean up the code.</li>
+</ul>
+<h3 id="3d">D. Integration tests</h3>
+<ul>
+<li>Backend: call the real API endpoint with a <strong>real test database</strong> (Docker/Testcontainers), not a mocked one.</li>
+<li>Frontend: render the component with its real logic and fake only the network (MSW).</li>
+<li>Check what the user or caller sees: status codes, response body, what's saved in the database, what's on screen.</li>
+<li>Test error paths: invalid input (400/422), not logged in (401), not allowed (403), not found (404), outside service down.</li>
+<li>Query the screen the way users and screen readers do: by role and label (<code>getByRole('button', { name: 'Save' })</code>), not by CSS class.</li>
+</ul>
+<h3 id="3e">E. End-to-end tests</h3>
+<ul>
+<li>Cover only the <strong>critical journeys</strong>: sign up, login, password reset, checkout/payment (test mode), the main feature.</li>
+<li>Use stable selectors (roles, labels, <code>data-testid</code>), never fragile ones like long CSS paths.</li>
+<li>Each test creates its own data and doesn't depend on other tests running first.</li>
+<li>Wait for things to appear (Playwright auto-waits) — never use fixed <code>sleep</code> delays.</li>
+<li>Run them in Chrome, Firefox and Safari (WebKit), and at a phone screen size.</li>
+<li>Save traces, screenshots and videos on failure so you can see what went wrong.</li>
+</ul>
+<h3 id="3f">F. Non-functional tests</h3>
+<ul>
+<li><strong>Accessibility:</strong> automatic axe scan in E2E or component tests, plus a manual keyboard and screen reader check.</li>
+<li><strong>Visual regression:</strong> compare screenshots of key pages to catch unexpected layout changes.</li>
+<li><strong>Performance:</strong> Lighthouse in CI with a budget (fail if the score drops).</li>
+<li><strong>Load testing:</strong> k6 against staging — how many users can the key endpoints handle, and where do they slow down?</li>
+<li><strong>Contract tests:</strong> check that API responses still match the OpenAPI spec the frontend relies on.</li>
+<li><strong>AI features:</strong> an eval set of sample inputs with expected behavior, run on every prompt or model change.</li>
+</ul>
+<h3 id="3g">G. Test data</h3>
+<ul>
+<li>Tests use a separate test database — <strong>never production data</strong>.</li>
+<li>Create data with factories/builders (<code>createUser({ role: 'admin' })</code>), not shared fixtures that many tests change.</li>
+<li>Reset the database between tests (transactions rolled back, or a fresh schema).</li>
+<li>Use fake but realistic data (Faker), including tricky values: long names, accents (ñ), emoji, empty strings.</li>
+</ul>
+<h3 id="3h">H. CI and test process</h3>
+<ul>
+<li>All tests run automatically on every pull request; <strong>no merge if anything fails</strong>.</li>
+<li>Keep the suite fast: run tests in parallel; fast checks first, E2E last.</li>
+<li><strong>Coverage</strong> shows untested code, but a high number isn't the goal — aim around 80% on business logic and test the risky parts well.</li>
+<li><strong>Flaky tests</strong> (pass sometimes, fail sometimes) are bugs: fix them or quarantine them immediately. Never just re-run until green.</li>
+<li>Every bug fix starts with a test that reproduces the bug.</li>
+<li>Tests are code: same naming, review and clean-up standards as the app.</li>
+<li>Staging gets a short manual check of new features before release; automated tests don't replace a person looking at it.</li>
+</ul>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<h3 id="4-permission-tests">Permission tests</h3>
+<ul>
+<li>User A cannot read, change or delete user B's data — change the ID in the request and expect 403 or 404.</li>
+<li>Normal users cannot call admin endpoints.</li>
+<li>Users cannot set fields they shouldn't (e.g., sending <code>"role": "admin"</code> or <code>"price": 0</code>).</li>
+<li>Logged-out requests to protected endpoints return 401.</li>
+</ul>
+<h3 id="4-input-and-login-tests">Input and login tests</h3>
+<ul>
+<li>Send bad input to every endpoint: wrong types, too long, missing fields, SQL and HTML snippets — expect a clean 400/422, never a crash or stack trace.</li>
+<li>Login: wrong password shows the generic message; too many attempts get blocked (429).</li>
+<li>Password reset tokens can't be reused and expire.</li>
+<li>Sessions end on logout.</li>
+</ul>
+<h3 id="4-automated-security-scanning">Automated security scanning</h3>
+<ul>
+<li><strong>Dependencies:</strong> <code>npm audit</code> / <code>pip-audit</code> and Dependabot — fail CI on high/critical.</li>
+<li><strong>Secrets:</strong> gitleaks or GitHub secret scanning — fail CI if a key is committed.</li>
+<li><strong>Code (SAST):</strong> Semgrep or CodeQL in CI.</li>
+<li><strong>Running app (DAST):</strong> OWASP ZAP scan against staging before big releases.</li>
+<li><strong>Headers:</strong> check security headers on staging (securityheaders.com).</li>
+</ul>
+<h3 id="4-test-environment-safety">Test environment safety</h3>
+<ul>
+<li>Test and staging environments use <strong>test keys</strong> only (payment test mode, sandbox email).</li>
+<li>No real customer data in tests, test logs or screenshots.</li>
+<li>Test accounts are not left active in production.</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. What's the difference between the test pyramid and the testing trophy?</summary>Pyramid: mostly unit tests. Trophy: mostly integration tests, with static checks at the base. Both: fewer slow E2E tests, and tests should resemble real use.</details>
+<details><summary>2. What does AAA stand for?</summary>Arrange (set up), Act (run the code), Assert (check the result).</details>
+<details><summary>3. Why test behavior instead of internal details?</summary>So you can refactor the code without breaking the tests, as long as the result stays the same.</details>
+<details><summary>4. Why use a real test database instead of a mock in backend integration tests?</summary>Mocks hide real problems: wrong SQL, missing constraints, transaction bugs. A real database in Docker catches them.</details>
+<details><summary>5. Which user journeys deserve E2E tests?</summary>Only the critical ones: sign up, login, password reset, payment/checkout, the main feature.</details>
+<details><summary>6. Why never use fixed sleep delays in E2E tests?</summary>They make tests slow and flaky. Wait for the element or state instead (Playwright waits automatically).</details>
+<details><summary>7. What is a flaky test and what do you do with it?</summary>A test that sometimes passes and sometimes fails without code changes. Fix it or quarantine it right away; never re-run until green.</details>
+<details><summary>8. Is 100% coverage the goal?</summary>No. Coverage only shows what code ran, not whether it was checked well. Aim around 80% on business logic and test risky parts deeply.</details>
+<details><summary>9. What's the first thing you do when fixing a bug?</summary>Write a test that reproduces it, so it can never come back unnoticed.</details>
+<details><summary>10. What permission tests should every app have?</summary>User A can't access user B's data; normal users can't use admin endpoints; users can't set forbidden fields; logged-out requests get 401.</details>
+<details><summary>11. What's the difference between SAST and DAST?</summary>SAST scans your source code. DAST attacks the running app (e.g., OWASP ZAP on staging).</details>
+<details><summary>12. How should you query elements in component tests?</summary>By role and accessible name (<code>getByRole</code>), the way users and screen readers find them — not by CSS class.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Latest</th>
+<th>What matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications">The Testing Trophy — Kent C. Dodds</a></td>
+<td>Current</td>
+<td>Integration tests give the best return for web apps; tests should resemble real use</td>
+</tr>
+<tr>
+<td><a href="https://martinfowler.com/articles/2021-test-shapes.html">Test shapes — Martin Fowler</a></td>
+<td>2021</td>
+<td>Pyramid, trophy and honeycomb compared; the right shape depends on where your bugs are</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/articles/ta-strategies">Pyramid or crab? — web.dev</a></td>
+<td>Current</td>
+<td>Google's guide to choosing a testing strategy</td>
+</tr>
+<tr>
+<td><a href="https://voidzero.dev/posts/announcing-vitest-4">Vitest 4</a></td>
+<td>Oct 2025 (4.1 in Mar 2026)</td>
+<td>Browser Mode is stable: run component tests in a real browser; visual regression with <code>toMatchScreenshot</code>; Playwright traces</td>
+</tr>
+<tr>
+<td><a href="https://www.zaproxy.org/">OWASP ZAP</a></td>
+<td>Current</td>
+<td>Free DAST scanner for staging</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <a href="https://kentcdodds.com/blog/write-tests">Kent C. Dodds — Write tests. Not too many. Mostly integration.</a>
+- <a href="https://www.smashingmagazine.com/2023/09/long-live-test-pyramid/">Smashing Magazine — Long live the test pyramid</a>
+- <a href="https://www.infoq.com/news/2025/12/vitest-4-browser-mode">InfoQ — Vitest 4 Browser Mode</a></p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>

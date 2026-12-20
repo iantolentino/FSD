@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backend — FSD Reviewer</title>
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.connect{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:16px}
+.connect:hover{color:var(--fg);border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html" class="here">Backend</a><a href="testing.html">Testing</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What backend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. API design</a></li><li class="l3"><a href="#3b">B. Code structure</a></li><li class="l3"><a href="#3c">C. Database</a></li><li class="l3"><a href="#3d">D. Business logic and background work</a></li><li class="l3"><a href="#3e">E. Errors and logging</a></li><li class="l3"><a href="#3f">F. Code quality and config</a></li><li class="l3"><a href="#3g">G. Performance and scaling</a></li><li class="l3"><a href="#3h">H. Testing</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-authorization">Authorization — who can do what (OWASP #1 web risk, API #1 risk)</a></li><li class="l3"><a href="#4-authentication">Authentication</a></li><li class="l3"><a href="#4-input-and-injection">Input and injection</a></li><li class="l3"><a href="#4-abuse-and-resource-limits">Abuse and resource limits (API #4 risk)</a></li><li class="l3"><a href="#4-secrets-and-configuration">Secrets and configuration (OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-errors">Errors (OWASP #10 risk: poor error handling)</a></li><li class="l3"><a href="#4-outside-code-and-services">Outside code and services (OWASP #3 risk: supply chain)</a></li><li class="l3"><a href="#4-data-protection">Data protection</a></li><li class="l3"><a href="#4-security-testing">Security testing</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="be">Backend — Reviewer</h1>
+<p><strong>Backend</strong> = everything that runs on the server: it receives requests, applies the rules, stores data, and sends answers back to the frontend.
+Read each section, then test yourself with the review questions.
+Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What backend covers</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>API</td>
+<td>The addresses (endpoints) the frontend calls, e.g., <code>GET /orders</code>, <code>POST /login</code></td>
+</tr>
+<tr>
+<td>Business logic</td>
+<td>The rules: prices, discounts, who can do what, workflows</td>
+</tr>
+<tr>
+<td>Database</td>
+<td>Choosing a database, designing tables, migrations, indexes, transactions, vector search, backups</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Who you are: login, sessions, tokens, passwords, passkeys, MFA</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>What you're allowed to do: roles, ownership, permissions</td>
+</tr>
+<tr>
+<td>Background work</td>
+<td>Emails, reports, scheduled jobs, queues</td>
+</tr>
+<tr>
+<td>Integrations</td>
+<td>Payments, email services, AI APIs, webhooks from other services</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Logging, monitoring, configuration, deployment, scaling</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>Do the steps in this order. Steps 14–17 are the <strong>final full check</strong> before launch, but apply the same rules while you build each feature.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Requirements</td>
+<td>List features, users, roles, and what data each feature needs</td>
+<td>Features and roles written down</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2. Data model</td>
+<td>Draw the tables and how they connect (e.g., User → Orders → Items)</td>
+<td>Diagram reviewed</td>
+<td><a href="#3c">Database</a></td>
+</tr>
+<tr>
+<td>3. API design</td>
+<td>Write the list of endpoints, inputs and outputs before coding (OpenAPI spec)</td>
+<td>Spec agreed with frontend</td>
+<td><a href="#3a">API design</a></td>
+</tr>
+<tr>
+<td>4. Project setup</td>
+<td>Create the project with TypeScript/Python, linting, formatting, Git, folders by feature</td>
+<td>Project runs; checks run before each commit</td>
+<td><a href="#3f">Code quality and config</a></td>
+</tr>
+<tr>
+<td>5. CI pipeline</td>
+<td>Make tests and checks run automatically on every push</td>
+<td>Pipeline runs green</td>
+<td><a href="#3h">Testing</a></td>
+</tr>
+<tr>
+<td>6. Config and secrets</td>
+<td>Environment variables, <code>.env.example</code>, secret storage</td>
+<td>App reads config; no secrets in Git</td>
+<td><a href="#4-secrets-and-configuration">Security: Secrets and configuration</a></td>
+</tr>
+<tr>
+<td>7. Database setup</td>
+<td>Create the database, first migration, seed data for development</td>
+<td>Migrations run up and down cleanly</td>
+<td><a href="#3c">Database</a></td>
+</tr>
+<tr>
+<td>8. Authentication</td>
+<td>Login, sign up, sessions, password reset, MFA (use a proven library)</td>
+<td>Login works end to end</td>
+<td><a href="#4-authentication">Security: Authentication</a></td>
+</tr>
+<tr>
+<td>9. Authorization</td>
+<td>Roles and ownership checks in one shared place</td>
+<td>Every endpoint checks permission</td>
+<td><a href="#4-authorization">Security: Authorization — who can do what</a></td>
+</tr>
+<tr>
+<td>10. Features</td>
+<td>Build each feature: route → service → repository</td>
+<td>Feature works with real data</td>
+<td><a href="#3b">Code structure</a>, <a href="#3d">Business logic and background work</a></td>
+</tr>
+<tr>
+<td>11. Errors and logging</td>
+<td>One standard error format; structured logs</td>
+<td>Every error returns the standard format</td>
+<td><a href="#3e">Errors and logging</a></td>
+</tr>
+<tr>
+<td>12. Background jobs</td>
+<td>Move slow work (emails, reports) to a queue</td>
+<td>Jobs retry safely on failure</td>
+<td><a href="#3d">Business logic and background work</a></td>
+</tr>
+<tr>
+<td>13. Integrations</td>
+<td>Payments, email, AI, webhooks</td>
+<td>Integrations tested in their test mode</td>
+<td><a href="#3d">Business logic and background work</a>, <a href="#4-outside-code-and-services">Security: Outside code and services</a></td>
+</tr>
+<tr>
+<td>14. Tests</td>
+<td>Unit, integration, and permission tests</td>
+<td>Tests pass in CI</td>
+<td><a href="#3h">Testing</a></td>
+</tr>
+<tr>
+<td>15. Performance check</td>
+<td>Fix slow queries, add indexes and caching, load test</td>
+<td>Key endpoints answer fast under load</td>
+<td><a href="#3g">Performance</a></td>
+</tr>
+<tr>
+<td>16. API docs</td>
+<td>Publish the OpenAPI docs</td>
+<td>Docs match the real API</td>
+<td><a href="#3a">API design</a></td>
+</tr>
+<tr>
+<td>17. Security check</td>
+<td>Go through all of Section 4</td>
+<td>All checks pass</td>
+<td><a href="#s4">All security checks</a></td>
+</tr>
+<tr>
+<td>18. Staging</td>
+<td>Deploy to a test environment with a copy of production setup</td>
+<td>Frontend works against staging</td>
+<td>—</td>
+</tr>
+<tr>
+<td>19. Launch</td>
+<td>Deploy to production with backups on</td>
+<td>Live; backups tested</td>
+<td><a href="#3c">Database</a></td>
+</tr>
+<tr>
+<td>20. Monitor and improve</td>
+<td>Watch errors, slow endpoints, costs</td>
+<td>Alerts active</td>
+<td><a href="#3e">Errors and logging</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools by step:</strong> dbdiagram.io (2) · OpenAPI / Swagger (3, 16) · Node (Hono, NestJS) or Python (FastAPI), ESLint/Ruff (4) · GitHub Actions (5) · PostgreSQL, Prisma/Drizzle/SQLAlchemy (7) · Auth.js, Clerk, Supabase Auth (8) · Zod/Pydantic (10) · pino/structlog, Sentry (11) · BullMQ, Celery, Redis (12) · Vitest/pytest, Testcontainers (14) · k6 (15) · Semgrep, CodeQL, gitleaks, npm audit (17) · Docker, Vercel/Render/AWS (18–19) · OpenTelemetry, Grafana (20)</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. API design</h3>
+<ul>
+<li>Use nouns for addresses and HTTP verbs for actions: <code>GET /orders</code>, <code>POST /orders</code>, <code>PATCH /orders/42</code>, <code>DELETE /orders/42</code>.</li>
+<li>Return the right status code: 200 OK, 201 Created, 204 No Content, 400 Bad input, 401 Not logged in, 403 Not allowed, 404 Not found, 409 Conflict, 422 Invalid data, 429 Too many requests, 500 Server error.</li>
+<li>Lists are paged (<code>?limit=20&amp;cursor=...</code>) with a maximum page size.</li>
+<li>Version the API when you make breaking changes (<code>/v1/...</code>).</li>
+<li>Write the API spec first (OpenAPI) and keep docs in sync.</li>
+<li>Use consistent naming (all <code>camelCase</code> or all <code>snake_case</code> in JSON) and ISO dates (<code>2026-12-20T10:00:00Z</code>, always UTC).</li>
+<li>Actions that may be retried (payments, orders) accept an <strong>idempotency key</strong>, so a repeated request doesn't charge or create twice.</li>
+</ul>
+<h3 id="3b">B. Code structure</h3>
+<ul>
+<li>Three layers: <strong>route</strong> (reads the request, returns the response) → <strong>service</strong> (business rules) → <strong>repository</strong> (database only).</li>
+<li>No database code in routes; no HTTP code in services.</li>
+<li>Group files by feature (<code>features/orders</code>, <code>features/billing</code>).</li>
+<li>Pass dependencies in (dependency injection) so code is easy to test.</li>
+<li>Keep functions small with clear names.</li>
+</ul>
+<h3 id="3c">C. Database</h3>
+<p><strong>Choosing a database</strong>
+- Default to <strong>PostgreSQL</strong> (current major version: 18). It handles relational data, JSON (<code>jsonb</code>), full-text search and AI vector search (pgvector) in one place.
+- Use a NoSQL database (MongoDB, DynamoDB) only for a clear reason, such as huge scale with simple key lookups. Most apps are relational.
+- Use <strong>Redis</strong> for caching, sessions, rate limits and queues — not as the main database.
+- Access the database through an ORM or query builder (Prisma, Drizzle, SQLAlchemy); know how to read the SQL it generates.</p>
+<p><strong>Designing tables (data modeling)</strong>
+- Start from the real things in the business (users, orders, products) and how they connect: one-to-one, one-to-many, many-to-many (with a join table).
+- <strong>Normalize:</strong> store each fact in one place (no copying a customer's address into every order). Denormalize only on purpose, for measured speed needs.
+- Every table has a <strong>primary key</strong>. Use <code>bigint</code> identity or <strong>UUIDv7</strong> (time-ordered, built into PostgreSQL 18 — faster to index than random UUIDs).
+- <strong>Foreign keys</strong> keep relations valid; decide what happens on delete (block, cascade, or set null).
+- Use <strong>constraints</strong> so bad data can't get in: <code>NOT NULL</code>, <code>UNIQUE</code>, <code>CHECK (price &gt;= 0)</code>.
+- Pick the right types: <code>timestamptz</code> for time (stored in UTC), integer cents or <code>numeric</code> for money (never float), <code>boolean</code>, <code>text</code>, <code>jsonb</code> only for truly flexible data.
+- Add <code>created_at</code> and <code>updated_at</code> to every table.
+- Soft delete (<code>deleted_at</code>) when records may need to be restored or audited.
+- Name consistently: <code>snake_case</code>, plural table names (<code>orders</code>), foreign keys like <code>user_id</code>.</p>
+<p><strong>Migrations</strong>
+- Every schema change is a <strong>migration</strong> file in Git — never edit production tables by hand.
+- Migrations run automatically in CI/deploy, in order, and can be rolled back.
+- Make changes safely on live tables: add a column as nullable first, fill it, then make it required; don't rename or drop columns the running app still uses.
+- Seed data for development and tests is scripted, never copied from production.</p>
+<p><strong>Indexes and query speed</strong>
+- Index columns you filter, sort or join on, and every foreign key.
+- Composite indexes follow the order of the query (<code>WHERE user_id = ? ORDER BY created_at</code>) → index on <code>(user_id, created_at)</code>.
+- Don't index everything — every index slows down writes.
+- Use <code>EXPLAIN ANALYZE</code> to see how a slow query runs; look for full table scans on big tables.
+- Avoid <strong>N+1 queries</strong> (one query per item in a loop) — load related data in one query.
+- Select only the columns you need; always page through large lists.
+- Turn on slow-query logging (<code>pg_stat_statements</code>) and review it regularly.</p>
+<p><strong>Transactions and concurrency</strong>
+- Use <strong>transactions</strong> when several changes must all succeed or all fail (create order + reduce stock).
+- Prevent two users changing the same row at once: lock the row (<code>SELECT ... FOR UPDATE</code>) or use a version number (optimistic locking).
+- Keep transactions short; never call outside APIs inside a transaction.
+- Use a <strong>connection pool</strong> (PgBouncer or your host's pooler), especially with serverless hosting.</p>
+<p><strong>Vector search for AI (pgvector)</strong>
+- Store embeddings in PostgreSQL with the pgvector extension instead of adding a separate vector database at first.
+- Use an <strong>HNSW</strong> index by default (fast and accurate); IVFFlat only for very large, rarely changing data where build time or memory matters.
+- Filter by user or permissions in the same query, so AI search never returns other users' data.</p>
+<p><strong>Backups and safety</strong>
+- Automatic daily backups plus point-in-time recovery; <strong>test restoring</strong> them regularly.
+- Separate databases for development, staging and production; never test on production data.
+- Encrypt the database at rest and connect over TLS.
+- Plan for growth: read replicas for heavy reading, archiving old data, partitioning very large tables.</p>
+<h3 id="3d">D. Business logic and background work</h3>
+<ul>
+<li>All rules that matter (prices, totals, permissions, limits) are calculated on the server — never trust numbers from the frontend.</li>
+<li>Slow work (emails, file processing, reports, AI calls) goes to a background queue.</li>
+<li>Background jobs can safely run twice (idempotent) and retry with increasing delay.</li>
+<li>Calls to outside services have timeouts and retries; the app still works (or fails clearly) if they are down.</li>
+<li>Webhooks you receive are verified (signature check) and processed only once.</li>
+</ul>
+<h3 id="3e">E. Errors and logging</h3>
+<ul>
+<li>All errors use <strong>one standard format</strong> — RFC 9457 "Problem Details" (<code>type</code>, <code>title</code>, <code>status</code>, <code>detail</code>).</li>
+<li>Users get a clear message; technical details go only to the logs.</li>
+<li>Logs are structured (JSON) with a <strong>request ID</strong> so you can follow one request across services.</li>
+<li>Log important events: logins, failed logins, permission denials, payments, errors.</li>
+<li>Never log passwords, tokens, card numbers, or full personal data.</li>
+<li>Error tracking (Sentry) and alerts when error rates or response times jump.</li>
+<li>A health check endpoint (<code>/health</code>) for monitoring.</li>
+</ul>
+<h3 id="3f">F. Code quality and config</h3>
+<ul>
+<li>TypeScript <code>strict</code> (or Python type hints + mypy); avoid <code>any</code>.</li>
+<li>Validate every input at the edge of the API (Zod/Pydantic): body, query, URL params, headers.</li>
+<li>Settings come from environment variables and are validated at startup (app refuses to start if one is missing).</li>
+<li>Automatic formatting and linting (Prettier/ESLint or Ruff) before every commit.</li>
+<li>Same setup in every environment (Docker), only config differs.</li>
+</ul>
+<h3 id="3g">G. Performance and scaling</h3>
+<ul>
+<li>Measure first — find slow endpoints and queries before optimizing.</li>
+<li>Cache data that's read often and changes rarely (Redis), with a clear expiry.</li>
+<li>Keep the server stateless (sessions in database/Redis, files in object storage like S3) so you can run more copies.</li>
+<li>Compress responses (gzip/brotli); return only the fields needed.</li>
+<li>Load test key endpoints before launch (k6).</li>
+</ul>
+<h3 id="3h">H. Testing</h3>
+<ul>
+<li>Unit tests for business rules in the service layer.</li>
+<li>Integration tests against a real test database (Docker/Testcontainers), not mocks.</li>
+<li><strong>Permission tests:</strong> user A cannot read or change user B's data; normal users can't call admin endpoints.</li>
+<li>Tests for errors and edge cases: bad input, missing data, duplicates, very large input.</li>
+<li>Contract tests or schema checks so the API matches the OpenAPI spec.</li>
+<li>Nothing gets merged if tests fail.</li>
+</ul>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<h3 id="4-authorization">Authorization — who can do what (OWASP #1 web risk, API #1 risk)</h3>
+<ul>
+<li>Every endpoint checks permission on the server — deny by default.</li>
+<li><strong>Object-level check (BOLA):</strong> when someone asks for <code>/orders/42</code>, confirm order 42 belongs to them.</li>
+<li><strong>Field-level check:</strong> users can't read or change fields they shouldn't (e.g., can't send <code>"role": "admin"</code> or <code>"price": 0</code> in an update). Only accept fields you allow.</li>
+<li><strong>Function-level check:</strong> normal users can't call admin endpoints.</li>
+<li>Permission logic lives in one shared place, not copied into every route.</li>
+</ul>
+<h3 id="4-authentication">Authentication</h3>
+<ul>
+<li>Use a proven library or service — don't write your own login security.</li>
+<li>Hash passwords with <strong>Argon2id</strong> (OWASP minimum: 19 MiB memory, 2 iterations, 1 thread) or bcrypt. Never store plain or reversibly encrypted passwords.</li>
+<li>Password rules (NIST 2025): at least 15 characters if password-only, 8 with MFA; allow 64+; no forced complexity; block leaked passwords.</li>
+<li>Session cookies: <code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>. Short-lived access tokens; refresh tokens rotated and revocable.</li>
+<li>If you use JWTs: check signature, expiry, issuer and audience; never accept <code>alg: none</code>.</li>
+<li>Password reset tokens: random, single use, expire in 30–60 minutes; same response whether the email exists or not.</li>
+<li>Log out ends the session on the server; changing the password ends other sessions.</li>
+<li>Rate-limit login, sign-up, password reset and code checks.</li>
+</ul>
+<h3 id="4-input-and-injection">Input and injection</h3>
+<ul>
+<li>Validate all input (type, length, format, allowed values) — reject anything else.</li>
+<li>Use parameterized queries or the ORM — never build SQL by joining strings.</li>
+<li>Never pass user input to shell commands, file paths, or <code>eval</code>.</li>
+<li>File uploads: check type and size, rename files, store outside the web folder (object storage), scan if possible.</li>
+<li><strong>SSRF:</strong> if the server fetches a URL the user gives (images, webhooks), allow only approved domains and block internal addresses (<code>localhost</code>, <code>169.254.169.254</code>, <code>10.x.x.x</code>).</li>
+</ul>
+<h3 id="4-abuse-and-resource-limits">Abuse and resource limits (API #4 risk)</h3>
+<ul>
+<li>Rate limits per user and per IP; return 429 when exceeded.</li>
+<li>Limits on request body size, page size, upload size and query complexity.</li>
+<li>Timeouts on every request, database query and outside call.</li>
+<li>Protect business flows from automation (e.g., bots buying all tickets, mass sign-ups).</li>
+</ul>
+<h3 id="4-secrets-and-configuration">Secrets and configuration (OWASP #2 risk: bad configuration)</h3>
+<ul>
+<li>Secrets in environment variables or a secret manager — never in code or Git. Commit <code>.env.example</code>, never <code>.env</code>.</li>
+<li>Scan the repo for leaked secrets (gitleaks / GitHub secret scanning).</li>
+<li>Debug mode off in production; no default passwords; unused endpoints and services removed.</li>
+<li>CORS allows only your own frontend domains — never <code>*</code> with cookies.</li>
+<li>HTTPS everywhere; security headers set.</li>
+<li>Database user has only the permissions the app needs (no superuser).</li>
+</ul>
+<h3 id="4-errors">Errors (OWASP #10 risk: poor error handling)</h3>
+<ul>
+<li>Error responses never show stack traces, SQL, file paths or library versions.</li>
+<li>When something fails halfway, data stays consistent (transactions) and the system fails safely (denies access, doesn't grant it).</li>
+</ul>
+<h3 id="4-outside-code-and-services">Outside code and services (OWASP #3 risk: supply chain)</h3>
+<ul>
+<li>Lockfile committed; dependencies updated automatically (Dependabot/Renovate); <code>npm audit</code> / <code>pip-audit</code> clean of high/critical issues.</li>
+<li>Check new packages before adding them (popular, maintained, correct spelling).</li>
+<li>Docker images from official sources, pinned versions, scanned.</li>
+<li>Treat data from outside APIs as untrusted — validate it like user input.</li>
+<li>Keep a list of all your APIs and versions; remove old ones (API #9 risk: forgotten endpoints).</li>
+</ul>
+<h3 id="4-data-protection">Data protection</h3>
+<ul>
+<li>Sensitive data encrypted in transit (HTTPS) and at rest (database/disk encryption).</li>
+<li>Collect only the personal data you need; delete it when no longer needed.</li>
+<li>Return only the fields the user should see (don't send whole database rows).</li>
+<li>Follow privacy laws for your users (e.g., GDPR in the EU, Data Privacy Act in the Philippines).</li>
+</ul>
+<h3 id="4-security-testing">Security testing</h3>
+<ul>
+<li>Static code scanning in CI (Semgrep or CodeQL).</li>
+<li>Dependency and secret scanning in CI.</li>
+<li>Dynamic scan of staging (OWASP ZAP) before big releases.</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. What are the three layers of a backend and what does each do?</summary>Route: reads the request and returns the response. Service: business rules. Repository: database access only.</details>
+<details><summary>2. What's the difference between 401 and 403?</summary>401: you're not logged in (or your login is invalid). 403: you're logged in but not allowed.</details>
+<details><summary>3. What is BOLA and how do you stop it?</summary>Broken Object Level Authorization: changing an ID to get someone else's data. Check the object belongs to the user on every request.</details>
+<details><summary>4. Why use parameterized queries?</summary>User input is sent as data, not as part of the SQL command, so it can't change the query (prevents SQL injection).</details>
+<details><summary>5. What's the OWASP minimum for Argon2id?</summary>19 MiB memory, 2 iterations, 1 degree of parallelism.</details>
+<details><summary>6. Why store money as integers in cents?</summary>Floating-point numbers cause rounding errors (0.1 + 0.2 ≠ 0.3).</details>
+<details><summary>7. What is an idempotency key?</summary>A unique ID sent with a request so that if it's repeated (e.g., network retry), the server does the action only once.</details>
+<details><summary>8. What is a transaction used for?</summary>Making several database changes all succeed or all fail together.</details>
+<details><summary>9. What is SSRF?</summary>Tricking the server into fetching an internal or unintended URL. Stop it with an allowlist and by blocking internal addresses.</details>
+<details><summary>10. What standard error format should APIs use?</summary>RFC 9457 Problem Details (`type`, `title`, `status`, `detail`, content type `application/problem+json`).</details>
+<details><summary>11. What is an N+1 query problem?</summary>Running one extra query for every item in a list instead of loading the related data in one query.</details>
+<details><summary>12. Why must the server be stateless to scale?</summary>So any copy of the server can handle any request; sessions and files live in shared storage.</details>
+<details><summary>13. What does normalization mean?</summary>Each fact is stored in one place only, so updating it never leaves copies out of sync.</details>
+<details><summary>14. Why prefer UUIDv7 over random UUIDs for primary keys?</summary>UUIDv7 is time-ordered, so new rows go at the end of the index — faster inserts and lookups. PostgreSQL 18 has <code>uuidv7()</code> built in.</details>
+<details><summary>15. How do you find out why a query is slow?</summary>Run <code>EXPLAIN ANALYZE</code> and look for full table scans or missing indexes; check <code>pg_stat_statements</code> for the slowest queries.</details>
+<details><summary>16. Two ways to stop two users changing the same row at once?</summary>Lock the row (<code>SELECT ... FOR UPDATE</code>) or use a version number (optimistic locking).</details>
+<details><summary>17. Which pgvector index should you use by default?</summary>HNSW. Use IVFFlat only for very large, mostly static data when build time or memory matters.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Latest version</th>
+<th>What matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/">OWASP Top 10</a> — top web risks</td>
+<td>2025</td>
+<td>Access control #1; bad configuration #2; supply chain new at #3; poor error handling new at #10</td>
+</tr>
+<tr>
+<td><a href="https://akamai.com/blog/security/owasp-top-10-api-security-risks-2023-edition">OWASP API Security Top 10</a> — top API risks</td>
+<td>2023 (still current)</td>
+<td>BOLA #1; field-level authorization; unrestricted resource use; SSRF; forgotten endpoints</td>
+</tr>
+<tr>
+<td><a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP Password Storage Cheat Sheet</a></td>
+<td>Current</td>
+<td>Argon2id first choice; minimum 19 MiB, 2 iterations, 1 thread</td>
+</tr>
+<tr>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators">NIST SP 800-63B</a> — password rules</td>
+<td>Rev. 4 (July 2025)</td>
+<td>15 chars password-only, 8 with MFA; no forced complexity</td>
+</tr>
+<tr>
+<td><a href="https://www.postgresql.org/about/news/postgresql-18-released-3142/">PostgreSQL 18</a></td>
+<td>Sept 2025</td>
+<td>Faster reads (async I/O), built-in <code>uuidv7()</code>, virtual generated columns</td>
+</tr>
+<tr>
+<td><a href="https://docs.digitalocean.com/products/vector-databases/postgresql/concepts/vector-search/">pgvector indexes</a></td>
+<td>Current</td>
+<td>HNSW is the default choice for vector search</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc9457.html">RFC 9457</a> — API error format</td>
+<td>July 2023</td>
+<td>Replaced RFC 7807; standard JSON error format</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OWASP/ASVS">OWASP ASVS</a> — full security checklist</td>
+<td>5.0 (May 2025)</td>
+<td>Use for detailed security reviews of big projects</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <a href="https://securityboulevard.com/2026/12/owasp-api-security-top-10-risks-every-developer-should-know/">Security Boulevard — OWASP API Security Top 10 (2026)</a>
+- <a href="https://wiz.io/academy/owasp-api-security">Wiz — OWASP API Security risks and fixes</a>
+- <a href="https://www.rfc-editor.org/rfc/rfc9106">RFC 9106 — Argon2</a>
+- <a href="https://en.wikipedia.org/wiki/Argon2">Wikipedia — Argon2</a></p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>

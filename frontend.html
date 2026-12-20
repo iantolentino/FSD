@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frontend + UI/UX — FSD Reviewer</title>
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.connect{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:16px}
+.connect:hover{color:var(--fg);border-color:var(--accent)}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html" class="here">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="testing.html">Testing</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What frontend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Page structure (HTML)</a></li><li class="l3"><a href="#3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</a></li><li class="l3"><a href="#3c">C. Page speed (Google Core Web Vitals)</a></li><li class="l3"><a href="#3d">D. Text and fonts</a></li><li class="l3"><a href="#3e">E. Design consistency</a></li><li class="l3"><a href="#3f">F. Screen states</a></li><li class="l3"><a href="#3g">G. Forms</a></li><li class="l3"><a href="#3h">H. Search engines and link previews (SEO)</a></li><li class="l3"><a href="#3i">I. Code quality</a></li><li class="l3"><a href="#3j">J. Testing</a></li><li class="l3"><a href="#3k">K. UI/UX design</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-stop-malicious-scripts">Stop malicious scripts (XSS)</a></li><li class="l3"><a href="#4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-secrets-and-sessions">Secrets and sessions</a></li><li class="l3"><a href="#4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</a></li><li class="l3"><a href="#4-login-screens">Login screens</a></li><li class="l3"><a href="#4-permissions">Permissions (OWASP #1 risk)</a></li><li class="l3"><a href="#4-links-and-redirects">Links and redirects</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fe">Frontend + UI/UX — Reviewer</h1>
+<p><strong>Frontend</strong> = everything the user sees and touches in the browser. <strong>UI/UX</strong> = deciding what it looks like (UI) and making it easy and pleasant to use (UX).
+Read each section, then test yourself with the review questions.
+Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What frontend covers</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public sites</td>
+<td>Home, about, pricing, blog, contact, privacy/terms pages, 404 page</td>
+</tr>
+<tr>
+<td>Login screens</td>
+<td>Log in, sign up, forgot/reset password, 2-step code (MFA), passkey</td>
+</tr>
+<tr>
+<td>Forms</td>
+<td>Contact, checkout, sign-up steps, settings, search</td>
+</tr>
+<tr>
+<td>Data screens</td>
+<td>Tables, dashboards, lists, detail pages, filters, page numbers, charts</td>
+</tr>
+<tr>
+<td>Shared parts</td>
+<td>Header and menu, footer, sidebar, pop-ups, notifications, loading and error messages</td>
+</tr>
+<tr>
+<td>Design and UX</td>
+<td>User research, page organization, wireframes, visual design, usability testing, Figma</td>
+</tr>
+<tr>
+<td>Under the hood</td>
+<td>HTML, CSS, JavaScript/TypeScript, calling the backend, page speed, accessibility, browser security</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>Do the steps in this order. Steps 14–18 are the <strong>final full check</strong> before launch, but apply the same rules while you build each page — don't save them all for the end.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Plan</td>
+<td>Write who the users are, what pages are needed, and what each page must do</td>
+<td>Page list and user goals written down</td>
+<td><a href="#3k">UI/UX design</a></td>
+</tr>
+<tr>
+<td>2. Sitemap and user flows</td>
+<td>List every page and how users move between them (e.g., Home → Pricing → Sign up)</td>
+<td>Every page and path is mapped</td>
+<td><a href="#3k">UI/UX design</a></td>
+</tr>
+<tr>
+<td>3. Wireframes</td>
+<td>Rough black-and-white layout of each page, no colors yet</td>
+<td>Layout of every key page agreed</td>
+<td><a href="#3k">UI/UX design</a></td>
+</tr>
+<tr>
+<td>4. Design system</td>
+<td>Decide colors, fonts, sizes, spacing, buttons, inputs</td>
+<td>Design tokens and basic components designed</td>
+<td><a href="#3d">Text and fonts</a>, <a href="#3e">Design consistency</a></td>
+</tr>
+<tr>
+<td>5. Final designs</td>
+<td>Full designs for phone and desktop, including every screen state</td>
+<td>Designs approved; tested with 5 users</td>
+<td><a href="#3e">Design consistency</a>, <a href="#3f">Screen states</a>, <a href="#3k">UI/UX design</a></td>
+</tr>
+<tr>
+<td>6. Project setup</td>
+<td>Create the project with TypeScript, linting, formatting, Git, folders by feature</td>
+<td>Project runs; checks run before each commit</td>
+<td><a href="#3i">Code quality</a></td>
+</tr>
+<tr>
+<td>7. CI pipeline</td>
+<td>Make tests and checks run automatically on every push</td>
+<td>Pipeline runs green</td>
+<td><a href="#3j">Testing</a></td>
+</tr>
+<tr>
+<td>8. Tokens in code</td>
+<td>Put the design tokens into code once</td>
+<td>Theme file done; dark mode works</td>
+<td><a href="#3e">Design consistency</a></td>
+</tr>
+<tr>
+<td>9. Base components</td>
+<td>Buttons, inputs, pop-ups, tables, notifications</td>
+<td>Components pass keyboard and accessibility checks</td>
+<td><a href="#3b">Accessibility</a>, <a href="#3e">Design consistency</a></td>
+</tr>
+<tr>
+<td>10. Layout</td>
+<td>Header, footer, menu, sidebar, page container</td>
+<td>Works on phone, tablet, desktop</td>
+<td><a href="#3e">Design consistency</a></td>
+</tr>
+<tr>
+<td>11. Pages (fake data)</td>
+<td>Build each page with sample data first</td>
+<td>Every page matches the design</td>
+<td><a href="#3a">Page structure</a></td>
+</tr>
+<tr>
+<td>12. Connect to the backend</td>
+<td>Replace sample data with real data</td>
+<td>Real data shows; all screen states work</td>
+<td><a href="#3f">Screen states</a>, <a href="#3i">Code quality</a></td>
+</tr>
+<tr>
+<td>13. Forms and login</td>
+<td>Build forms and connect login</td>
+<td>Forms submit; login works end to end</td>
+<td><a href="#3g">Forms</a>, <a href="#4-login-screens">Security: Login screens</a></td>
+</tr>
+<tr>
+<td>14. Tests</td>
+<td>Component and end-to-end tests</td>
+<td>Tests pass in CI</td>
+<td><a href="#3j">Testing</a></td>
+</tr>
+<tr>
+<td>15. Accessibility check</td>
+<td>Keyboard, screen reader, automatic scan</td>
+<td>WCAG 2.2 AA met</td>
+<td><a href="#3b">Accessibility</a>, <a href="#3j">Testing</a></td>
+</tr>
+<tr>
+<td>16. Speed check</td>
+<td>Measure and fix load and response time</td>
+<td>Core Web Vitals targets met</td>
+<td><a href="#3c">Page speed</a></td>
+</tr>
+<tr>
+<td>17. SEO</td>
+<td>Titles, descriptions, link previews, sitemap</td>
+<td>Lighthouse SEO 100; sitemap submitted</td>
+<td><a href="#3h">SEO</a></td>
+</tr>
+<tr>
+<td>18. Security check</td>
+<td>Go through all of Section 4</td>
+<td>All checks pass</td>
+<td><a href="#s4">All security checks</a></td>
+</tr>
+<tr>
+<td>19. Staging and review</td>
+<td>Deploy to a test site; others test on real devices</td>
+<td>Bugs fixed; approved</td>
+<td>—</td>
+</tr>
+<tr>
+<td>20. Launch</td>
+<td>Deploy to production</td>
+<td>Site live on HTTPS</td>
+<td>—</td>
+</tr>
+<tr>
+<td>21. Monitor and improve</td>
+<td>Watch errors, speed and user behavior</td>
+<td>Error and speed tracking active</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools by step:</strong> Figma (3–5) · Next.js, ESLint, Prettier, Husky, Git (6) · GitHub Actions (7) · Tailwind, CSS variables (8) · shadcn/ui (9) · TanStack Query, Zod (12) · React Hook Form, Auth.js (13) · Vitest, Testing Library, Playwright (14) · axe, Lighthouse, NVDA (15) · PageSpeed Insights (16) · Search Console (17) · securityheaders.com, npm audit (18) · Vercel (19–20) · Sentry, analytics (21)</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. Page structure (HTML)</h3>
+<ul>
+<li>Use the right tag for the job: <code>button</code> for actions, <code>a</code> for links, <code>nav</code> for menus, <code>main</code> for main content, <code>table</code> for tables.</li>
+<li>Only one main title (<code>h1</code>) per page; headings go in order (h1 → h2 → h3), no skipping.</li>
+<li>Every image has <code>alt</code> text describing it (or <code>alt=""</code> if it's only decoration).</li>
+<li>Set the page language: <code>&lt;html lang="en"&gt;</code>.</li>
+</ul>
+<h3 id="3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</h3>
+<blockquote>
+<p>In the EU, this is the law for consumer websites since 28 June 2025 (European Accessibility Act).</p>
+</blockquote>
+<ul>
+<li>Text is easy to read against its background (contrast at least 4.5 : 1).</li>
+<li>The whole site works with the keyboard only (Tab, Enter, Esc).</li>
+<li>You can always see which element is selected (visible focus outline). Sticky headers must not cover it.</li>
+<li>Buttons and links are at least <strong>24×24 px</strong> (44×44 px is better on phones).</li>
+<li>Don't use color alone to show meaning (errors need text or an icon, not just red).</li>
+<li>Videos have captions; animations can be turned off (respect the "reduce motion" setting).</li>
+<li>Form labels → see 3G. Login without puzzles → see Section 4. How to test → see 3J.</li>
+</ul>
+<h3 id="3c">C. Page speed (Google Core Web Vitals)</h3>
+<ul>
+<li>Main content shows in <strong>2.5 seconds or less</strong> (LCP).</li>
+<li>Page reacts to clicks/taps in <strong>0.2 seconds or less</strong> (INP).</li>
+<li>Nothing jumps around while loading (CLS <strong>0.1 or less</strong>) — always set image width/height.</li>
+<li>Use modern image formats (WebP/AVIF) and correctly sized images.</li>
+<li>Load images and code below the screen only when needed (lazy loading).</li>
+<li>Split JavaScript so each page loads only what it needs.</li>
+<li>Measure with PageSpeed Insights and real-user data, not only on your fast computer.</li>
+</ul>
+<h3 id="3d">D. Text and fonts</h3>
+<ul>
+<li>Body text at least 16px; inputs at least 16px on phones (otherwise iPhone zooms in).</li>
+<li>Line spacing 1.5–1.7 for paragraphs; 60–75 characters per line.</li>
+<li>One consistent size scale for headings.</li>
+<li>Use <code>rem</code> units so text grows when users zoom.</li>
+<li>Max 2 font families; load them without blocking text (<code>font-display: swap</code>).</li>
+</ul>
+<h3 id="3e">E. Design consistency</h3>
+<ul>
+<li>Colors, spacing, corner radius and fonts are defined once (design tokens) and reused.</li>
+<li>Spacing follows an 8px grid (8, 16, 24, 32…).</li>
+<li>One main accent color, the rest neutral; supports dark mode.</li>
+<li>Use a tested component library (e.g., shadcn/ui) instead of building menus and pop-ups from scratch.</li>
+<li>Works on phone (375px), tablet (768px) and desktop (1280px+).</li>
+</ul>
+<h3 id="3f">F. Screen states</h3>
+<ul>
+<li><strong>Loading:</strong> show a placeholder outline (skeleton), not a blank screen.</li>
+<li><strong>Empty:</strong> explain why it's empty and what to do next.</li>
+<li><strong>Error:</strong> say what went wrong in plain words and offer "Try again". The page keeps working when the internet drops or a request fails.</li>
+<li><strong>Success:</strong> confirm the action worked (message or notification).</li>
+<li>Buttons are disabled with "Saving…" while a request is running (prevents double clicks).</li>
+</ul>
+<h3 id="3g">G. Forms</h3>
+<ul>
+<li>One column, visible labels above the inputs.</li>
+<li>Never use the grey placeholder text as the label.</li>
+<li>Set the right input type so phones show the right keyboard (<code>email</code>, <code>tel</code>, numbers).</li>
+<li>Set <code>autocomplete</code> so browsers and password managers can fill it in (login: <code>username</code>, <code>current-password</code>; sign up: <code>new-password</code>).</li>
+<li>Check input when the user leaves the field, not on every key press.</li>
+<li>Error messages say what's wrong <strong>and how to fix it</strong>, right under the field.</li>
+<li>Never erase what the user typed after an error.</li>
+<li>Button says the action ("Create account", "Send message"), not "Submit".</li>
+<li>Mark optional fields "(optional)"; remove fields you don't really need.</li>
+</ul>
+<h3 id="3h">H. Search engines and link previews (SEO)</h3>
+<ul>
+<li>Public pages are rendered on the server (SSR/SSG), so Google sees the content.</li>
+<li>Every page has its own title (50–60 characters) and description (140–160 characters).</li>
+<li>Canonical tag (tells Google the main address of the page).</li>
+<li>Open Graph image and title, so links look good when shared.</li>
+<li>Clean addresses: <code>/blog/how-to-file-taxes</code>, not <code>/post?id=123</code>.</li>
+<li><code>sitemap.xml</code> and <code>robots.txt</code> exist.</li>
+</ul>
+<h3 id="3i">I. Code quality</h3>
+<ul>
+<li>TypeScript with <code>strict</code> mode; avoid <code>any</code>.</li>
+<li>Check data from the backend and forms with a validation library (Zod).</li>
+<li>Group files by feature (<code>features/auth</code>, <code>features/billing</code>).</li>
+<li>Automatic formatting and linting (Prettier, ESLint) before every commit.</li>
+</ul>
+<h3 id="3j">J. Testing</h3>
+<ul>
+<li>Component tests (React Testing Library).</li>
+<li>End-to-end tests for login and main user flows (Playwright).</li>
+<li>Accessibility: automatic scan (axe, Lighthouse) in CI, plus a manual screen reader test (NVDA on Windows, VoiceOver on Mac/iPhone).</li>
+<li>Test in Chrome, Safari and Firefox, and on a real phone.</li>
+<li>Nothing gets merged if tests fail.</li>
+</ul>
+<h3 id="3k">K. UI/UX design</h3>
+<p><strong>Understand users first</strong>
+- Talk to real users before designing: what are they trying to do, what frustrates them today?
+- Write the main user goals and tasks (e.g., "a clinic owner books a staff shift in under 1 minute").
+- Organize pages and menus the way users think, not the way the database is built (information architecture). Use the words your users use.</p>
+<p><strong>Visual design basics</strong>
+- <strong>Hierarchy:</strong> the most important thing on the screen is the biggest, boldest or highest. One primary button per screen.
+- <strong>Alignment:</strong> everything lines up to a grid; left-align text.
+- <strong>Proximity:</strong> related items sit close together; unrelated items have more space between them.
+- <strong>Contrast:</strong> important things stand out; everything else stays calm and neutral.
+- <strong>White space:</strong> empty space is not wasted — it makes the page easier to read and feel premium.
+- <strong>Consistency:</strong> the same thing always looks and behaves the same way everywhere.</p>
+<p><strong>Usability rules (Nielsen's 10 heuristics — the industry standard checklist)</strong>
+1. Show what's happening (loading, saved, step 2 of 3).
+2. Use the user's words and real-world conventions, not technical terms.
+3. Let users undo, cancel and go back easily.
+4. Be consistent with your own app and with common patterns users already know.
+5. Prevent errors before they happen (disable invalid options, confirm deletes).
+6. Show options instead of making users remember them.
+7. Add shortcuts for frequent users without confusing new users.
+8. Keep screens minimal — remove anything not needed.
+9. Error messages: plain language, say what happened and how to fix it.
+10. Help should be easy to find and focused on tasks, but the design should need little explanation.</p>
+<p><strong>Avoid AI slop (what makes a design look generated)</strong>
+- Avoid: purple-blue gradients everywhere, glowing blobs, glass cards, three identical cards with emoji icons, everything centered, fake dashboards and stock 3D people.
+- Avoid copy like "Unlock", "Elevate", "Seamless", "Revolutionize", "Supercharge", "Next-level", and vague claims with no numbers.
+- Instead: specific headlines (who + result), real numbers, real screenshots and photos, varied layouts, one accent color, and copy that sounds like a person talking.
+- Study well-crafted sites: Stripe, Linear, Vercel, Notion, Basecamp, Cal.com.</p>
+<p><strong>Testing designs</strong>
+- Test with <strong>5 users</strong> per round: watch them try real tasks without helping them. Five users find most of the big problems; fix them, then test again with 5 new people.
+- If you have very different user groups (e.g., admins and customers), test 3–5 from each.
+- Test early with wireframes or clickable prototypes — changing a design is cheaper than changing code.</p>
+<p><strong>Working in Figma</strong>
+- Build with components and variants (button: primary/secondary, default/hover/disabled) and auto layout.
+- Use the same tokens (colors, spacing, fonts) as the code.
+- Hand off designs with all states and screen sizes, plus notes on behavior.</p>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<h3 id="4-stop-malicious-scripts">Stop malicious scripts (XSS)</h3>
+<ul>
+<li>Never insert user text as raw HTML (<code>innerHTML</code>, <code>dangerouslySetInnerHTML</code>). If you must, clean it first with DOMPurify.</li>
+<li>Add a <strong>Content Security Policy (CSP)</strong> — a rule telling the browser which scripts may run. Test it in "report-only" mode first, then turn it on.</li>
+<li>Turn on <strong>Trusted Types</strong> in the CSP — it blocks unsafe HTML insertion. Works in all major browsers since early 2026.</li>
+</ul>
+<h3 id="4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</h3>
+<ul>
+<li><code>Strict-Transport-Security</code> — always use HTTPS.</li>
+<li><code>X-Content-Type-Options: nosniff</code> — browser won't guess file types.</li>
+<li><code>frame-ancestors</code> in the CSP — other sites can't embed yours in a hidden frame (clickjacking).</li>
+<li><code>Referrer-Policy</code> and <code>Permissions-Policy</code> set.</li>
+<li>Users never see technical error details or code traces (OWASP #10 risk: poor error handling).</li>
+<li>Check your site at securityheaders.com.</li>
+</ul>
+<h3 id="4-secrets-and-sessions">Secrets and sessions</h3>
+<ul>
+<li>No secret keys in frontend code — anything sent to the browser can be read by anyone.</li>
+<li>Store login sessions in secure cookies (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>), not in <code>localStorage</code>.</li>
+<li>Protect forms and actions against <strong>CSRF</strong> (fake requests sent from another site using the user's cookies) — <code>SameSite</code> cookies help, plus CSRF tokens from your framework.</li>
+<li>Don't put personal data in page addresses (URLs).</li>
+</ul>
+<h3 id="4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</h3>
+<ul>
+<li>Commit the lockfile and install with <code>npm ci</code>.</li>
+<li>Automatic update alerts on (Dependabot or Renovate); <code>npm audit</code> shows no high/critical problems.</li>
+<li>Scripts loaded from a CDN use <strong>Subresource Integrity</strong> (<code>integrity="..."</code>) so a changed file is blocked.</li>
+<li>Before adding a package, check it's popular, maintained, and spelled correctly (fake look-alike packages exist).</li>
+<li>Remove packages you no longer use.</li>
+</ul>
+<h3 id="4-login-screens">Login screens</h3>
+<ul>
+<li>Error message never reveals which part was wrong: "Incorrect email or password."</li>
+<li>Paste and password managers work (autocomplete values in 3G).</li>
+<li>Password rules (NIST, July 2025): at least <strong>15 characters</strong> if the password is the only login factor, <strong>8</strong> if there's also a 2-step code; allow at least 64; <strong>no forced symbol/uppercase rules</strong>; block known leaked passwords.</li>
+<li>Offer passkeys or 2-step verification.</li>
+<li>No puzzle CAPTCHAs (WCAG 2.2 rule) — use invisible checks like Cloudflare Turnstile.</li>
+<li>Too many failed attempts are slowed down or blocked (server does it; test it).</li>
+</ul>
+<h3 id="4-permissions">Permissions (OWASP #1 risk)</h3>
+<ul>
+<li>Hiding a button is not protection. Important rules (prices, permissions) are checked on the server for every action.</li>
+<li>Test it: change an ID in the address bar — you must get "not allowed", not someone else's data.</li>
+</ul>
+<h3 id="4-links-and-redirects">Links and redirects</h3>
+<ul>
+<li>After login, only redirect to your own site's pages (block <code>?next=https://other-site.com</code>).</li>
+<li>Links that open a new tab use <code>rel="noopener noreferrer"</code>.</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. What are Google's three page-speed targets?</summary>Main content in 2.5s (LCP), response to clicks in 0.2s (INP), layout shift 0.1 or less (CLS).</details>
+<details><summary>2. Minimum button/link size in WCAG 2.2?</summary>24×24 px (44×44 px recommended on phones).</details>
+<details><summary>3. Minimum password length: password only vs. with a 2-step code?</summary>15 characters alone; 8 with a 2-step code (NIST 2025).</details>
+<details><summary>4. Why is hiding an admin button not enough?</summary>Anyone can call the server directly. The server must check permission every time.</details>
+<details><summary>5. What does Subresource Integrity protect against?</summary>A file on a CDN being changed by an attacker; the browser refuses to run it.</details>
+<details><summary>6. Where should login sessions be stored?</summary>In secure cookies (HttpOnly, Secure, SameSite), not localStorage.</details>
+<details><summary>7. Why must login allow paste?</summary>So password managers work, and accessibility rules say users shouldn't have to memorize and retype.</details>
+<details><summary>8. What 4 states should every screen have?</summary>Loading, empty, error, success.</details>
+<details><summary>9. Why must phone inputs be at least 16px?</summary>iPhones zoom in on smaller inputs.</details>
+<details><summary>10. What's the safe way to show user-written HTML?</summary>Show it as plain text; if HTML is needed, clean it with DOMPurify first.</details>
+<details><summary>11. What is CSRF?</summary>Another site tricking the user's browser into sending a request to your site with their cookies. Stop it with SameSite cookies and CSRF tokens.</details>
+<details><summary>12. Which OWASP 2025 risks are new?</summary>#3 Software supply chain failures (outside packages) and #10 Mishandling of exceptional conditions (poor error handling).</details>
+<details><summary>13. How many users should you test a design with, and why?</summary>5 per round: they find most of the big problems; fix them and test again. 3–5 per group if user groups are very different.</details>
+<details><summary>14. Name 5 of Nielsen's 10 usability heuristics.</summary>Show system status; use the user's language; undo/cancel; consistency; prevent errors; recognition over recall; shortcuts; minimal design; helpful error messages; help and documentation.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Standard</th>
+<th>Latest version</th>
+<th>What's new that matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://owasp.org/Top10/2025/0x00_2025-Introduction/">OWASP Top 10</a> — top web risks</td>
+<td>2025</td>
+<td>Permissions still #1; bad configuration up to #2; outside packages new at #3; poor error handling new at #10</td>
+</tr>
+<tr>
+<td><a href="https://github.com/OWASP/ASVS">OWASP ASVS</a> — full security checklist</td>
+<td>5.0 (May 2025)</td>
+<td>Covers CSP, SRI and security headers in detail; use it for big projects</td>
+</tr>
+<tr>
+<td><a href="https://w3.org/WAI/standards-guidelines/wcag/new-in-22/">WCAG</a> — accessibility rules</td>
+<td>2.2</td>
+<td>24×24px targets, focus not hidden, no puzzles at login</td>
+</tr>
+<tr>
+<td><a href="https://www.siteimprove.com/blog/european-accessibility-act-what-june-2025-deadline-means/">European Accessibility Act</a></td>
+<td>In force 28 June 2025</td>
+<td>Accessibility is law for EU consumer sites</td>
+</tr>
+<tr>
+<td><a href="https://pages.nist.gov/800-63-4/sp800-63b/authenticators">NIST SP 800-63B</a> — password rules</td>
+<td>Rev. 4 (July 2025)</td>
+<td>15 chars password-only, 8 with MFA; no forced complexity</td>
+</tr>
+<tr>
+<td><a href="https://web.dev/articles/defining-core-web-vitals-thresholds">Core Web Vitals</a> — page speed</td>
+<td>Current</td>
+<td>Targets unchanged</td>
+</tr>
+<tr>
+<td><a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Nielsen's 10 usability heuristics</a></td>
+<td>Since 1994, still the standard</td>
+<td>The checklist used by UX teams to review designs</td>
+</tr>
+<tr>
+<td><a href="https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/">Testing with 5 users (NN/g)</a></td>
+<td>Still the guideline</td>
+<td>Many small tests beat one big test</td>
+</tr>
+<tr>
+<td><a href="https://caniuse.com/trusted-types">Trusted Types</a></td>
+<td>Baseline early 2026</td>
+<td>Now supported in Chrome, Edge, Firefox 148+, Safari 26+</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <a href="https://www.theregister.com/2025/11/11/new_owasp_top_ten_broken/">The Register — OWASP 2025 list</a>
+- <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">OWASP CSP Cheat Sheet</a>
+- <a href="https://developer.mozilla.org/docs/Web/Security/CSP">MDN — Content Security Policy</a>
+- <a href="https://web.dev/articles/trusted-types">web.dev — Trusted Types</a>
+- <a href="https://webaim.org/standards/wcag/wcag22">WebAIM — WCAG 2.2</a>
+- <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1994690">Mozilla — Ship Trusted Types (Firefox 148)</a></p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+</body>
+</html>
