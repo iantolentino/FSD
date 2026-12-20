@@ -96,8 +96,7 @@ details[open] summary::before{transform:rotate(90deg)}
 .card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
 .card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
-.connect{font:inherit;font-size:12px;color:var(--muted);background:none;border:1px dashed var(--line);border-radius:6px;padding:4px 10px;cursor:pointer;margin-top:16px}
-.connect:hover{color:var(--fg);border-color:var(--accent)}
+.connect{font-size:12px;color:var(--muted);margin-top:16px}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card .lastread-home{margin-top:10px;font-size:12px}
@@ -142,46 +141,25 @@ document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h)
 """
 
 HOME_SCRIPT = """
-// Last Read: the date is stored in each .md file ("**Last Read:** MM/DD/YYYY"), so it is saved in Git.
-// Changing a date writes it into the .md file through the browser's File System Access API (Chrome/Edge).
-const DB='fsd-reviewer', STORE='handles';
-const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
-const idbGet=async k=>{const d=await idb();return new Promise(ok=>{const q=d.transaction(STORE).objectStore(STORE).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})};
-const idbSet=async(k,v)=>{const d=await idb();return new Promise(ok=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(v,k);tx.oncomplete=ok})};
-const canWrite='showDirectoryPicker' in window;
-const connectBtn=document.querySelector('.connect');
-if(!canWrite)connectBtn.textContent='Saving to the .md files needs Chrome or Edge. Dates are kept in this browser only.';
-
-async function folder(ask){
-  let h=await idbGet('dir');
-  if(h&&(await h.queryPermission({mode:'readwrite'}))==='granted')return h;
-  if(h&&ask&&(await h.requestPermission({mode:'readwrite'}))==='granted')return h;
-  if(!ask)return null;
-  h=await showDirectoryPicker({mode:'readwrite'});await idbSet('dir',h);return h;
-}
-connectBtn.onclick=async()=>{if(!canWrite)return;try{const h=await folder(true);connectBtn.textContent='Connected to folder: '+h.name;}catch(e){}};
-folder(false).then(h=>{if(h)connectBtn.textContent='Connected to folder: '+h.name}).catch(()=>{});
-
-async function saveToMd(md,us){
-  const dir=await folder(true);
-  const fh=await dir.getFileHandle(md);
-  let text=await (await fh.getFile()).text();
-  const line='**Last Read:** '+us;
-  if(/^\\*\\*Last Read:\\*\\*.*$/m.test(text))text=text.replace(/^\\*\\*Last Read:\\*\\*.*$/m,line);
-  else text=text.replace(/^(# .*\\n)/,'$1\\n'+line+'\\n');
-  const w=await fh.createWritable();await w.write(text);await w.close();
-}
+// Last Read: when the page is opened through serve.py (start.bat), changing a date saves it into the
+// topic's .md file, rebuilds the pages, commits and pushes to GitHub.
+const served=['127.0.0.1','localhost'].includes(location.hostname);
+const note=document.querySelector('.connect');
+note.textContent=served?'Changing a date saves it to GitHub automatically.'
+  :'Dates you change here are kept in this browser only. To save them to GitHub, open the reviewer on your computer with start.bat.';
 document.querySelectorAll('.lr input').forEach(inp=>{
-  const md=inp.dataset.md, key='fsd-lastread-'+md, msg=inp.closest('.card').querySelector('.saved');
-  const local=localStorage.getItem(key);
-  if(local&&local>inp.value)inp.value=local;   // newer date saved in this browser but not built yet
+  const md=inp.dataset.md, msg=inp.closest('.card').querySelector('.saved');
+  const local=!served&&localStorage.getItem('fsd-lastread-'+md);
+  if(local&&local>inp.value)inp.value=local;
   inp.addEventListener('change',async()=>{
     if(!inp.value)return;
-    localStorage.setItem(key,inp.value);
-    const [y,m,d]=inp.value.split('-'), us=m+'/'+d+'/'+y;
-    if(!canWrite){msg.textContent='Saved in this browser only.';return;}
-    try{await saveToMd(md,us);msg.textContent='Saved to '+md+'. Commit it to keep it on GitHub.';connectBtn.textContent='Connected to folder: '+(await idbGet('dir')).name;}
-    catch(e){msg.textContent='Not saved to '+md+' ('+e.message+'). Kept in this browser.';}
+    if(!served){localStorage.setItem('fsd-lastread-'+md,inp.value);msg.textContent='Kept in this browser only.';return;}
+    inp.disabled=true;msg.textContent='Saving to GitHub…';
+    try{
+      const r=await fetch('/api/last-read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({md,date:inp.value})});
+      const d=await r.json();msg.textContent=d.ok?d.message+'.':'Not saved: '+d.message;
+    }catch(e){msg.textContent='Not saved: the start.bat window is closed.';}
+    inp.disabled=false;
   });
 });
 """
@@ -282,7 +260,7 @@ def main():
         '<p class="lead">Full Stack Development (FSD) and AI/LLM developer reviewer, based on current industry standards. '
         'Pick a topic to review.</p>'
         f'<div class="cards">{ready}</div>'
-        '<button class="connect" type="button">Connect folder (to save Last Read into the .md files)</button>'
+        '<p class="connect"></p>'
         f'<h2>Still missing for full stack development ({len(MISSING)})</h2>'
         '<p class="lead">Topics to write next. Each one gets its own page in the same format.</p>'
         f'<div class="cards">{todo}</div></main>'
