@@ -1,5 +1,7 @@
 # Maintenance and legacy code
 
+**Last Read:** not yet
+
 **Maintenance** = keeping software working, safe and easy to change after it ships: fixing bugs, upgrading dependencies, changing features, moving data and removing what's no longer needed. **Legacy code** = code that works and earns money but is hard to change — usually old, under-tested, or written by people who left.
 Most real jobs are mostly maintenance. Refactoring techniques are on the Fundamentals page; database migrations basics are on the Backend page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

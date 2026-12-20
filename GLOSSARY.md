@@ -1,5 +1,7 @@
 # Glossary
 
+**Last Read:** not yet
+
 Every important term in FSD, with a one-line plain meaning and the page that explains it. Use your browser's search (Ctrl+F) to find a term fast.
 
 ---

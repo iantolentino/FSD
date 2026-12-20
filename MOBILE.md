@@ -1,5 +1,7 @@
 # Mobile and cross-platform
 
+**Last Read:** not yet
+
 **Mobile development** = building apps for phones and tablets (iOS and Android). **Cross-platform** = one codebase that runs on both, using React Native (with Expo) or Flutter, instead of writing two separate native apps.
 APIs, login and data are on the Backend page; general UI/UX is on the Frontend page. This page covers what's different on mobile.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

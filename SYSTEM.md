@@ -1,5 +1,7 @@
 # System design and architecture
 
+**Last Read:** not yet
+
 **System design** = deciding the big parts of a system and how they work together before (and while) you build it: what services exist, where data lives, how parts talk, and how it handles more users and failures. **Architecture** = those decisions written down and kept consistent over time.
 Code structure inside one app is on the Backend page; hosting and monitoring are on the DevOps page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

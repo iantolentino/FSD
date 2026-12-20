@@ -102,10 +102,7 @@ details[open] summary::before{transform:rotate(90deg)}
 .card.topic:hover{border-color:var(--accent)}
 .card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
 .card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
-.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
-.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
-.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
-.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.card .lr{margin:14px 0 0;font-size:12px;color:var(--muted)}
 .card h3{margin:0 0 6px;font-size:17px}
 .card p{margin:0;color:var(--muted);font-size:14px}
 .card .lastread-home{margin-top:10px;font-size:12px}
@@ -179,32 +176,13 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
 document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
 """
 
-HOME_SCRIPT = """
-// Last Read: when the page is opened through serve.py (start.bat), changing a date saves it into the
-// topic's .md file, rebuilds the pages, commits and pushes to GitHub.
-const served=['127.0.0.1','localhost'].includes(location.hostname);
-document.querySelectorAll('.lr input').forEach(inp=>{
-  const md=inp.dataset.md, msg=inp.closest('.card').querySelector('.saved');
-  const local=!served&&localStorage.getItem('fsd-lastread-'+md);
-  if(local&&local>inp.value)inp.value=local;
-  inp.addEventListener('change',async()=>{
-    if(!inp.value)return;
-    if(!served){localStorage.setItem('fsd-lastread-'+md,inp.value);msg.textContent='Kept in this browser only.';return;}
-    inp.disabled=true;msg.textContent='Saving to GitHub…';
-    try{
-      const r=await fetch('/api/last-read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({md,date:inp.value})});
-      const d=await r.json();msg.textContent=d.ok?d.message+'.':'Not saved: '+d.message;
-    }catch(e){msg.textContent='Not saved: the start.bat window is closed.';}
-    inp.disabled=false;
-  });
-});
-"""
+HOME_SCRIPT = ""
 
 
 def last_read(md):
-    """Read '**Last Read:** MM/DD/YYYY' from the .md file, as YYYY-MM-DD for the date field."""
-    m = re.search(r"^\*\*Last Read:\*\*\s*(\d{2})/(\d{2})/(\d{4})", (ROOT / md).read_text(encoding="utf-8"), re.M)
-    return f"{m.group(3)}-{m.group(1)}-{m.group(2)}" if m else ""
+    """The '**Last Read:** MM/DD/YYYY' line from the .md file, or 'not yet'."""
+    m = re.search(r"^\*\*Last Read:\*\*\s*(\d{2}/\d{2}/\d{4})", (ROOT / md).read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "not yet"
 
 
 def slug(text):
@@ -323,8 +301,8 @@ def main():
     ready = "".join(
         f'<div class="card topic"><h3>{title}</h3><p>{html.escape(desc)}</p>'
         f'<a class="open" href="{page}">Open {title} →</a>'
-        f'<label class="lr">Last Read <input type="date" value="{last_read(md)}" data-md="{md}"></label>'
-        f'<div class="saved" aria-live="polite"></div></div>'
+        f'<p class="lr">Last read: {last_read(md)}</p>'
+        '</div>'
         for md, page, p, title, desc in TOPICS
     )
     todo = "".join(

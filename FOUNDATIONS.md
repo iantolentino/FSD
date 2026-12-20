@@ -1,5 +1,7 @@
 # Computer and network foundations
 
+**Last Read:** not yet
+
 **Computer foundations** = how the machine under your code works: operating systems, processes and threads, memory, concurrency, files and text encoding. **Network foundations** = how data actually travels between computers, below HTTP. Plus the **command line** you use every day, and the **statistics** developers need for metrics, A/B tests and AI evals.
 How the web works (URLs, HTTP, cookies) is on the Frontend page; DNS, HTTPS setup and CDNs are on the DevOps page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.

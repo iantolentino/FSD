@@ -111,7 +111,7 @@ Reviews your current changes like a senior reviewer, using the code review rules
 The same standards are a study book you can read in the browser.
 
 - Read it online at **https://daily-fsd.vercel.app**, or run `python build.py` and open **`index.html`** for a home page with a card for each topic. Each topic page has a menu on the left, links that jump between sections, and review questions that reveal their answers when you click.
-- **Last Read:** run **`start.bat`** and change a topic's date on the home page. The date is saved into the topic's `.md` file, committed and pushed to GitHub. If you open the pages directly or on GitHub Pages, the date stays in that browser only.
+- **Last Read:** each card on the home page shows when you last read that topic. To change it, edit the line `**Last Read:** MM/DD/YYYY` near the top of the topic's `.md` file (e.g., `FRONTEND.md`), then commit and push. Vercel updates the site.
 
 ## Maintaining FSD
 
@@ -121,7 +121,6 @@ The same standards are a study book you can read in the browser.
 | Topic `.md` files | The standards. Edit these |
 | `*.html` | The generated pages. Don't edit them by hand |
 | `build.py` | Turns the `.md` files into `.html` pages and checks every "Where to read" link |
-| `serve.py`, `start.bat` | Run FSD locally and save Last Read to GitHub |
 
 After editing a topic, rebuild the pages (needs Python 3 and `pip install markdown`):
 

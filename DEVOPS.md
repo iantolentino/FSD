@@ -1,5 +1,7 @@
 # DevOps, cloud and hosting
 
+**Last Read:** not yet
+
 **DevOps** = the way code gets from your computer to users safely, quickly and repeatedly: version control, automatic checks, automatic deployment and running the app. **Cloud and hosting** = where the app actually runs, and the services around it (domains, HTTPS, storage, CDN).
 Backups, secrets, team access and cloud account security are on the Security page; this page points there instead of repeating them.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
