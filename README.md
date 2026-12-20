@@ -48,19 +48,13 @@ No cloning needed. You install one file, `SKILLS.md`, and the AI reads the topic
 
 ### Claude Code: install as a skill command
 
-**For all your projects** (PowerShell):
+One command (works in Terminal on macOS, Linux and Windows):
 
-```powershell
-New-Item -ItemType Directory -Force "$HOME\.claude\skills\fsd" | Out-Null; Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile "$HOME\.claude\skills\fsd\SKILL.md"
+```
+curl -fsSL --create-dirs -o ~/.claude/skills/fsd/SKILL.md https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
 ```
 
-**For all your projects** (macOS / Linux):
-
-```bash
-mkdir -p ~/.claude/skills/fsd && curl -fsSL https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -o ~/.claude/skills/fsd/SKILL.md
-```
-
-**For one project only:** use `.claude\skills\fsd` (or `.claude/skills/fsd`) in the project folder instead of the home folder.
+Or just tell Claude Code: *"Install the skill from https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md as fsd."*
 
 **Use it:**
 - Type **`/fsd`** in Claude Code to start it, or `/fsd audit`, `/fsd audit security`, `/fsd plan login page`, `/fsd review`.
@@ -69,15 +63,13 @@ mkdir -p ~/.claude/skills/fsd && curl -fsSL https://raw.githubusercontent.com/ia
 
 ### Cursor, GitHub Copilot, Codex and other assistants
 
-Download `SKILLS.md` into the file your assistant reads for project instructions:
+Save `SKILLS.md` as your assistant's instructions file: `.cursor/rules/fsd.mdc` (Cursor), `.github/copilot-instructions.md` (Copilot) or `AGENTS.md` (Codex and others). For example:
 
-| Assistant | Command (run in your project folder) |
-|-----------|--------------------------------------|
-| Cursor | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile .cursor\rules\fsd.mdc` |
-| GitHub Copilot | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile .github\copilot-instructions.md` |
-| Codex and other agents | `Invoke-WebRequest https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md -OutFile AGENTS.md` |
+```
+curl -fsSL -o AGENTS.md https://raw.githubusercontent.com/iantolentino/FSD/main/SKILLS.md
+```
 
-Make the folder first if it doesn't exist (`New-Item -ItemType Directory -Force .cursor\rules`). If you already have one of these files, add the contents of `SKILLS.md` to it instead of replacing it.
+If you already have that file, add the contents of `SKILLS.md` to it instead of replacing it.
 
 ### Any chat assistant
 
