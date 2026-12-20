@@ -136,7 +136,17 @@ body.toc-open .layout .toc{transform:none;visibility:visible}
 .scrim{position:fixed;inset:44px 0 0;z-index:4;background:rgba(0,0,0,.5)}
 body.nav-open .scrim,body.toc-open .scrim{display:block}
 }
-.enter-forward .window{transform:translateX(100%);opacity:.4}.enter-back .window{transform:translateX(-100%);opacity:.4}
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.4s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+::view-transition-old(root){animation:fsd-out-left .4s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:fsd-in-right .4s cubic-bezier(.4,0,.2,1) both}
+html.back::view-transition-old(root){animation-name:fsd-out-right}
+html.back::view-transition-new(root){animation-name:fsd-in-left}
+@keyframes fsd-out-left{to{transform:translateX(-100%)}}
+@keyframes fsd-out-right{to{transform:translateX(100%)}}
+@keyframes fsd-in-right{from{transform:translateX(100%)}}
+@keyframes fsd-in-left{from{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 """
 
 PAGE = """<!DOCTYPE html>
@@ -148,7 +158,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
 <meta name="theme-color" content="#1c1c1e">
 <style>{css}</style>
-<script>try{{var d=sessionStorage.getItem("fsd-dir");if(d&&!matchMedia("(prefers-reduced-motion: reduce)").matches){{document.documentElement.classList.add("enter-"+d);setTimeout(function(){{document.documentElement.classList.remove("enter-forward","enter-back")}},1500)}}}}catch(e){{}}</script>
+<script>try{{var a=navigation&&navigation.activation;var back=sessionStorage.getItem("fsd-dir")==="back"||(a&&a.navigationType==="traverse");document.documentElement.classList.toggle("back",!!back);sessionStorage.removeItem("fsd-dir")}}catch(e){{}}</script>
 </head>
 <body>
 <div class="window">
@@ -156,7 +166,6 @@ PAGE = """<!DOCTYPE html>
 {content}
 </div>
 <script>{script}</script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script>{transition}</script>
 <script>{menu}</script>
 </body>
@@ -329,40 +338,24 @@ def main():
 
 # Page slide: opening a topic slides right-to-left; going Home slides left-to-right.
 TRANSITION = r"""
+// Page slide (browser View Transitions): opening a topic slides right-to-left; going Home slides left-to-right.
 (function(){
   const root=document.documentElement;
-  const clearEnter=()=>root.classList.remove('enter-forward','enter-back');
-  if(!window.gsap){ clearEnter(); sessionStorage.removeItem('fsd-dir'); return; }
-  const win=document.querySelector('.window');
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
-  const dir=sessionStorage.getItem('fsd-dir');
-  sessionStorage.removeItem('fsd-dir');
-  if(dir && !reduce){
-    gsap.set(win,{xPercent:dir==='back'?-100:100,opacity:0.4});
-    clearEnter();
-    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
-      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
-  }
-  clearEnter();
-  addEventListener('pageshow',e=>{ if(e.persisted){
-    clearEnter(); sessionStorage.removeItem('fsd-dir');
-    document.body.classList.remove('nav-open','toc-open');
-    gsap.killTweensOf(win); gsap.set(win,{clearProps:'transform,opacity'});
-  }});
+  const isHome=h=>/(^|\/)(index\.html)?$/.test(h);
   document.addEventListener('click',e=>{
     const a=e.target.closest('a[href]');
-    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    if(!a||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
     const href=a.getAttribute('href');
     if(!/^[\w-]+\.html$/.test(href)) return;
-    if(href===location.pathname.split('/').pop()) return;
-    e.preventDefault();
     const back=isHome(href);
+    root.classList.toggle('back',back);
     sessionStorage.setItem('fsd-dir',back?'back':'forward');
     document.body.classList.remove('nav-open','toc-open');
-    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
-      onComplete:()=>{location.href=href;}});
   });
+  addEventListener('pageswap',e=>{
+    if(e.activation&&e.activation.navigationType==='traverse') root.classList.add('back');
+  });
+  addEventListener('pageshow',e=>{ if(e.persisted) document.body.classList.remove('nav-open','toc-open'); });
 })();
 """
 
