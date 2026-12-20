@@ -80,8 +80,8 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html" class="here">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
-<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What backend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. API design</a></li><li class="l3"><a href="#3b">B. Code structure</a></li><li class="l3"><a href="#3c">C. Database</a></li><li class="l3"><a href="#3d">D. Business logic and background work</a></li><li class="l3"><a href="#3e">E. Errors and logging</a></li><li class="l3"><a href="#3f">F. Code quality and config</a></li><li class="l3"><a href="#3g">G. Performance and scaling</a></li><li class="l3"><a href="#3h">H. Testing</a></li><li class="l3"><a href="#3i">I. Payments and integrations</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-authorization">Authorization — who can do what (OWASP #1 web risk, API #1 risk)</a></li><li class="l3"><a href="#4-authentication">Authentication</a></li><li class="l3"><a href="#4-input-and-injection">Input and injection</a></li><li class="l3"><a href="#4-abuse-and-resource-limits">Abuse and resource limits (API #4 risk)</a></li><li class="l3"><a href="#4-secrets-and-configuration">Secrets and configuration (OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-errors">Errors (OWASP #10 risk: poor error handling)</a></li><li class="l3"><a href="#4-outside-code-and-services">Outside code and services (OWASP #3 risk: supply chain)</a></li><li class="l3"><a href="#4-data-protection">Data protection</a></li><li class="l3"><a href="#4-security-testing">Security testing</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="be">Backend</h1>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html">Fundamentals</a><a href="frontend.html">Frontend</a><a href="backend.html" class="here">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What backend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. API design</a></li><li class="l3"><a href="#3b">B. Code structure</a></li><li class="l3"><a href="#3c">C. Database</a></li><li class="l3"><a href="#3d">D. Business logic and background work</a></li><li class="l3"><a href="#3e">E. Errors and logging</a></li><li class="l3"><a href="#3f">F. Code quality and config</a></li><li class="l3"><a href="#3g">G. Performance</a></li><li class="l3"><a href="#3h">H. Testing</a></li><li class="l3"><a href="#3i">I. Payments and integrations</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-authorization">Authorization — who can do what (OWASP #1 web risk, API #1 risk)</a></li><li class="l3"><a href="#4-authentication">Authentication</a></li><li class="l3"><a href="#4-input-and-injection">Input and injection</a></li><li class="l3"><a href="#4-abuse-and-resource-limits">Abuse and resource limits (API #4 risk)</a></li><li class="l3"><a href="#4-secrets-and-configuration">Secrets and configuration (OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-errors">Errors (OWASP #10 risk: poor error handling)</a></li><li class="l3"><a href="#4-outside-code-and-services">Outside code and services (OWASP #3 risk: supply chain)</a></li><li class="l3"><a href="#4-data-protection">Data protection</a></li><li class="l3"><a href="#4-security-testing">Security testing</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="be">Backend</h1>
 <p><strong>Backend</strong> = everything that runs on the server: it receives requests, applies the rules, stores data, and sends answers back to the frontend.
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.</p>
@@ -229,7 +229,7 @@ The "Where to read" column tells you which section below explains how to do that
 </tr>
 <tr>
 <td>15. Performance check</td>
-<td>Fix slow queries, add indexes and caching, load test</td>
+<td>Fix slow queries and add indexes; load test (see Testing page)</td>
 <td>Key endpoints answer fast under load</td>
 <td><a href="#3g">Performance</a></td>
 </tr>
@@ -259,7 +259,7 @@ The "Where to read" column tells you which section below explains how to do that
 </tr>
 <tr>
 <td>20. Monitor and improve</td>
-<td>Watch errors, slow endpoints, costs</td>
+<td>Watch errors, slow endpoints, costs (see DevOps page)</td>
 <td>Alerts active</td>
 <td><a href="#3e">Errors and logging</a></td>
 </tr>
@@ -325,7 +325,7 @@ The "Where to read" column tells you which section below explains how to do that
 - Use an <strong>HNSW</strong> index by default (fast and accurate); IVFFlat only for very large, rarely changing data where build time or memory matters.
 - Filter by user or permissions in the same query, so AI search never returns other users' data.</p>
 <p><strong>Backups and safety</strong>
-- Automatic daily backups plus point-in-time recovery; <strong>test restoring</strong> them regularly.
+- Automatic daily backups plus point-in-time recovery; <strong>test restoring</strong> them regularly. (Backup rules for the whole system: Security page; how much data loss and downtime is OK: System design page.)
 - Separate databases for development, staging and production; never test on production data.
 - Encrypt the database at rest and connect over TLS.
 - Plan for growth: read replicas for heavy reading, archiving old data, partitioning very large tables.</p>
@@ -342,8 +342,8 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Logs are structured (JSON) with a <strong>request ID</strong> so you can follow one request across services.</li>
 <li>Log important events: logins, failed logins, permission denials, payments, errors.</li>
 <li>Never log passwords, tokens, card numbers, or full personal data.</li>
-<li>Error tracking (Sentry) and alerts when error rates or response times jump.</li>
 <li>A health check endpoint (<code>/health</code>) for monitoring.</li>
+<li>Error tracking, metrics, traces and alerts: see Monitoring and observability on the DevOps page.</li>
 </ul>
 <h3 id="3f">F. Code quality and config</h3>
 <ul>
@@ -353,23 +353,19 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Automatic formatting and linting (Prettier/ESLint or Ruff) before every commit.</li>
 <li>Same setup in every environment (Docker), only config differs.</li>
 </ul>
-<h3 id="3g">G. Performance and scaling</h3>
+<h3 id="3g">G. Performance</h3>
 <ul>
 <li>Measure first — find slow endpoints and queries before optimizing.</li>
-<li>Cache data that's read often and changes rarely (Redis), with a clear expiry.</li>
-<li>Keep the server stateless (sessions in database/Redis, files in object storage like S3) so you can run more copies.</li>
-<li>Compress responses (gzip/brotli); return only the fields needed.</li>
-<li>Load test key endpoints before launch (k6).</li>
+<li>Fix the database first: indexes, no N+1 queries, <a href="#3c">only the columns you need</a>.</li>
+<li>Compress responses (gzip/brotli); return only the fields needed; paginate lists.</li>
+<li>Store dates and times in <strong>UTC</strong> (<code>timestamptz</code>) and convert to the user's time zone only when showing them.</li>
+<li>Caching, stateless servers and scaling out: see the System design page. Load testing: see the Testing page.</li>
 </ul>
 <h3 id="3h">H. Testing</h3>
-<ul>
-<li>Unit tests for business rules in the service layer.</li>
-<li>Integration tests against a real test database (Docker/Testcontainers), not mocks.</li>
-<li><strong>Permission tests:</strong> user A cannot read or change user B's data; normal users can't call admin endpoints.</li>
-<li>Tests for errors and edge cases: bad input, missing data, duplicates, very large input.</li>
-<li>Contract tests or schema checks so the API matches the OpenAPI spec.</li>
-<li>Nothing gets merged if tests fail.</li>
-</ul>
+<p>The full testing guide is on the Testing page. Backend-specific must-haves:
+- Integration tests against a real test database (Docker/Testcontainers), not mocks.
+- <strong>Permission tests:</strong> user A cannot read or change user B's data; normal users can't call admin endpoints.
+- Contract tests or schema checks so the API matches the OpenAPI spec.</p>
 <h3 id="3i">I. Payments and integrations</h3>
 <p><strong>Working with any outside service</strong>
 - Wrap each service in one module (<code>payments.service.ts</code>, <code>email.service.ts</code>) so the rest of the code doesn't depend on the vendor directly — easier to test and to switch.
@@ -473,6 +469,7 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Collect only the personal data you need; delete it when no longer needed.</li>
 <li>Return only the fields the user should see (don't send whole database rows).</li>
 <li>Follow privacy laws for your users (e.g., GDPR in the EU, Data Privacy Act in the Philippines).</li>
+<li><strong>Audit log</strong> for important changes (who changed what, when, from where): permission changes, admin actions, payments, data exports and deletes. Append-only, so it can't be edited, and kept for an agreed time.</li>
 </ul>
 <h3 id="4-security-testing">Security testing</h3>
 <ul>

@@ -19,6 +19,7 @@ Sources and what's new are at the bottom.
 | Shared parts | Header and menu, footer, sidebar, pop-ups, notifications, loading and error messages |
 | Design and UX | User research, page organization, wireframes, visual design, usability testing, Figma |
 | How the web works | URLs, DNS, HTTP and status codes, HTTPS, cookies, browser storage, CORS, caching, rendering, the event loop |
+| Languages and analytics | Date, number and money formats, translations, time zones, product analytics, A/B tests |
 | Under the hood | HTML, CSS, JavaScript/TypeScript, calling the backend, page speed, accessibility, browser security |
 
 ---
@@ -131,11 +132,10 @@ The "Where to read" column tells you which section below explains how to do that
 - Automatic formatting and linting (Prettier, ESLint) before every commit.
 
 ### J. Testing
-- Component tests (React Testing Library).
-- End-to-end tests for login and main user flows (Playwright).
-- Accessibility: automatic scan (axe, Lighthouse) in CI, plus a manual screen reader test (NVDA on Windows, VoiceOver on Mac/iPhone).
+The full testing guide is on the Testing page. Frontend-specific must-haves:
+- Component tests (React Testing Library) and E2E tests for login and main flows (Playwright).
+- Accessibility: automatic scan (axe) plus a manual screen reader test (NVDA on Windows, VoiceOver on Mac/iPhone).
 - Test in Chrome, Safari and Firefox, and on a real phone.
-- Nothing gets merged if tests fail.
 
 ### K. UI/UX design
 **Understand users first**
@@ -196,6 +196,22 @@ The "Where to read" column tells you which section below explains how to do that
 - **The event loop:** JavaScript runs on one main thread; long tasks freeze the page. Use `async`/`await` for network calls and move heavy work off the main thread (web workers).
 - **Real-time:** polling (ask repeatedly), Server-Sent Events (server pushes updates), WebSockets (two-way).
 - **Browser dev tools:** Elements, Console, Network (see every request, status and timing), Performance, Application (cookies, storage), Lighthouse.
+
+### M. Languages, regions and time
+- Even a one-language app should format **dates, numbers and money** for the user's locale with `Intl` (`Intl.DateTimeFormat`, `Intl.NumberFormat`) — e.g., ₱1,250.00.
+- Show times in the user's time zone; the backend stores UTC.
+- If you support several languages: keep all text in translation files (i18next, next-intl, FormatJS), never hard-coded; use keys, not English sentences, as IDs.
+- Handle plurals and word order with the library (ICU messages), not string joining.
+- Leave room for longer text (German and Filipino can be 30%+ longer than English).
+- Set `<html lang>` per language and `hreflang` links for SEO; support right-to-left (`dir="rtl"`) if you add Arabic or Hebrew.
+
+### N. Product analytics and experiments
+- Decide the few **key metrics** first (sign-ups, activation, retention, conversion), then track the events that measure them.
+- Name events consistently (`signup_completed`, `checkout_started`) and document them in a tracking plan.
+- Ask for consent before analytics cookies where the law requires it (see the Security page); don't send personal data to analytics.
+- Prefer privacy-friendly tools (Plausible, PostHog self-hosted) or server-side tracking where possible.
+- **A/B tests:** change one thing, decide the success metric and sample size **before** starting, run until the planned end, and don't stop early when it "looks good".
+- Use feature flags to run experiments (see the DevOps page) and remove losing variants afterwards.
 
 ---
 
@@ -266,6 +282,8 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>17. What does CORS do?</summary>Lets a server say which other origins may read its responses. Without it, the browser's same-origin policy blocks them.</details>
 <details><summary>18. CSR vs SSR vs SSG?</summary>CSR: the browser builds the page with JS. SSR: the server sends ready HTML per request. SSG: HTML built ahead of time. SSR/SSG are better for SEO and first load.</details>
 <details><summary>19. Why should JavaScript avoid long tasks?</summary>JS runs on one main thread; a long task freezes clicks and typing (bad INP). Split work, use async, or move it to a web worker.</details>
+<details><summary>20. How should you show money and dates to users?</summary>Format them with `Intl` for the user's locale and time zone (e.g., ₱1,250.00); store times in UTC.</details>
+<details><summary>21. What's the most common A/B testing mistake?</summary>Stopping early when results look good. Decide the metric and sample size first and run to the planned end.</details>
 
 ---
 

@@ -97,7 +97,7 @@ The "Where to read" column tells you which section below explains how to do that
 - Use a **CDN** for static files and cached pages.
 - **Rate limit** to protect the system from spikes and abuse.
 - **Autoscaling** adds servers on load — set a maximum to control cost.
-- Load test before big launches (see the Testing page).
+- Load test before big launches (see the Testing page) to find the bottleneck.
 
 ### G. Reliability
 - Assume every part will fail. Ask "what happens when X is down?" for each part.
@@ -105,7 +105,7 @@ The "Where to read" column tells you which section below explains how to do that
 - **Circuit breaker:** stop calling a failing service for a while instead of piling up requests.
 - **Graceful degradation:** if recommendations are down, show the page without them.
 - **No single point of failure** for critical parts: run at least 2 copies across availability zones.
-- **Backups** and a tested restore; know your **RPO** (how much data you can lose) and **RTO** (how long you can be down).
+- Know your **RPO** (how much data you can lose) and **RTO** (how long you can be down); they decide how often you back up and how fast you must restore (backup rules: Security page).
 - **Idempotency keys** so retried requests don't double-charge or double-create.
 - Run critical workloads in more than one zone; multi-region only when the business truly needs it (it's expensive).
 

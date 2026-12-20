@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming fundamentals — FSD</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
+<meta name="theme-color" content="#1c1c1e">
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html" class="here">Fundamentals</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What programming fundamentals cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Clean code</a></li><li class="l3"><a href="#3b">B. Design principles</a></li><li class="l3"><a href="#3c">C. Design patterns</a></li><li class="l3"><a href="#3d">D. Data structures</a></li><li class="l3"><a href="#3e">E. Algorithms and Big O</a></li><li class="l3"><a href="#3f">F. Problem solving</a></li><li class="l3"><a href="#3g">G. Language skills</a></li><li class="l3"><a href="#3h">H. Refactoring and debugging</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-secure-coding-habits">Secure coding habits</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fu">Programming fundamentals</h1>
+<p><strong>Programming fundamentals</strong> = the skills under every other page: writing clean, readable code, structuring it well, choosing the right data structures and algorithms, and knowing your language deeply. Big companies test these in interviews and expect them in every pull request.
+Team rules for code review are on the Team page; testing is on the Testing page.
+Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What programming fundamentals cover</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean code</td>
+<td>Naming, small functions, readability, comments, formatting</td>
+</tr>
+<tr>
+<td>Design principles</td>
+<td>SOLID, DRY, KISS, YAGNI, separation of concerns, composition</td>
+</tr>
+<tr>
+<td>Design patterns</td>
+<td>Common solutions: strategy, factory, adapter, observer, repository, dependency injection</td>
+</tr>
+<tr>
+<td>Data structures</td>
+<td>Arrays, hash maps, sets, stacks, queues, trees, graphs, heaps</td>
+</tr>
+<tr>
+<td>Algorithms</td>
+<td>Big O, sorting, searching, recursion, two pointers, BFS/DFS, dynamic programming</td>
+</tr>
+<tr>
+<td>Language skills</td>
+<td>TypeScript/JavaScript (and Python) in depth: types, async, errors, modules</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Reproducing, reading errors, debuggers, narrowing down</td>
+</tr>
+<tr>
+<td>Refactoring</td>
+<td>Improving code safely in small steps</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>How to write a piece of code properly, from understanding to a clean, merged change.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Understand</td>
+<td>Restate the problem, inputs, outputs and edge cases</td>
+<td>You can explain it in two sentences</td>
+<td><a href="#3f">Problem solving</a></td>
+</tr>
+<tr>
+<td>2. Choose data structures</td>
+<td>Pick structures that make the main operations fast</td>
+<td>Main operations' Big O known</td>
+<td><a href="#3d">Data structures</a></td>
+</tr>
+<tr>
+<td>3. Choose the approach</td>
+<td>Simplest algorithm that meets the size and speed needs</td>
+<td>Approach and its Big O written</td>
+<td><a href="#3e">Algorithms and Big O</a></td>
+</tr>
+<tr>
+<td>4. Write tests first (or alongside)</td>
+<td>Cases for normal, edge and error input</td>
+<td>Tests fail for the right reason</td>
+<td><a href="#3f">Problem solving</a></td>
+</tr>
+<tr>
+<td>5. Write the code</td>
+<td>Clear names, small functions, typed</td>
+<td>Tests pass</td>
+<td><a href="#3a">Clean code</a>, <a href="#3g">Language skills</a></td>
+</tr>
+<tr>
+<td>6. Structure it</td>
+<td>Separate concerns; apply a pattern only if it simplifies</td>
+<td>Each module has one job</td>
+<td><a href="#3b">Design principles</a>, <a href="#3c">Design patterns</a></td>
+</tr>
+<tr>
+<td>7. Handle errors</td>
+<td>Validate input; handle and report failures clearly</td>
+<td>Errors tested</td>
+<td><a href="#3g">Language skills</a></td>
+</tr>
+<tr>
+<td>8. Refactor</td>
+<td>Clean up with tests green</td>
+<td>Code reads like a short story</td>
+<td><a href="#3h">Refactoring and debugging</a></td>
+</tr>
+<tr>
+<td>9. Self-review</td>
+<td>Read your diff as a reviewer would</td>
+<td>Ready for review</td>
+<td><a href="#3a">Clean code</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools:</strong> TypeScript, ESLint, Prettier · VS Code / JetBrains debugger · Chrome DevTools · Python + Ruff, mypy · LeetCode / NeetCode (algorithm practice)</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. Clean code</h3>
+<ul>
+<li><strong>Names say what things are:</strong> <code>unpaidInvoices</code>, not <code>data2</code>; functions are verbs (<code>calculateTotal</code>); booleans read as questions (<code>isActive</code>, <code>hasAccess</code>).</li>
+<li><strong>Small functions</strong> that do one thing; if you need "and" to describe it, split it.</li>
+<li>Few parameters (≤3); pass an object for more.</li>
+<li><strong>Return early</strong> instead of deep nesting.</li>
+<li>No magic numbers or strings: use named constants (<code>MAX_LOGIN_ATTEMPTS = 5</code>).</li>
+<li>Comments explain <strong>why</strong>; the code shows what. Delete commented-out code (Git remembers it).</li>
+<li>Consistent formatting, enforced by a tool (Prettier, Ruff).</li>
+<li>Keep functions pure where possible (same input → same output, no hidden side effects).</li>
+<li>Prefer immutable data; don't change objects you didn't create.</li>
+<li>Code is read far more than written — optimize for the next reader.</li>
+</ul>
+<h3 id="3b">B. Design principles</h3>
+<ul>
+<li><strong>SOLID:</strong></li>
+<li><strong>S</strong>ingle responsibility — one reason to change per module/class.</li>
+<li><strong>O</strong>pen/closed — add behavior by adding code, not editing working code.</li>
+<li><strong>L</strong>iskov substitution — a subtype must work anywhere its parent type does.</li>
+<li><strong>I</strong>nterface segregation — small, focused interfaces.</li>
+<li><strong>D</strong>ependency inversion — depend on interfaces, not concrete details (pass the database client in; don't create it inside).</li>
+<li><strong>DRY</strong> (don't repeat yourself) — but only for the same <em>knowledge</em>; two similar-looking lines aren't always duplication. Wait for the third copy before abstracting.</li>
+<li><strong>KISS</strong> (keep it simple) and <strong>YAGNI</strong> (you aren't gonna need it): build for today's needs.</li>
+<li><strong>Separation of concerns:</strong> UI, business logic and data access in different places.</li>
+<li><strong>Composition over inheritance:</strong> combine small pieces instead of deep class trees.</li>
+<li><strong>Low coupling, high cohesion:</strong> modules know little about each other; things that change together live together.</li>
+</ul>
+<h3 id="3c">C. Design patterns</h3>
+<p>Use a pattern when it removes complexity, not to show you know it.
+- <strong>Strategy:</strong> swap algorithms behind one interface (different shipping fee rules).
+- <strong>Factory:</strong> one place that decides which object to create.
+- <strong>Adapter:</strong> wrap an outside library or API so your code uses your own interface (payment providers).
+- <strong>Observer / pub-sub:</strong> notify many listeners of an event (UI state, domain events).
+- <strong>Repository:</strong> hide database queries behind functions like <code>findUserByEmail</code>.
+- <strong>Dependency injection:</strong> pass dependencies in, so code is testable and swappable.
+- <strong>Decorator / middleware:</strong> add behavior around something (logging, auth checks).
+- <strong>Singleton:</strong> one shared instance (e.g., a database pool) — use sparingly; it makes testing harder.</p>
+<h3 id="3d">D. Data structures</h3>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Good for</th>
+<th>Typical speed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Array / list</td>
+<td>Ordered items, access by index</td>
+<td>Index O(1); search O(n); insert in middle O(n)</td>
+</tr>
+<tr>
+<td>Hash map (object, <code>Map</code>, dict)</td>
+<td>Look up by key</td>
+<td>Get/set O(1) average</td>
+</tr>
+<tr>
+<td>Set</td>
+<td>Unique items, "have I seen this?"</td>
+<td>Has/add O(1) average</td>
+</tr>
+<tr>
+<td>Stack</td>
+<td>Undo, matching brackets, DFS</td>
+<td>Push/pop O(1)</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>Process in order, BFS, jobs</td>
+<td>Enqueue/dequeue O(1)</td>
+</tr>
+<tr>
+<td>Heap / priority queue</td>
+<td>Always get the smallest/largest next</td>
+<td>Push/pop O(log n)</td>
+</tr>
+<tr>
+<td>Tree (binary search tree, trie)</td>
+<td>Sorted data, prefixes/autocomplete</td>
+<td>O(log n) when balanced</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>Networks, relationships, routes</td>
+<td>Depends on algorithm</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>The most common speed-up in real code: replace a nested loop search with a <strong>hash map or set</strong> lookup.</li>
+</ul>
+<h3 id="3e">E. Algorithms and Big O</h3>
+<ul>
+<li><strong>Big O</strong> describes how time or memory grows with input size: O(1) constant, O(log n), O(n), O(n log n), O(n²), O(2ⁿ).</li>
+<li>Know the common ones: <strong>binary search</strong> (O(log n) on sorted data), <strong>sorting</strong> (O(n log n); use the built-in sort), <strong>two pointers</strong>, <strong>sliding window</strong>, <strong>recursion</strong>, <strong>BFS/DFS</strong> on trees and graphs, <strong>dynamic programming</strong> (save answers to sub-problems).</li>
+<li>Think about input size: n = 100 → almost anything works; n = 1,000,000 → you need O(n) or O(n log n).</li>
+<li>In web apps, the biggest wins are usually fewer <strong>database queries and network calls</strong>, not clever algorithms.</li>
+<li>Practice for interviews: solve problems by pattern (arrays/hashing, two pointers, sliding window, stack, binary search, linked list, trees, graphs, heaps, DP).</li>
+</ul>
+<h3 id="3f">F. Problem solving</h3>
+<ul>
+<li>Restate the problem; list inputs, outputs and <strong>edge cases</strong> (empty, one item, duplicates, very large, invalid, null).</li>
+<li>Work a small example by hand first.</li>
+<li>Start with a simple working solution, then improve it if needed.</li>
+<li>Write tests for the examples and edge cases (TDD helps here).</li>
+<li>Say your thinking out loud in interviews and pair programming.</li>
+<li>When stuck: simplify the problem, try a different data structure, or take a break.</li>
+</ul>
+<h3 id="3g">G. Language skills</h3>
+<p><strong>TypeScript / JavaScript</strong>
+- <code>strict</code> mode on; avoid <code>any</code> (use <code>unknown</code> and narrow it).
+- Know types well: unions, generics, type narrowing, <code>readonly</code>, utility types (<code>Partial</code>, <code>Pick</code>, <code>Record</code>).
+- Validate outside data at runtime (Zod) — types alone don't check what comes from the network.
+- <code>const</code> by default, <code>let</code> when needed, never <code>var</code>; <code>===</code> not <code>==</code>.
+- Understand <strong>async</strong>: promises, <code>async</code>/<code>await</code>, <code>Promise.all</code> for parallel work, always handle rejections.
+- Understand closures, <code>this</code>, the event loop, and value vs reference (objects are shared, not copied).
+- Use modern built-ins: <code>map</code>/<code>filter</code>/<code>reduce</code>, optional chaining <code>?.</code>, nullish <code>??</code>, <code>structuredClone</code>.</p>
+<p><strong>Errors</strong>
+- Throw <code>Error</code> objects (not strings) with clear messages; add a <code>cause</code> when re-throwing.
+- Catch errors only where you can handle them; never swallow them silently.
+- Expected failures (not found, invalid input) can be returned as results; unexpected ones are thrown.</p>
+<p><strong>Python</strong> (for AI and scripting)
+- Type hints + a checker (mypy/pyright); formatter and linter (Ruff).
+- Virtual environments and pinned dependencies (uv or pip + lockfile).
+- Know list/dict comprehensions, generators, context managers (<code>with</code>), and <code>async</code>.</p>
+<h3 id="3h">H. Refactoring and debugging</h3>
+<p><strong>Refactoring</strong>
+- Only refactor with tests in place.
+- Small steps: rename, extract function, move, inline — run tests after each.
+- Separate refactoring commits from behavior changes.
+- Common smells to fix: long functions, duplicated logic, long parameter lists, deep nesting, unclear names, giant files.</p>
+<p><strong>Debugging</strong>
+- <strong>Reproduce</strong> the bug reliably first; write a failing test for it.
+- Read the whole error message and stack trace.
+- Narrow it down: binary search through code or commits (<code>git bisect</code>).
+- Use the debugger (breakpoints, step through, watch values) instead of guessing.
+- Check assumptions: log the actual values.
+- Fix the cause, not the symptom; keep the test so it can't come back.</p>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<h3 id="4-secure-coding-habits">Secure coding habits</h3>
+<ul>
+<li>Treat all outside input as untrusted: validate type, length, format and range.</li>
+<li>Never build SQL, HTML or shell commands by joining strings with input — use parameters, escaping and safe APIs.</li>
+<li>Don't use <code>eval</code>, <code>new Function</code> or <code>innerHTML</code> with untrusted data.</li>
+<li>Use well-known libraries for crypto, auth and parsing; never write your own.</li>
+<li>Avoid leaking details in errors and logs (secrets, stack traces to users, personal data).</li>
+<li>Watch for prototype pollution in JavaScript (merging untrusted objects) and unsafe deserialization (Python <code>pickle</code>).</li>
+<li>Keep dependencies few, popular and updated.</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. What does each letter of SOLID stand for?</summary>Single responsibility, Open/closed, Liskov substitution, Interface segregation, Dependency inversion.</details>
+<details><summary>2. When should you remove duplication (DRY)?</summary>When the same knowledge is repeated — usually by the third copy. Similar-looking code isn't always the same knowledge.</details>
+<details><summary>3. What is YAGNI?</summary>"You aren't gonna need it": don't build for imagined future needs.</details>
+<details><summary>4. Why is composition preferred over inheritance?</summary>Small pieces combine flexibly; deep class trees are rigid and hard to change.</details>
+<details><summary>5. What's the time to look up a key in a hash map?</summary>O(1) on average.</details>
+<details><summary>6. How do you speed up "is X in this list?" inside a loop?</summary>Put the list in a Set or Map first, so each check is O(1) instead of O(n).</details>
+<details><summary>7. Order these: O(n log n), O(1), O(n²), O(log n), O(n).</summary>O(1), O(log n), O(n), O(n log n), O(n²).</details>
+<details><summary>8. What does the adapter pattern do?</summary>Wraps an outside library or API behind your own interface, so you can test or swap it.</details>
+<details><summary>9. Why use `unknown` instead of `any` in TypeScript?</summary>`unknown` forces you to check the type before using it; `any` turns type checking off.</details>
+<details><summary>10. Why validate API data at runtime if you have TypeScript types?</summary>Types disappear at runtime; outside data can be anything. Use a validator like Zod.</details>
+<details><summary>11. What's the first step in fixing a bug?</summary>Reproduce it reliably, ideally as a failing test.</details>
+<details><summary>12. What is dependency injection?</summary>Passing dependencies (database, clients) into code instead of creating them inside, so it's testable and swappable.</details>
+<details><summary>13. Name three edge cases to always consider.</summary>Empty input, one item, duplicates, very large input, invalid or null values.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Latest</th>
+<th>What matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://refactoring.guru/">Refactoring.Guru</a></td>
+<td>Current</td>
+<td>Design patterns and code smells explained with examples</td>
+</tr>
+<tr>
+<td><a href="https://www.typescriptlang.org/docs/handbook/intro.html">TypeScript Handbook</a></td>
+<td>Current</td>
+<td>Types, narrowing, generics</td>
+</tr>
+<tr>
+<td><a href="https://google.github.io/styleguide/">Google Style Guides</a></td>
+<td>Current</td>
+<td>How Google writes code in many languages</td>
+</tr>
+<tr>
+<td><a href="https://neetcode.io/roadmap">NeetCode roadmap</a></td>
+<td>Current</td>
+<td>Algorithm practice grouped by pattern</td>
+</tr>
+<tr>
+<td><a href="https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/">OWASP Secure Coding Practices</a></td>
+<td>Current</td>
+<td>Secure coding checklist</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <em>Clean Code</em> by Robert C. Martin · <em>Refactoring</em> by Martin Fowler · <em>A Philosophy of Software Design</em> by John Ousterhout</p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
+</script>
+</body>
+</html>

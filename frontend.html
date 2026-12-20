@@ -80,8 +80,8 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html" class="here">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
-<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What frontend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Page structure (HTML)</a></li><li class="l3"><a href="#3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</a></li><li class="l3"><a href="#3c">C. Page speed (Google Core Web Vitals)</a></li><li class="l3"><a href="#3d">D. Text and fonts</a></li><li class="l3"><a href="#3e">E. Design consistency</a></li><li class="l3"><a href="#3f">F. Screen states</a></li><li class="l3"><a href="#3g">G. Forms</a></li><li class="l3"><a href="#3h">H. Search engines and link previews (SEO)</a></li><li class="l3"><a href="#3i">I. Code quality</a></li><li class="l3"><a href="#3j">J. Testing</a></li><li class="l3"><a href="#3k">K. UI/UX design</a></li><li class="l3"><a href="#3l">L. How the web works</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-stop-malicious-scripts">Stop malicious scripts (XSS)</a></li><li class="l3"><a href="#4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-secrets-and-sessions">Secrets and sessions</a></li><li class="l3"><a href="#4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</a></li><li class="l3"><a href="#4-login-screens">Login screens</a></li><li class="l3"><a href="#4-permissions">Permissions (OWASP #1 risk)</a></li><li class="l3"><a href="#4-links-and-redirects">Links and redirects</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fe">Frontend + UI/UX</h1>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html">Fundamentals</a><a href="frontend.html" class="here">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What frontend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Page structure (HTML)</a></li><li class="l3"><a href="#3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</a></li><li class="l3"><a href="#3c">C. Page speed (Google Core Web Vitals)</a></li><li class="l3"><a href="#3d">D. Text and fonts</a></li><li class="l3"><a href="#3e">E. Design consistency</a></li><li class="l3"><a href="#3f">F. Screen states</a></li><li class="l3"><a href="#3g">G. Forms</a></li><li class="l3"><a href="#3h">H. Search engines and link previews (SEO)</a></li><li class="l3"><a href="#3i">I. Code quality</a></li><li class="l3"><a href="#3j">J. Testing</a></li><li class="l3"><a href="#3k">K. UI/UX design</a></li><li class="l3"><a href="#3l">L. How the web works</a></li><li class="l3"><a href="#3m">M. Languages, regions and time</a></li><li class="l3"><a href="#3n">N. Product analytics and experiments</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-stop-malicious-scripts">Stop malicious scripts (XSS)</a></li><li class="l3"><a href="#4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-secrets-and-sessions">Secrets and sessions</a></li><li class="l3"><a href="#4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</a></li><li class="l3"><a href="#4-login-screens">Login screens</a></li><li class="l3"><a href="#4-permissions">Permissions (OWASP #1 risk)</a></li><li class="l3"><a href="#4-links-and-redirects">Links and redirects</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fe">Frontend + UI/UX</h1>
 <p><strong>Frontend</strong> = everything the user sees and touches in the browser. <strong>UI/UX</strong> = deciding what it looks like (UI) and making it easy and pleasant to use (UX).
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.</p>
@@ -122,6 +122,10 @@ Sources and what's new are at the bottom.</p>
 <tr>
 <td>How the web works</td>
 <td>URLs, DNS, HTTP and status codes, HTTPS, cookies, browser storage, CORS, caching, rendering, the event loop</td>
+</tr>
+<tr>
+<td>Languages and analytics</td>
+<td>Date, number and money formats, translations, time zones, product analytics, A/B tests</td>
 </tr>
 <tr>
 <td>Under the hood</td>
@@ -357,13 +361,10 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Automatic formatting and linting (Prettier, ESLint) before every commit.</li>
 </ul>
 <h3 id="3j">J. Testing</h3>
-<ul>
-<li>Component tests (React Testing Library).</li>
-<li>End-to-end tests for login and main user flows (Playwright).</li>
-<li>Accessibility: automatic scan (axe, Lighthouse) in CI, plus a manual screen reader test (NVDA on Windows, VoiceOver on Mac/iPhone).</li>
-<li>Test in Chrome, Safari and Firefox, and on a real phone.</li>
-<li>Nothing gets merged if tests fail.</li>
-</ul>
+<p>The full testing guide is on the Testing page. Frontend-specific must-haves:
+- Component tests (React Testing Library) and E2E tests for login and main flows (Playwright).
+- Accessibility: automatic scan (axe) plus a manual screen reader test (NVDA on Windows, VoiceOver on Mac/iPhone).
+- Test in Chrome, Safari and Firefox, and on a real phone.</p>
 <h3 id="3k">K. UI/UX design</h3>
 <p><strong>Understand users first</strong>
 - Talk to real users before designing: what are they trying to do, what frustrates them today?
@@ -418,6 +419,24 @@ The "Where to read" column tells you which section below explains how to do that
 <li><strong>The event loop:</strong> JavaScript runs on one main thread; long tasks freeze the page. Use <code>async</code>/<code>await</code> for network calls and move heavy work off the main thread (web workers).</li>
 <li><strong>Real-time:</strong> polling (ask repeatedly), Server-Sent Events (server pushes updates), WebSockets (two-way).</li>
 <li><strong>Browser dev tools:</strong> Elements, Console, Network (see every request, status and timing), Performance, Application (cookies, storage), Lighthouse.</li>
+</ul>
+<h3 id="3m">M. Languages, regions and time</h3>
+<ul>
+<li>Even a one-language app should format <strong>dates, numbers and money</strong> for the user's locale with <code>Intl</code> (<code>Intl.DateTimeFormat</code>, <code>Intl.NumberFormat</code>) — e.g., ₱1,250.00.</li>
+<li>Show times in the user's time zone; the backend stores UTC.</li>
+<li>If you support several languages: keep all text in translation files (i18next, next-intl, FormatJS), never hard-coded; use keys, not English sentences, as IDs.</li>
+<li>Handle plurals and word order with the library (ICU messages), not string joining.</li>
+<li>Leave room for longer text (German and Filipino can be 30%+ longer than English).</li>
+<li>Set <code>&lt;html lang&gt;</code> per language and <code>hreflang</code> links for SEO; support right-to-left (<code>dir="rtl"</code>) if you add Arabic or Hebrew.</li>
+</ul>
+<h3 id="3n">N. Product analytics and experiments</h3>
+<ul>
+<li>Decide the few <strong>key metrics</strong> first (sign-ups, activation, retention, conversion), then track the events that measure them.</li>
+<li>Name events consistently (<code>signup_completed</code>, <code>checkout_started</code>) and document them in a tracking plan.</li>
+<li>Ask for consent before analytics cookies where the law requires it (see the Security page); don't send personal data to analytics.</li>
+<li>Prefer privacy-friendly tools (Plausible, PostHog self-hosted) or server-side tracking where possible.</li>
+<li><strong>A/B tests:</strong> change one thing, decide the success metric and sample size <strong>before</strong> starting, run until the planned end, and don't stop early when it "looks good".</li>
+<li>Use feature flags to run experiments (see the DevOps page) and remove losing variants afterwards.</li>
 </ul>
 <hr />
 <h2 id="s4">4. Security checks</h2>
@@ -491,6 +510,8 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>17. What does CORS do?</summary>Lets a server say which other origins may read its responses. Without it, the browser's same-origin policy blocks them.</details>
 <details><summary>18. CSR vs SSR vs SSG?</summary>CSR: the browser builds the page with JS. SSR: the server sends ready HTML per request. SSG: HTML built ahead of time. SSR/SSG are better for SEO and first load.</details>
 <details><summary>19. Why should JavaScript avoid long tasks?</summary>JS runs on one main thread; a long task freezes clicks and typing (bad INP). Split work, use async, or move it to a web worker.</details>
+<details><summary>20. How should you show money and dates to users?</summary>Format them with `Intl` for the user's locale and time zone (e.g., ₱1,250.00); store times in UTC.</details>
+<details><summary>21. What's the most common A/B testing mistake?</summary>Stopping early when results look good. Decide the metric and sample size first and run to the planned end.</details>
 
 <hr />
 <h2 id="ssources-and-what-s-new">Sources and what's new</h2>

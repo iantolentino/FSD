@@ -37,14 +37,32 @@ If you open `index.html` directly or on GitHub Pages, a date you change is kept 
 | AI / LLM development | `AI.md` | `ai.html` |
 | Mobile and cross-platform | `MOBILE.md` | `mobile.html` |
 | Team and process | `TEAM.md` | `team.html` |
+| Programming fundamentals | `FUNDAMENTALS.md` | `fundamentals.html` |
 
 Topics still to write are listed on the home page under "Still missing".
+
+## Use FSD as an AI skill
+
+[SKILLS.md](SKILLS.md) turns this book into a skill for AI coding assistants (Claude Code, Cursor, Copilot and others). With it, the assistant follows the FSD standards when it builds, and can audit a project.
+
+**Set it up**
+- **Claude Code:** copy `SKILLS.md` to `.claude/skills/fsd-full-stack/SKILL.md` in your project (or `~/.claude/skills/fsd-full-stack/SKILL.md` for all projects). Copy the topic `.md` files next to it, or let it read them from GitHub.
+- **Other assistants:** add `SKILLS.md` to the project's instructions file (`AGENTS.md`, `CLAUDE.md`, `.cursor/rules`, `.github/copilot-instructions.md`), or paste it into the chat.
+
+**Commands**
+| Say | What happens |
+|-----|--------------|
+| `audit` | Checks the whole project against every topic that applies, lists Critical, High, Medium, Missing and Low findings with where and how to fix, then **asks you** which ones to change |
+| `audit security` (or any topic) | Same, for one topic |
+| `plan <feature>` | Writes the build-order steps for the feature before any code |
+| `review` | Reviews the current changes like a senior reviewer |
 
 ## Folder contents
 
 | File | What it is |
 |------|------------|
 | `*.md` | The content. Edit these. |
+| `SKILLS.md` | The AI skill version of FSD (see above). |
 | `*.html` | The pages you read. Generated, so don't edit them by hand. |
 | `build.py` | Turns the `.md` files into the `.html` pages. |
 | `serve.py`, `start.bat` | Run FSD locally and auto-save Last Read to GitHub. |

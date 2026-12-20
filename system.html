@@ -80,7 +80,7 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html" class="here">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html">Fundamentals</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html" class="here">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
 <div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What system design and architecture cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Requirements and estimates</a></li><li class="l3"><a href="#3b">B. Overall shape</a></li><li class="l3"><a href="#3c">C. Data and storage</a></li><li class="l3"><a href="#3d">D. Communication between parts</a></li><li class="l3"><a href="#3e">E. Caching</a></li><li class="l3"><a href="#3f">F. Scaling</a></li><li class="l3"><a href="#3g">G. Reliability</a></li><li class="l3"><a href="#3h">H. Diagrams and decisions</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-design-level-security">Design-level security</a></li><li class="l3"><a href="#4-reliability-and-abuse">Reliability and abuse</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="sy">System design and architecture</h1>
 <p><strong>System design</strong> = deciding the big parts of a system and how they work together before (and while) you build it: what services exist, where data lives, how parts talk, and how it handles more users and failures. <strong>Architecture</strong> = those decisions written down and kept consistent over time.
 Code structure inside one app is on the Backend page; hosting and monitoring are on the DevOps page.
@@ -273,7 +273,7 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Use a <strong>CDN</strong> for static files and cached pages.</li>
 <li><strong>Rate limit</strong> to protect the system from spikes and abuse.</li>
 <li><strong>Autoscaling</strong> adds servers on load — set a maximum to control cost.</li>
-<li>Load test before big launches (see the Testing page).</li>
+<li>Load test before big launches (see the Testing page) to find the bottleneck.</li>
 </ul>
 <h3 id="3g">G. Reliability</h3>
 <ul>
@@ -282,7 +282,7 @@ The "Where to read" column tells you which section below explains how to do that
 <li><strong>Circuit breaker:</strong> stop calling a failing service for a while instead of piling up requests.</li>
 <li><strong>Graceful degradation:</strong> if recommendations are down, show the page without them.</li>
 <li><strong>No single point of failure</strong> for critical parts: run at least 2 copies across availability zones.</li>
-<li><strong>Backups</strong> and a tested restore; know your <strong>RPO</strong> (how much data you can lose) and <strong>RTO</strong> (how long you can be down).</li>
+<li>Know your <strong>RPO</strong> (how much data you can lose) and <strong>RTO</strong> (how long you can be down); they decide how often you back up and how fast you must restore (backup rules: Security page).</li>
 <li><strong>Idempotency keys</strong> so retried requests don't double-charge or double-create.</li>
 <li>Run critical workloads in more than one zone; multi-region only when the business truly needs it (it's expensive).</li>
 </ul>

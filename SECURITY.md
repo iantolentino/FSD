@@ -147,6 +147,7 @@ The "Where to read" column tells you which section below explains how to do that
 **Other rules you may meet:**
 - **PCI DSS** (card payments): never store card numbers yourself — use Stripe/PayMongo hosted checkout so card data never touches your servers.
 - **Accessibility laws** (e.g., European Accessibility Act): see the Frontend page.
+- **Open-source licenses:** check the license of every dependency. MIT, Apache 2.0 and BSD are safe for most products; GPL/AGPL can require you to publish your own code if you distribute it (AGPL even when run as a web service). Use a license scanner in CI and keep a list (your SBOM helps).
 - **SOC 2** and **ISO 27001**: security certifications business customers often ask for. They check that you have security policies and actually follow them.
 - Keep **proof**: policies, access reviews, scan results, training records, incident reports — compliance means being able to show it.
 
@@ -215,6 +216,7 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>11. What are the six steps of incident response?</summary>Detect, contain, investigate, notify, recover, learn.</details>
 <details><summary>12. What's the difference between STRIDE and LINDDUN?</summary>STRIDE finds security threats; LINDDUN finds privacy threats.</details>
 <details><summary>13. What does NIST SSDF cover?</summary>Secure software development: prepare the team, protect the code, build secure software, and respond to vulnerabilities.</details>
+<details><summary>14. Which open-source licenses need extra care?</summary>GPL and AGPL: they can require you to publish your own code (AGPL even for web services). MIT, Apache 2.0 and BSD are usually safe.</details>
 
 ---
 

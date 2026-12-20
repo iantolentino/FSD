@@ -55,6 +55,10 @@ The "Where to read" column tells you which section below explains how to do that
 - **Temperature:** low for consistent, factual tasks; higher for creative variety.
 - Bigger models are smarter but slower and costlier; small models are fast and cheap for simple tasks.
 - Use an LLM when the task needs language understanding or flexible judgment. Use normal code for exact rules, math and lookups.
+- **Prompting vs RAG vs fine-tuning** — try them in this order:
+  1. **Prompting** (instructions + examples): cheapest and fastest to change. Solves most tasks.
+  2. **RAG**: when the model needs your own or fresh knowledge (documents, products, policies).
+  3. **Fine-tuning**: only when prompting can't get a consistent style, format or narrow skill, you have hundreds+ of good examples, and evals prove it helps. It doesn't reliably teach new facts — use RAG for that.
 
 ### B. Prompting
 - A **system prompt** sets the role, rules and context; the user message holds the request.
@@ -171,6 +175,7 @@ Based on the **OWASP Top 10 for LLM Applications 2025**.
 <details><summary>12. What is LLM-as-judge?</summary>Using a model with a clear rubric to score outputs in evals. Check it against human ratings.</details>
 <details><summary>13. Name two ways to cut LLM cost.</summary>Smaller models where they pass evals, prompt caching, batch APIs, shorter prompts and fewer chunks, per-user limits.</details>
 <details><summary>14. How do you keep RAG from leaking documents?</summary>Filter by the user's permissions before retrieval, and separate or strictly filter data per customer.</details>
+<details><summary>15. When should you fine-tune instead of prompting or RAG?</summary>Only when prompting can't give a consistent style, format or narrow skill, you have many good examples, and evals show it helps. For knowledge, use RAG.</details>
 
 ---
 

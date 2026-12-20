@@ -44,12 +44,12 @@ The "Where to read" column tells you which section below explains how to do that
 | 12. Background jobs | Move slow work (emails, reports) to a queue | Jobs retry safely on failure | Business logic and background work (Section 3D) |
 | 13. Payments and integrations | Payments, email, file storage, AI, webhooks | Each integration tested end to end in its test mode | Payments and integrations (Section 3I), Security: Outside code and services (Section 4) |
 | 14. Tests | Unit, integration, and permission tests | Tests pass in CI | Testing (Section 3H) |
-| 15. Performance check | Fix slow queries, add indexes and caching, load test | Key endpoints answer fast under load | Performance (Section 3G) |
+| 15. Performance check | Fix slow queries and add indexes; load test (see Testing page) | Key endpoints answer fast under load | Performance (Section 3G) |
 | 16. API docs | Publish the OpenAPI docs | Docs match the real API | API design (Section 3A) |
 | 17. Security check | Go through all of Section 4 | All checks pass | All security checks (Section 4) |
 | 18. Staging | Deploy to a test environment with a copy of production setup | Frontend works against staging | — |
 | 19. Launch | Deploy to production with backups on | Live; backups tested | Database (Section 3C) |
-| 20. Monitor and improve | Watch errors, slow endpoints, costs | Alerts active | Errors and logging (Section 3E) |
+| 20. Monitor and improve | Watch errors, slow endpoints, costs (see DevOps page) | Alerts active | Errors and logging (Section 3E) |
 
 **Common tools by step:** dbdiagram.io (2) · OpenAPI / Swagger (3, 16) · Node (Hono, NestJS) or Python (FastAPI), ESLint/Ruff (4) · GitHub Actions (5) · PostgreSQL, Prisma/Drizzle/SQLAlchemy (7) · Auth.js, Clerk, Supabase Auth (8) · Zod/Pydantic (10) · pino/structlog, Sentry (11) · BullMQ, Celery, Redis (12) · Vitest/pytest, Testcontainers (14) · k6 (15) · Semgrep, CodeQL, gitleaks, npm audit (17) · Docker, Vercel/Render/AWS (18–19) · OpenTelemetry, Grafana (20)
 
@@ -118,7 +118,7 @@ The "Where to read" column tells you which section below explains how to do that
 - Filter by user or permissions in the same query, so AI search never returns other users' data.
 
 **Backups and safety**
-- Automatic daily backups plus point-in-time recovery; **test restoring** them regularly.
+- Automatic daily backups plus point-in-time recovery; **test restoring** them regularly. (Backup rules for the whole system: Security page; how much data loss and downtime is OK: System design page.)
 - Separate databases for development, staging and production; never test on production data.
 - Encrypt the database at rest and connect over TLS.
 - Plan for growth: read replicas for heavy reading, archiving old data, partitioning very large tables.
@@ -134,8 +134,8 @@ The "Where to read" column tells you which section below explains how to do that
 - Logs are structured (JSON) with a **request ID** so you can follow one request across services.
 - Log important events: logins, failed logins, permission denials, payments, errors.
 - Never log passwords, tokens, card numbers, or full personal data.
-- Error tracking (Sentry) and alerts when error rates or response times jump.
 - A health check endpoint (`/health`) for monitoring.
+- Error tracking, metrics, traces and alerts: see Monitoring and observability on the DevOps page.
 
 ### F. Code quality and config
 - TypeScript `strict` (or Python type hints + mypy); avoid `any`.
@@ -144,20 +144,18 @@ The "Where to read" column tells you which section below explains how to do that
 - Automatic formatting and linting (Prettier/ESLint or Ruff) before every commit.
 - Same setup in every environment (Docker), only config differs.
 
-### G. Performance and scaling
+### G. Performance
 - Measure first — find slow endpoints and queries before optimizing.
-- Cache data that's read often and changes rarely (Redis), with a clear expiry.
-- Keep the server stateless (sessions in database/Redis, files in object storage like S3) so you can run more copies.
-- Compress responses (gzip/brotli); return only the fields needed.
-- Load test key endpoints before launch (k6).
+- Fix the database first: indexes, no N+1 queries, only the columns you need (Section 3C).
+- Compress responses (gzip/brotli); return only the fields needed; paginate lists.
+- Store dates and times in **UTC** (`timestamptz`) and convert to the user's time zone only when showing them.
+- Caching, stateless servers and scaling out: see the System design page. Load testing: see the Testing page.
 
 ### H. Testing
-- Unit tests for business rules in the service layer.
+The full testing guide is on the Testing page. Backend-specific must-haves:
 - Integration tests against a real test database (Docker/Testcontainers), not mocks.
 - **Permission tests:** user A cannot read or change user B's data; normal users can't call admin endpoints.
-- Tests for errors and edge cases: bad input, missing data, duplicates, very large input.
 - Contract tests or schema checks so the API matches the OpenAPI spec.
-- Nothing gets merged if tests fail.
 
 ### I. Payments and integrations
 **Working with any outside service**
@@ -262,6 +260,7 @@ The "Where to read" column tells you which section below explains how to do that
 - Collect only the personal data you need; delete it when no longer needed.
 - Return only the fields the user should see (don't send whole database rows).
 - Follow privacy laws for your users (e.g., GDPR in the EU, Data Privacy Act in the Philippines).
+- **Audit log** for important changes (who changed what, when, from where): permission changes, admin actions, payments, data exports and deletes. Append-only, so it can't be edited, and kept for an agreed time.
 
 ### Security testing
 - Static code scanning in CI (Semgrep or CodeQL).

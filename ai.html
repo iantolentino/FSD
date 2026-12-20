@@ -80,7 +80,7 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html" class="here">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html">Fundamentals</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html" class="here">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
 <div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What AI / LLM development covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. LLM basics</a></li><li class="l3"><a href="#3b">B. Prompting</a></li><li class="l3"><a href="#3c">C. Calling models in code</a></li><li class="l3"><a href="#3d">D. RAG — search over your data</a></li><li class="l3"><a href="#3e">E. Tools and agents</a></li><li class="l3"><a href="#3f">F. Evals</a></li><li class="l3"><a href="#3g">G. Cost, speed and production</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-prompt-injection">Prompt injection (LLM01)</a></li><li class="l3"><a href="#4-data-leaks">Data leaks (LLM02, LLM07)</a></li><li class="l3"><a href="#4-unsafe-output">Unsafe output (LLM05)</a></li><li class="l3"><a href="#4-excessive-agency">Excessive agency (LLM06)</a></li><li class="l3"><a href="#4-supply-chain-poisoning-and-vectors">Supply chain, poisoning and vectors (LLM03, LLM04, LLM08)</a></li><li class="l3"><a href="#4-misinformation-and-cost-abuse">Misinformation and cost abuse (LLM09, LLM10)</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="ai">AI / LLM development</h1>
 <p><strong>AI / LLM development</strong> = building features and products on top of large language models (Claude, GPT, Gemini, open models): chat, search over your own documents (RAG), extracting data, writing help, and agents that use tools.
 The model is one part of the system; most of the work is the code around it: prompts, data, tools, testing (evals), safety, cost and monitoring.
@@ -229,6 +229,10 @@ The "Where to read" column tells you which section below explains how to do that
 <li><strong>Temperature:</strong> low for consistent, factual tasks; higher for creative variety.</li>
 <li>Bigger models are smarter but slower and costlier; small models are fast and cheap for simple tasks.</li>
 <li>Use an LLM when the task needs language understanding or flexible judgment. Use normal code for exact rules, math and lookups.</li>
+<li><strong>Prompting vs RAG vs fine-tuning</strong> — try them in this order:
+  1. <strong>Prompting</strong> (instructions + examples): cheapest and fastest to change. Solves most tasks.
+  2. <strong>RAG</strong>: when the model needs your own or fresh knowledge (documents, products, policies).
+  3. <strong>Fine-tuning</strong>: only when prompting can't get a consistent style, format or narrow skill, you have hundreds+ of good examples, and evals prove it helps. It doesn't reliably teach new facts — use RAG for that.</li>
 </ul>
 <h3 id="3b">B. Prompting</h3>
 <ul>
@@ -352,6 +356,7 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>12. What is LLM-as-judge?</summary>Using a model with a clear rubric to score outputs in evals. Check it against human ratings.</details>
 <details><summary>13. Name two ways to cut LLM cost.</summary>Smaller models where they pass evals, prompt caching, batch APIs, shorter prompts and fewer chunks, per-user limits.</details>
 <details><summary>14. How do you keep RAG from leaking documents?</summary>Filter by the user's permissions before retrieval, and separate or strictly filter data per customer.</details>
+<details><summary>15. When should you fine-tune instead of prompting or RAG?</summary>Only when prompting can't give a consistent style, format or narrow skill, you have many good examples, and evals show it helps. For knowledge, use RAG.</details>
 
 <hr />
 <h2 id="ssources-and-what-s-new">Sources and what's new</h2>

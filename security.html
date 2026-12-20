@@ -80,7 +80,7 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html" class="here">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="fundamentals.html">Fundamentals</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html" class="here">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
 <div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What security, privacy and compliance cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Threat modeling</a></li><li class="l3"><a href="#3b">B. Security requirements</a></li><li class="l3"><a href="#3c">C. Secure development lifecycle</a></li><li class="l3"><a href="#3d">D. Access control for the team</a></li><li class="l3"><a href="#3e">E. Secrets and keys</a></li><li class="l3"><a href="#3f">F. Infrastructure and cloud</a></li><li class="l3"><a href="#3g">G. Privacy by design</a></li><li class="l3"><a href="#3h">H. Laws and compliance</a></li><li class="l3"><a href="#3i">I. Detecting and responding</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-before-every-release">Before every release</a></li><li class="l3"><a href="#4-before-launch">Before launch</a></li><li class="l3"><a href="#4-team-and-access">Team and access</a></li><li class="l3"><a href="#4-privacy-and-compliance">Privacy and compliance</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="se">Security, privacy and compliance</h1>
 <p><strong>Security</strong> = keeping the whole system and its data safe from attackers and mistakes. <strong>Privacy</strong> = handling people's personal data fairly and only as they'd expect. <strong>Compliance</strong> = following the laws and standards that apply to you, and being able to prove it.
 This page covers security for the <strong>whole system and team</strong>. Security inside the code is on the Frontend and Backend pages.
@@ -328,6 +328,7 @@ The "Where to read" column tells you which section below explains how to do that
 <p><strong>Other rules you may meet:</strong>
 - <strong>PCI DSS</strong> (card payments): never store card numbers yourself — use Stripe/PayMongo hosted checkout so card data never touches your servers.
 - <strong>Accessibility laws</strong> (e.g., European Accessibility Act): see the Frontend page.
+- <strong>Open-source licenses:</strong> check the license of every dependency. MIT, Apache 2.0 and BSD are safe for most products; GPL/AGPL can require you to publish your own code if you distribute it (AGPL even when run as a web service). Use a license scanner in CI and keep a list (your SBOM helps).
 - <strong>SOC 2</strong> and <strong>ISO 27001</strong>: security certifications business customers often ask for. They check that you have security policies and actually follow them.
 - Keep <strong>proof</strong>: policies, access reviews, scan results, training records, incident reports — compliance means being able to show it.</p>
 <h3 id="3i">I. Detecting and responding</h3>
@@ -396,6 +397,7 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>11. What are the six steps of incident response?</summary>Detect, contain, investigate, notify, recover, learn.</details>
 <details><summary>12. What's the difference between STRIDE and LINDDUN?</summary>STRIDE finds security threats; LINDDUN finds privacy threats.</details>
 <details><summary>13. What does NIST SSDF cover?</summary>Secure software development: prepare the team, protect the code, build secure software, and respond to vulnerabilities.</details>
+<details><summary>14. Which open-source licenses need extra care?</summary>GPL and AGPL: they can require you to publish your own code (AGPL even for web services). MIT, Apache 2.0 and BSD are usually safe.</details>
 
 <hr />
 <h2 id="ssources-and-what-s-new">Sources and what's new</h2>

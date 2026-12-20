@@ -15,6 +15,8 @@ ROOT = Path(__file__).parent
 
 # (md file, output page, id prefix, title, one-line description)
 TOPICS = [
+    ("FUNDAMENTALS.md", "fundamentals.html", "fu", "Programming fundamentals",
+     "Clean code, SOLID and design principles, design patterns, data structures, algorithms and Big O, TypeScript and Python skills, refactoring, debugging."),
     ("FRONTEND.md", "frontend.html", "fe", "Frontend + UI/UX",
      "Public sites, login screens, forms, data screens, UI/UX design, accessibility, speed, SEO, browser security."),
     ("BACKEND.md", "backend.html", "be", "Backend",
@@ -224,7 +226,7 @@ def build_doc(md_text, p):
 def nav(current):
     if current == "index.html":
         return ""
-    short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps",
+    short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps", "fundamentals.html": "Fundamentals",
              "system.html": "System design", "ai.html": "AI / LLM", "mobile.html": "Mobile", "team.html": "Team"}
     items = [("index.html", "Home")] + [(page, short.get(page, title)) for _, page, _, title, _ in TOPICS]
     out = []
