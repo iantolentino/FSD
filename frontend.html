@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+html{overflow-x:hidden}body{overflow-x:hidden;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
 .window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
@@ -81,7 +81,7 @@ details[open] summary::before{transform:rotate(90deg)}
 <body>
 <div class="window">
 <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html" class="here">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="security.html">Security, privacy and compliance</a><a href="testing.html">Testing</a><a href="devops.html">DevOps, cloud and hosting</a></nav></div>
-<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What frontend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Page structure (HTML)</a></li><li class="l3"><a href="#3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</a></li><li class="l3"><a href="#3c">C. Page speed (Google Core Web Vitals)</a></li><li class="l3"><a href="#3d">D. Text and fonts</a></li><li class="l3"><a href="#3e">E. Design consistency</a></li><li class="l3"><a href="#3f">F. Screen states</a></li><li class="l3"><a href="#3g">G. Forms</a></li><li class="l3"><a href="#3h">H. Search engines and link previews (SEO)</a></li><li class="l3"><a href="#3i">I. Code quality</a></li><li class="l3"><a href="#3j">J. Testing</a></li><li class="l3"><a href="#3k">K. UI/UX design</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-stop-malicious-scripts">Stop malicious scripts (XSS)</a></li><li class="l3"><a href="#4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-secrets-and-sessions">Secrets and sessions</a></li><li class="l3"><a href="#4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</a></li><li class="l3"><a href="#4-login-screens">Login screens</a></li><li class="l3"><a href="#4-permissions">Permissions (OWASP #1 risk)</a></li><li class="l3"><a href="#4-links-and-redirects">Links and redirects</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fe">Frontend + UI/UX</h1>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What frontend covers</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Page structure (HTML)</a></li><li class="l3"><a href="#3b">B. Accessibility — usable by everyone (WCAG 2.2 level AA)</a></li><li class="l3"><a href="#3c">C. Page speed (Google Core Web Vitals)</a></li><li class="l3"><a href="#3d">D. Text and fonts</a></li><li class="l3"><a href="#3e">E. Design consistency</a></li><li class="l3"><a href="#3f">F. Screen states</a></li><li class="l3"><a href="#3g">G. Forms</a></li><li class="l3"><a href="#3h">H. Search engines and link previews (SEO)</a></li><li class="l3"><a href="#3i">I. Code quality</a></li><li class="l3"><a href="#3j">J. Testing</a></li><li class="l3"><a href="#3k">K. UI/UX design</a></li><li class="l3"><a href="#3l">L. How the web works</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-stop-malicious-scripts">Stop malicious scripts (XSS)</a></li><li class="l3"><a href="#4-browser-safety-settings">Browser safety settings (security headers — OWASP #2 risk: bad configuration)</a></li><li class="l3"><a href="#4-secrets-and-sessions">Secrets and sessions</a></li><li class="l3"><a href="#4-outside-code-you-depend-on">Outside code you depend on (supply chain — OWASP #3 risk, new in 2025)</a></li><li class="l3"><a href="#4-login-screens">Login screens</a></li><li class="l3"><a href="#4-permissions">Permissions (OWASP #1 risk)</a></li><li class="l3"><a href="#4-links-and-redirects">Links and redirects</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="fe">Frontend + UI/UX</h1>
 <p><strong>Frontend</strong> = everything the user sees and touches in the browser. <strong>UI/UX</strong> = deciding what it looks like (UI) and making it easy and pleasant to use (UX).
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.</p>
@@ -120,6 +120,10 @@ Sources and what's new are at the bottom.</p>
 <td>User research, page organization, wireframes, visual design, usability testing, Figma</td>
 </tr>
 <tr>
+<td>How the web works</td>
+<td>URLs, DNS, HTTP and status codes, HTTPS, cookies, browser storage, CORS, caching, rendering, the event loop</td>
+</tr>
+<tr>
 <td>Under the hood</td>
 <td>HTML, CSS, JavaScript/TypeScript, calling the backend, page speed, accessibility, browser security</td>
 </tr>
@@ -141,9 +145,9 @@ The "Where to read" column tells you which section below explains how to do that
 <tbody>
 <tr>
 <td>1. Plan</td>
-<td>Write who the users are, what pages are needed, and what each page must do</td>
-<td>Page list and user goals written down</td>
-<td><a href="#3k">UI/UX design</a></td>
+<td>Write who the users are, what pages are needed, and what each page must do; choose how pages are rendered (static, server, client)</td>
+<td>Page list, user goals and rendering choice written down</td>
+<td><a href="#3k">UI/UX design</a>, <a href="#3l">How the web works</a></td>
 </tr>
 <tr>
 <td>2. Sitemap and user flows</td>
@@ -396,6 +400,25 @@ The "Where to read" column tells you which section below explains how to do that
 - Build with components and variants (button: primary/secondary, default/hover/disabled) and auto layout.
 - Use the same tokens (colors, spacing, fonts) as the code.
 - Hand off designs with all states and screen sizes, plus notes on behavior.</p>
+<h3 id="3l">L. How the web works</h3>
+<ul>
+<li><strong>URL</strong> parts: <code>https://</code> (protocol) <code>shop.example.com</code> (domain) <code>/products/42</code> (path) <code>?sort=price</code> (query) <code>#reviews</code> (fragment).</li>
+<li><strong>What happens when you open a page:</strong> DNS turns the domain into an IP → the browser connects and sets up HTTPS (TLS) → sends an HTTP request → the server responds → the browser parses HTML, loads CSS and JS, builds the page and paints it.</li>
+<li><strong>HTTP</strong> is request/response:</li>
+<li>Methods: <code>GET</code> (read), <code>POST</code> (create), <code>PUT</code>/<code>PATCH</code> (update), <code>DELETE</code> (remove).</li>
+<li>Status codes: <strong>2xx</strong> success (200 OK, 201 Created, 204 No Content), <strong>3xx</strong> redirect (301 permanent, 302/307 temporary, 304 not modified), <strong>4xx</strong> your mistake (400, 401 not logged in, 403 not allowed, 404, 429 too many requests), <strong>5xx</strong> server's mistake (500, 502, 503).</li>
+<li>Headers carry extra info: <code>Content-Type</code>, <code>Authorization</code>, <code>Cache-Control</code>, <code>Set-Cookie</code>.</li>
+<li><strong>HTTP versions:</strong> HTTP/1.1 (one request at a time per connection), HTTP/2 (many at once on one connection), HTTP/3 (runs over QUIC, faster on bad mobile networks; used by roughly a third or more of websites). Your host or CDN usually turns these on for you.</li>
+<li><strong>HTTPS/TLS</strong> encrypts traffic and proves the site is who it says it is (certificate).</li>
+<li><strong>Cookies:</strong> small values the browser sends back on every request to that site; used for sessions. Flags <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite</code> control safety (see Section 4).</li>
+<li><strong>Browser storage:</strong> <code>localStorage</code> (stays), <code>sessionStorage</code> (until the tab closes), IndexedDB (large data). Never store secrets or tokens there.</li>
+<li><strong>Same-origin policy:</strong> a page can only read responses from its own origin (protocol + domain + port). <strong>CORS</strong> is how a server allows other origins.</li>
+<li><strong>Caching:</strong> the browser and CDN keep copies based on <code>Cache-Control</code> and <code>ETag</code> headers.</li>
+<li><strong>Rendering choices:</strong> client-side (CSR: browser builds the page), server-side (SSR: server sends ready HTML), static (SSG: built ahead of time), and mixes of these. SSR/SSG are better for SEO and first load.</li>
+<li><strong>The event loop:</strong> JavaScript runs on one main thread; long tasks freeze the page. Use <code>async</code>/<code>await</code> for network calls and move heavy work off the main thread (web workers).</li>
+<li><strong>Real-time:</strong> polling (ask repeatedly), Server-Sent Events (server pushes updates), WebSockets (two-way).</li>
+<li><strong>Browser dev tools:</strong> Elements, Console, Network (see every request, status and timing), Performance, Application (cookies, storage), Lighthouse.</li>
+</ul>
 <hr />
 <h2 id="s4">4. Security checks</h2>
 <h3 id="4-stop-malicious-scripts">Stop malicious scripts (XSS)</h3>
@@ -463,6 +486,11 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>12. Which OWASP 2025 risks are new?</summary>#3 Software supply chain failures (outside packages) and #10 Mishandling of exceptional conditions (poor error handling).</details>
 <details><summary>13. How many users should you test a design with, and why?</summary>5 per round: they find most of the big problems; fix them and test again. 3–5 per group if user groups are very different.</details>
 <details><summary>14. Name 5 of Nielsen's 10 usability heuristics.</summary>Show system status; use the user's language; undo/cancel; consistency; prevent errors; recognition over recall; shortcuts; minimal design; helpful error messages; help and documentation.</details>
+<details><summary>15. What happens when you type a URL and press Enter?</summary>DNS finds the IP → connection and HTTPS (TLS) setup → HTTP request → server response → browser parses HTML, loads CSS/JS, builds and paints the page.</details>
+<details><summary>16. What's the difference between 401 and 403?</summary>401: not logged in (who are you?). 403: logged in but not allowed.</details>
+<details><summary>17. What does CORS do?</summary>Lets a server say which other origins may read its responses. Without it, the browser's same-origin policy blocks them.</details>
+<details><summary>18. CSR vs SSR vs SSG?</summary>CSR: the browser builds the page with JS. SSR: the server sends ready HTML per request. SSG: HTML built ahead of time. SSR/SSG are better for SEO and first load.</details>
+<details><summary>19. Why should JavaScript avoid long tasks?</summary>JS runs on one main thread; a long task freezes clicks and typing (bad INP). Split work, use async, or move it to a web worker.</details>
 
 <hr />
 <h2 id="ssources-and-what-s-new">Sources and what's new</h2>
@@ -541,6 +569,34 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
   {rootMargin:'0px 0px -75% 0px'});
 document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
 </script>
 </body>
 </html>

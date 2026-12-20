@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+html{overflow-x:hidden}body{overflow-x:hidden;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
 .window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
@@ -81,7 +81,7 @@ details[open] summary::before{transform:rotate(90deg)}
 <body>
 <div class="window">
 <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav></nav></div>
-<main class="home"><h1>FSD</h1><p class="lead">Full Stack Development and AI/LLM development, based on current industry standards. Pick a topic to review.</p><div class="cards"><div class="card topic"><h3>Frontend + UI/UX</h3><p>Public sites, login screens, forms, data screens, UI/UX design, accessibility, speed, SEO, browser security.</p><a class="open" href="frontend.html">Open Frontend + UI/UX →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="FRONTEND.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Backend</h3><p>APIs, business logic, databases (in depth), authentication, permissions, payments and integrations, background jobs, server security.</p><a class="open" href="backend.html">Open Backend →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="BACKEND.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Security, privacy and compliance</h3><p>Threat modeling, secure development, team access, secrets, infrastructure, incident response, privacy, Philippine Data Privacy Act, GDPR.</p><a class="open" href="security.html">Open Security, privacy and compliance →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="SECURITY.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Testing</h3><p>Test strategy, unit, integration and end-to-end tests, test data, CI, accessibility, load and security testing.</p><a class="open" href="testing.html">Open Testing →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="TESTING.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>DevOps, cloud and hosting</h3><p>Git workflow, CI/CD, Docker, environments, releases and rollbacks, hosting choices, cloud basics, DNS, HTTPS, CDN, costs.</p><a class="open" href="devops.html">Open DevOps, cloud and hosting →</a><label class="lr">Last Read <input type="date" value="" data-md="DEVOPS.md"></label><div class="saved" aria-live="polite"></div></div></div><h2>Still missing for full stack development (6)</h2><p class="lead">Topics to write next. Each one gets its own page in the same format.</p><div class="cards"><div class="card todo"><h3>Monitoring and observability</h3><p>Logs, metrics, traces (OpenTelemetry), error tracking, uptime checks, alerts, dashboards.</p></div><div class="card todo"><h3>System design and architecture</h3><p>Monolith vs microservices, caching, queues, scaling, load balancing, high availability, architecture decision records.</p></div><div class="card todo"><h3>AI / LLM development</h3><p>Calling LLM APIs, prompt design, structured output, tool use, RAG, agents, MCP, evals, AI security and cost control.</p></div><div class="card todo"><h3>Web fundamentals</h3><p>How the web works: HTTP, DNS, browsers, cookies, CORS, caching headers, WebSockets.</p></div><div class="card todo"><h3>Mobile and cross-platform</h3><p>Responsive web vs PWA vs native, React Native/Flutter basics, app store release.</p></div><div class="card todo"><h3>Team and process</h3><p>Agile/Scrum, tickets, code reviews, documentation, estimating, working with designers and product owners.</p></div></div></main>
+<main class="home"><h1>FSD</h1><p class="lead">Full Stack Development and AI/LLM development, based on current industry standards. Pick a topic to review.</p><div class="cards"><div class="card topic"><h3>Frontend + UI/UX</h3><p>Public sites, login screens, forms, data screens, UI/UX design, accessibility, speed, SEO, browser security.</p><a class="open" href="frontend.html">Open Frontend + UI/UX →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="FRONTEND.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Backend</h3><p>APIs, business logic, databases (in depth), authentication, permissions, payments and integrations, background jobs, server security.</p><a class="open" href="backend.html">Open Backend →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="BACKEND.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Security, privacy and compliance</h3><p>Threat modeling, secure development, team access, secrets, infrastructure, incident response, privacy, Philippine Data Privacy Act, GDPR.</p><a class="open" href="security.html">Open Security, privacy and compliance →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="SECURITY.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>Testing</h3><p>Test strategy, unit, integration and end-to-end tests, test data, CI, accessibility, load and security testing.</p><a class="open" href="testing.html">Open Testing →</a><label class="lr">Last Read <input type="date" value="2026-12-20" data-md="TESTING.md"></label><div class="saved" aria-live="polite"></div></div><div class="card topic"><h3>DevOps, cloud and hosting</h3><p>Git workflow, CI/CD, Docker, environments, releases and rollbacks, hosting choices, cloud basics, DNS, HTTPS, CDN, costs.</p><a class="open" href="devops.html">Open DevOps, cloud and hosting →</a><label class="lr">Last Read <input type="date" value="" data-md="DEVOPS.md"></label><div class="saved" aria-live="polite"></div></div></div><h2>Still missing for full stack development (4)</h2><p class="lead">Topics to write next. Each one gets its own page in the same format.</p><div class="cards"><div class="card todo"><h3>System design and architecture</h3><p>Monolith vs microservices, caching, queues, scaling, load balancing, high availability, architecture decision records.</p></div><div class="card todo"><h3>AI / LLM development</h3><p>Calling LLM APIs, prompt design, structured output, tool use, RAG, agents, MCP, evals, AI security and cost control.</p></div><div class="card todo"><h3>Mobile and cross-platform</h3><p>Responsive web vs PWA vs native, React Native/Flutter basics, app store release.</p></div><div class="card todo"><h3>Team and process</h3><p>Agile/Scrum, tickets, code reviews, documentation, estimating, working with designers and product owners.</p></div></div></main>
 </div>
 <script>
 // Last Read: when the page is opened through serve.py (start.bat), changing a date saves it into the
@@ -102,6 +102,34 @@ document.querySelectorAll('.lr input').forEach(inp=>{
     inp.disabled=false;
   });
 });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
 </script>
 </body>
 </html>

@@ -19,6 +19,7 @@ Read each section, then test yourself with the review questions. Sources and wha
 | Cloud basics | AWS, Azure, Google Cloud: compute, databases, storage, networking, regions |
 | Web delivery | Domains, DNS, HTTPS certificates, CDN, caching |
 | Infrastructure as code | Defining servers, databases and settings in code files |
+| Monitoring and observability | Logs, metrics, traces, error tracking, uptime checks, alerts, SLOs, status pages |
 | Running and improving | Costs, measuring delivery speed and stability (DORA metrics) |
 
 ---
@@ -39,7 +40,7 @@ The "Where to read" column tells you which section below explains how to do that
 | 7. Continuous delivery | Merge to `main` deploys to staging automatically; production deploy is one click or automatic | No manual copying of files to servers | Delivery and releases (Section 3E) |
 | 8. Domain and HTTPS | Connect the domain, HTTPS, CDN and caching | Site loads on HTTPS through the CDN | Domains, DNS, HTTPS and CDN (Section 3H) |
 | 9. Pipeline security | Lock down CI permissions, pin actions, use OIDC instead of stored cloud keys | Pipeline passes the security checks | Security: CI/CD pipeline (Section 4) |
-| 10. Monitoring and rollback | Health checks, error alerts, a tested rollback | You can roll back in minutes | Delivery and releases (Section 3E) |
+| 10. Monitoring and rollback | Logs, metrics, traces, error tracking, uptime checks, alerts; a tested rollback | Alerts reach a person; you can roll back in minutes | Monitoring and observability (Section 3L), Delivery and releases (Section 3E) |
 | 11. Costs | Budgets and alerts in the cloud account | Alerts reach a person before overspending | Costs (Section 3J) |
 | 12. Measure and improve | Track the DORA metrics and fix the slowest part | Metrics reviewed every month | Measuring delivery (Section 3K) |
 
@@ -144,6 +145,25 @@ The "Where to read" column tells you which section below explains how to do that
 - Track the metrics, find the slowest step, improve it, repeat.
 - The 2025 DORA report found AI coding tools speed up work but are linked to **more instability** unless teams keep strong testing, small changes and good review.
 
+### L. Monitoring and observability
+**Monitoring** = watching known numbers (is it up? how many errors?). **Observability** = being able to answer new questions about what the system is doing, from the data it sends out.
+- Collect the three main signals with **OpenTelemetry** (the open standard every major tool supports):
+  - **Logs** — what happened (one line per event).
+  - **Metrics** — numbers over time (requests per second, error %, response time, CPU).
+  - **Traces** — the path of one request through every service and database call, with timings.
+- **Structured logs** in JSON with a request ID, so you can follow one request across services. Never log passwords, tokens or full personal data.
+- Watch the four **golden signals** for every service: **latency** (how slow), **traffic** (how busy), **errors** (how many fail), **saturation** (how full: CPU, memory, connections).
+- **Error tracking** (Sentry or similar) catches every crash with the stack trace, user action and release version.
+- **Real user monitoring** for the frontend: Core Web Vitals and JavaScript errors from real visitors.
+- **Uptime checks** from outside (every 1–5 minutes) on the home page, login and the health endpoint.
+- **SLOs (service level objectives):** pick a target users care about, e.g. "99.9% of requests succeed in under 500 ms over 30 days". The gap to 100% is the **error budget** — when it runs out, fix reliability before new features.
+- **Alerts:** alert on what users feel (high errors, slow responses, site down), not on every CPU spike. Every alert must be actionable and reach a person on call.
+- Each alert links to a **runbook**: what it means and the first steps to fix it.
+- **Dashboards:** one overview per service (golden signals + latest deploys) so you can see if a deploy broke something.
+- **Status page** to tell users about outages.
+- After every incident: a **blameless post-mortem** (what happened, why, what we'll change).
+- Keep costs in check: sample traces, drop noisy logs, set retention periods.
+
 ---
 
 ## 4. Security checks
@@ -192,6 +212,10 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>12. What is infrastructure as code?</summary>Defining servers, databases, DNS and permissions in code files (Terraform, Pulumi) stored in Git and reviewed like app code, instead of clicking in the console.</details>
 <details><summary>13. What do A, CNAME, MX and TXT records do?</summary>A: points a name to an IP. CNAME: points a name to another name. MX: where email goes. TXT: text for verification and email security (SPF, DKIM, DMARC).</details>
 <details><summary>14. Why run containers as non-root?</summary>If an attacker breaks into the app, they get fewer permissions on the server.</details>
+<details><summary>15. What are the three main observability signals?</summary>Logs (what happened), metrics (numbers over time), traces (one request's path through the system). OpenTelemetry collects all three.</details>
+<details><summary>16. What are the four golden signals?</summary>Latency, traffic, errors, saturation.</details>
+<details><summary>17. What is an SLO and an error budget?</summary>SLO: a reliability target users care about (e.g., 99.9% of requests succeed under 500 ms). Error budget: the allowed failures (the 0.1%); when it's used up, fix reliability before new features.</details>
+<details><summary>18. What makes a good alert?</summary>It's about something users feel, it needs action now, it reaches a person, and it links to a runbook.</details>
 
 ---
 
@@ -204,6 +228,8 @@ The "Where to read" column tells you which section below explains how to do that
 | [GitHub Actions — secure use](https://docs.github.com/en/actions/reference/security/secure-use) | Current | Pin actions to full commit SHAs; least-privilege `GITHUB_TOKEN`; OIDC for cloud |
 | [GitHub Well-Architected — Actions security](https://wellarchitected.github.com/library/application-security/recommendations/actions-security/) | Current | Organization policies can require SHA pinning |
 | [The Twelve-Factor App](https://12factor.net/) | Classic | Config in environment variables; build, release, run separated |
+| [OpenTelemetry](https://opentelemetry.io/docs/specs/status/) | Traces, metrics, logs stable; profiles in alpha (2026) | Open standard for collecting observability data |
+| [Google SRE book](https://sre.google/sre-book/monitoring-distributed-systems/) | Classic | Four golden signals, SLOs and error budgets |
 
 More reading:
 - [CD Foundation — DORA's 5 metrics](https://cd.foundation/blog/2025/10/16/dora-5-metrics/)

@@ -10,7 +10,7 @@
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+html{overflow-x:hidden}body{overflow-x:hidden;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
 .window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
@@ -81,7 +81,7 @@ details[open] summary::before{transform:rotate(90deg)}
 <body>
 <div class="window">
 <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="security.html">Security, privacy and compliance</a><a href="testing.html">Testing</a><a href="devops.html" class="here">DevOps, cloud and hosting</a></nav></div>
-<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What DevOps, cloud and hosting cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Git workflow</a></li><li class="l3"><a href="#3b">B. Continuous integration</a></li><li class="l3"><a href="#3c">C. Containers</a></li><li class="l3"><a href="#3d">D. Environments and config</a></li><li class="l3"><a href="#3e">E. Delivery and releases</a></li><li class="l3"><a href="#3f">F. Hosting choices</a></li><li class="l3"><a href="#3g">G. Cloud basics</a></li><li class="l3"><a href="#3h">H. Domains, DNS, HTTPS and CDN</a></li><li class="l3"><a href="#3i">I. Infrastructure as code</a></li><li class="l3"><a href="#3j">J. Costs</a></li><li class="l3"><a href="#3k">K. Measuring delivery (DORA metrics)</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-ci-cd-pipeline">CI/CD pipeline</a></li><li class="l3"><a href="#4-containers">Containers</a></li><li class="l3"><a href="#4-hosting-and-cloud">Hosting and cloud</a></li><li class="l3"><a href="#4-domains-and-dns">Domains and DNS</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="do">DevOps, cloud and hosting</h1>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What DevOps, cloud and hosting cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Git workflow</a></li><li class="l3"><a href="#3b">B. Continuous integration</a></li><li class="l3"><a href="#3c">C. Containers</a></li><li class="l3"><a href="#3d">D. Environments and config</a></li><li class="l3"><a href="#3e">E. Delivery and releases</a></li><li class="l3"><a href="#3f">F. Hosting choices</a></li><li class="l3"><a href="#3g">G. Cloud basics</a></li><li class="l3"><a href="#3h">H. Domains, DNS, HTTPS and CDN</a></li><li class="l3"><a href="#3i">I. Infrastructure as code</a></li><li class="l3"><a href="#3j">J. Costs</a></li><li class="l3"><a href="#3k">K. Measuring delivery (DORA metrics)</a></li><li class="l3"><a href="#3l">L. Monitoring and observability</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-ci-cd-pipeline">CI/CD pipeline</a></li><li class="l3"><a href="#4-containers">Containers</a></li><li class="l3"><a href="#4-hosting-and-cloud">Hosting and cloud</a></li><li class="l3"><a href="#4-domains-and-dns">Domains and DNS</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="do">DevOps, cloud and hosting</h1>
 <p><strong>DevOps</strong> = the way code gets from your computer to users safely, quickly and repeatedly: version control, automatic checks, automatic deployment and running the app. <strong>Cloud and hosting</strong> = where the app actually runs, and the services around it (domains, HTTPS, storage, CDN).
 Backups, secrets, team access and cloud account security are on the Security page; this page points there instead of repeating them.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.</p>
@@ -130,6 +130,10 @@ Read each section, then test yourself with the review questions. Sources and wha
 <tr>
 <td>Infrastructure as code</td>
 <td>Defining servers, databases and settings in code files</td>
+</tr>
+<tr>
+<td>Monitoring and observability</td>
+<td>Logs, metrics, traces, error tracking, uptime checks, alerts, SLOs, status pages</td>
 </tr>
 <tr>
 <td>Running and improving</td>
@@ -207,9 +211,9 @@ The "Where to read" column tells you which section below explains how to do that
 </tr>
 <tr>
 <td>10. Monitoring and rollback</td>
-<td>Health checks, error alerts, a tested rollback</td>
-<td>You can roll back in minutes</td>
-<td><a href="#3e">Delivery and releases</a></td>
+<td>Logs, metrics, traces, error tracking, uptime checks, alerts; a tested rollback</td>
+<td>Alerts reach a person; you can roll back in minutes</td>
+<td><a href="#3l">Monitoring and observability</a>, <a href="#3e">Delivery and releases</a></td>
 </tr>
 <tr>
 <td>11. Costs</td>
@@ -362,6 +366,24 @@ The "Where to read" column tells you which section below explains how to do that
 <li>Track the metrics, find the slowest step, improve it, repeat.</li>
 <li>The 2025 DORA report found AI coding tools speed up work but are linked to <strong>more instability</strong> unless teams keep strong testing, small changes and good review.</li>
 </ul>
+<h3 id="3l">L. Monitoring and observability</h3>
+<p><strong>Monitoring</strong> = watching known numbers (is it up? how many errors?). <strong>Observability</strong> = being able to answer new questions about what the system is doing, from the data it sends out.
+- Collect the three main signals with <strong>OpenTelemetry</strong> (the open standard every major tool supports):
+  - <strong>Logs</strong> — what happened (one line per event).
+  - <strong>Metrics</strong> — numbers over time (requests per second, error %, response time, CPU).
+  - <strong>Traces</strong> — the path of one request through every service and database call, with timings.
+- <strong>Structured logs</strong> in JSON with a request ID, so you can follow one request across services. Never log passwords, tokens or full personal data.
+- Watch the four <strong>golden signals</strong> for every service: <strong>latency</strong> (how slow), <strong>traffic</strong> (how busy), <strong>errors</strong> (how many fail), <strong>saturation</strong> (how full: CPU, memory, connections).
+- <strong>Error tracking</strong> (Sentry or similar) catches every crash with the stack trace, user action and release version.
+- <strong>Real user monitoring</strong> for the frontend: Core Web Vitals and JavaScript errors from real visitors.
+- <strong>Uptime checks</strong> from outside (every 1–5 minutes) on the home page, login and the health endpoint.
+- <strong>SLOs (service level objectives):</strong> pick a target users care about, e.g. "99.9% of requests succeed in under 500 ms over 30 days". The gap to 100% is the <strong>error budget</strong> — when it runs out, fix reliability before new features.
+- <strong>Alerts:</strong> alert on what users feel (high errors, slow responses, site down), not on every CPU spike. Every alert must be actionable and reach a person on call.
+- Each alert links to a <strong>runbook</strong>: what it means and the first steps to fix it.
+- <strong>Dashboards:</strong> one overview per service (golden signals + latest deploys) so you can see if a deploy broke something.
+- <strong>Status page</strong> to tell users about outages.
+- After every incident: a <strong>blameless post-mortem</strong> (what happened, why, what we'll change).
+- Keep costs in check: sample traces, drop noisy logs, set retention periods.</p>
 <hr />
 <h2 id="s4">4. Security checks</h2>
 <h3 id="4-ci-cd-pipeline">CI/CD pipeline</h3>
@@ -410,6 +432,10 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>12. What is infrastructure as code?</summary>Defining servers, databases, DNS and permissions in code files (Terraform, Pulumi) stored in Git and reviewed like app code, instead of clicking in the console.</details>
 <details><summary>13. What do A, CNAME, MX and TXT records do?</summary>A: points a name to an IP. CNAME: points a name to another name. MX: where email goes. TXT: text for verification and email security (SPF, DKIM, DMARC).</details>
 <details><summary>14. Why run containers as non-root?</summary>If an attacker breaks into the app, they get fewer permissions on the server.</details>
+<details><summary>15. What are the three main observability signals?</summary>Logs (what happened), metrics (numbers over time), traces (one request's path through the system). OpenTelemetry collects all three.</details>
+<details><summary>16. What are the four golden signals?</summary>Latency, traffic, errors, saturation.</details>
+<details><summary>17. What is an SLO and an error budget?</summary>SLO: a reliability target users care about (e.g., 99.9% of requests succeed under 500 ms). Error budget: the allowed failures (the 0.1%); when it's used up, fix reliability before new features.</details>
+<details><summary>18. What makes a good alert?</summary>It's about something users feel, it needs action now, it reaches a person, and it links to a runbook.</details>
 
 <hr />
 <h2 id="ssources-and-what-s-new">Sources and what's new</h2>
@@ -447,6 +473,16 @@ The "Where to read" column tells you which section below explains how to do that
 <td>Classic</td>
 <td>Config in environment variables; build, release, run separated</td>
 </tr>
+<tr>
+<td><a href="https://opentelemetry.io/docs/specs/status/">OpenTelemetry</a></td>
+<td>Traces, metrics, logs stable; profiles in alpha (2026)</td>
+<td>Open standard for collecting observability data</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/monitoring-distributed-systems/">Google SRE book</a></td>
+<td>Classic</td>
+<td>Four golden signals, SLOs and error budgets</td>
+</tr>
 </tbody>
 </table>
 <p>More reading:
@@ -465,6 +501,34 @@ const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
   document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
   {rootMargin:'0px 0px -75% 0px'});
 document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
 </script>
 </body>
 </html>

@@ -18,6 +18,7 @@ Sources and what's new are at the bottom.
 | Data screens | Tables, dashboards, lists, detail pages, filters, page numbers, charts |
 | Shared parts | Header and menu, footer, sidebar, pop-ups, notifications, loading and error messages |
 | Design and UX | User research, page organization, wireframes, visual design, usability testing, Figma |
+| How the web works | URLs, DNS, HTTP and status codes, HTTPS, cookies, browser storage, CORS, caching, rendering, the event loop |
 | Under the hood | HTML, CSS, JavaScript/TypeScript, calling the backend, page speed, accessibility, browser security |
 
 ---
@@ -29,7 +30,7 @@ The "Where to read" column tells you which section below explains how to do that
 
 | Step | What you do | Done when | Where to read |
 |------|-------------|-----------|-------|
-| 1. Plan | Write who the users are, what pages are needed, and what each page must do | Page list and user goals written down | UI/UX design (Section 3K) |
+| 1. Plan | Write who the users are, what pages are needed, and what each page must do; choose how pages are rendered (static, server, client) | Page list, user goals and rendering choice written down | UI/UX design (Section 3K), How the web works (Section 3L) |
 | 2. Sitemap and user flows | List every page and how users move between them (e.g., Home → Pricing → Sign up) | Every page and path is mapped | UI/UX design (Section 3K) |
 | 3. Wireframes | Rough black-and-white layout of each page, no colors yet | Layout of every key page agreed | UI/UX design (Section 3K) |
 | 4. Design system | Decide colors, fonts, sizes, spacing, buttons, inputs | Design tokens and basic components designed | Text and fonts (Section 3D), Design consistency (Section 3E) |
@@ -178,6 +179,24 @@ The "Where to read" column tells you which section below explains how to do that
 - Use the same tokens (colors, spacing, fonts) as the code.
 - Hand off designs with all states and screen sizes, plus notes on behavior.
 
+### L. How the web works
+- **URL** parts: `https://` (protocol) `shop.example.com` (domain) `/products/42` (path) `?sort=price` (query) `#reviews` (fragment).
+- **What happens when you open a page:** DNS turns the domain into an IP → the browser connects and sets up HTTPS (TLS) → sends an HTTP request → the server responds → the browser parses HTML, loads CSS and JS, builds the page and paints it.
+- **HTTP** is request/response:
+  - Methods: `GET` (read), `POST` (create), `PUT`/`PATCH` (update), `DELETE` (remove).
+  - Status codes: **2xx** success (200 OK, 201 Created, 204 No Content), **3xx** redirect (301 permanent, 302/307 temporary, 304 not modified), **4xx** your mistake (400, 401 not logged in, 403 not allowed, 404, 429 too many requests), **5xx** server's mistake (500, 502, 503).
+  - Headers carry extra info: `Content-Type`, `Authorization`, `Cache-Control`, `Set-Cookie`.
+- **HTTP versions:** HTTP/1.1 (one request at a time per connection), HTTP/2 (many at once on one connection), HTTP/3 (runs over QUIC, faster on bad mobile networks; used by roughly a third or more of websites). Your host or CDN usually turns these on for you.
+- **HTTPS/TLS** encrypts traffic and proves the site is who it says it is (certificate).
+- **Cookies:** small values the browser sends back on every request to that site; used for sessions. Flags `HttpOnly`, `Secure` and `SameSite` control safety (see Section 4).
+- **Browser storage:** `localStorage` (stays), `sessionStorage` (until the tab closes), IndexedDB (large data). Never store secrets or tokens there.
+- **Same-origin policy:** a page can only read responses from its own origin (protocol + domain + port). **CORS** is how a server allows other origins.
+- **Caching:** the browser and CDN keep copies based on `Cache-Control` and `ETag` headers.
+- **Rendering choices:** client-side (CSR: browser builds the page), server-side (SSR: server sends ready HTML), static (SSG: built ahead of time), and mixes of these. SSR/SSG are better for SEO and first load.
+- **The event loop:** JavaScript runs on one main thread; long tasks freeze the page. Use `async`/`await` for network calls and move heavy work off the main thread (web workers).
+- **Real-time:** polling (ask repeatedly), Server-Sent Events (server pushes updates), WebSockets (two-way).
+- **Browser dev tools:** Elements, Console, Network (see every request, status and timing), Performance, Application (cookies, storage), Lighthouse.
+
 ---
 
 ## 4. Security checks
@@ -242,6 +261,11 @@ The "Where to read" column tells you which section below explains how to do that
 <details><summary>12. Which OWASP 2025 risks are new?</summary>#3 Software supply chain failures (outside packages) and #10 Mishandling of exceptional conditions (poor error handling).</details>
 <details><summary>13. How many users should you test a design with, and why?</summary>5 per round: they find most of the big problems; fix them and test again. 3–5 per group if user groups are very different.</details>
 <details><summary>14. Name 5 of Nielsen's 10 usability heuristics.</summary>Show system status; use the user's language; undo/cancel; consistency; prevent errors; recognition over recall; shortcuts; minimal design; helpful error messages; help and documentation.</details>
+<details><summary>15. What happens when you type a URL and press Enter?</summary>DNS finds the IP → connection and HTTPS (TLS) setup → HTTP request → server response → browser parses HTML, loads CSS/JS, builds and paints the page.</details>
+<details><summary>16. What's the difference between 401 and 403?</summary>401: not logged in (who are you?). 403: logged in but not allowed.</details>
+<details><summary>17. What does CORS do?</summary>Lets a server say which other origins may read its responses. Without it, the browser's same-origin policy blocks them.</details>
+<details><summary>18. CSR vs SSR vs SSG?</summary>CSR: the browser builds the page with JS. SSR: the server sends ready HTML per request. SSG: HTML built ahead of time. SSR/SSG are better for SEO and first load.</details>
+<details><summary>19. Why should JavaScript avoid long tasks?</summary>JS runs on one main thread; a long task freezes clicks and typing (bad INP). Split work, use async, or move it to a web worker.</details>
 
 ---
 
