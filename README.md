@@ -33,6 +33,10 @@ If you open `index.html` directly or on GitHub Pages, a date you change is kept 
 | Security, privacy and compliance | `SECURITY.md` | `security.html` |
 | Testing | `TESTING.md` | `testing.html` |
 | DevOps, cloud and hosting | `DEVOPS.md` | `devops.html` |
+| System design and architecture | `SYSTEM.md` | `system.html` |
+| AI / LLM development | `AI.md` | `ai.html` |
+| Mobile and cross-platform | `MOBILE.md` | `mobile.html` |
+| Team and process | `TEAM.md` | `team.html` |
 
 Topics still to write are listed on the home page under "Still missing".
 

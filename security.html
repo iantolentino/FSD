@@ -15,7 +15,7 @@ body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-.bar nav{margin-left:auto;font-size:13px;white-space:nowrap}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
 .bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
 .bar nav a:hover,.bar nav a.here{color:var(--fg)}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
@@ -80,7 +80,7 @@ details[open] summary::before{transform:rotate(90deg)}
 </head>
 <body>
 <div class="window">
-<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend + UI/UX</a><a href="backend.html">Backend</a><a href="security.html" class="here">Security, privacy and compliance</a><a href="testing.html">Testing</a><a href="devops.html">DevOps, cloud and hosting</a></nav></div>
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html" class="here">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
 <div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What security, privacy and compliance cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Threat modeling</a></li><li class="l3"><a href="#3b">B. Security requirements</a></li><li class="l3"><a href="#3c">C. Secure development lifecycle</a></li><li class="l3"><a href="#3d">D. Access control for the team</a></li><li class="l3"><a href="#3e">E. Secrets and keys</a></li><li class="l3"><a href="#3f">F. Infrastructure and cloud</a></li><li class="l3"><a href="#3g">G. Privacy by design</a></li><li class="l3"><a href="#3h">H. Laws and compliance</a></li><li class="l3"><a href="#3i">I. Detecting and responding</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-before-every-release">Before every release</a></li><li class="l3"><a href="#4-before-launch">Before launch</a></li><li class="l3"><a href="#4-team-and-access">Team and access</a></li><li class="l3"><a href="#4-privacy-and-compliance">Privacy and compliance</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="se">Security, privacy and compliance</h1>
 <p><strong>Security</strong> = keeping the whole system and its data safe from attackers and mistakes. <strong>Privacy</strong> = handling people's personal data fairly and only as they'd expect. <strong>Compliance</strong> = following the laws and standards that apply to you, and being able to prove it.
 This page covers security for the <strong>whole system and team</strong>. Security inside the code is on the Frontend and Backend pages.

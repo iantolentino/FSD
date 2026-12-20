@@ -25,15 +25,18 @@ TOPICS = [
      "Test strategy, unit, integration and end-to-end tests, test data, CI, accessibility, load and security testing."),
     ("DEVOPS.md", "devops.html", "do", "DevOps, cloud and hosting",
      "Git workflow, CI/CD, Docker, environments, releases and rollbacks, hosting choices, cloud basics, DNS, HTTPS, CDN, costs."),
+    ("SYSTEM.md", "system.html", "sy", "System design and architecture",
+     "Requirements and estimates, monolith vs microservices, data, queues and events, caching, scaling, reliability, C4 diagrams, ADRs."),
+    ("AI.md", "ai.html", "ai", "AI / LLM development",
+     "Prompting, calling models, structured output, RAG, tools and agents, MCP, evals, cost and speed, OWASP LLM Top 10."),
+    ("MOBILE.md", "mobile.html", "mo", "Mobile and cross-platform",
+     "Web vs PWA vs React Native/Expo vs Flutter vs native, mobile UI, offline data, permissions, performance, store release, mobile security."),
+    ("TEAM.md", "team.html", "tm", "Team and process",
+     "Agile, tickets and user stories, estimating, code review, documentation, communication, quality habits, AI in the team, growing as a developer."),
 ]
 
 # Full stack topics not written yet: (title, what it covers)
-MISSING = [
-    ("System design and architecture", "Monolith vs microservices, caching, queues, scaling, load balancing, high availability, architecture decision records."),
-    ("AI / LLM development", "Calling LLM APIs, prompt design, structured output, tool use, RAG, agents, MCP, evals, AI security and cost control."),
-    ("Mobile and cross-platform", "Responsive web vs PWA vs native, React Native/Flutter basics, app store release."),
-    ("Team and process", "Agile/Scrum, tickets, code reviews, documentation, estimating, working with designers and product owners."),
-]
+MISSING = []
 
 CSS = """
 :root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
@@ -44,7 +47,7 @@ body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1
 .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 .dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
-.bar nav{margin-left:auto;font-size:13px;white-space:nowrap}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
 .bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
 .bar nav a:hover,.bar nav a.here{color:var(--fg)}
 .layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
@@ -221,7 +224,9 @@ def build_doc(md_text, p):
 def nav(current):
     if current == "index.html":
         return ""
-    items = [("index.html", "Home")] + [(page, title) for _, page, _, title, _ in TOPICS]
+    short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps",
+             "system.html": "System design", "ai.html": "AI / LLM", "mobile.html": "Mobile", "team.html": "Team"}
+    items = [("index.html", "Home")] + [(page, short.get(page, title)) for _, page, _, title, _ in TOPICS]
     out = []
     for href, label in items:
         cls = ' class="here"' if href == current else ""
@@ -261,9 +266,10 @@ def main():
         '<p class="lead">Full Stack Development and AI/LLM development, based on current industry standards. '
         'Pick a topic to review.</p>'
         f'<div class="cards">{ready}</div>'
-        f'<h2>Still missing for full stack development ({len(MISSING)})</h2>'
-        '<p class="lead">Topics to write next. Each one gets its own page in the same format.</p>'
-        f'<div class="cards">{todo}</div></main>'
+        + (f'<h2>Still missing for full stack development ({len(MISSING)})</h2>'
+           '<p class="lead">Topics to write next. Each one gets its own page in the same format.</p>'
+           f'<div class="cards">{todo}</div>' if MISSING else '')
+        + '</main>'
     )
     write("index.html", "FSD", content, HOME_SCRIPT)
 

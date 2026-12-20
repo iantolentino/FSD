@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile and cross-platform — FSD</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
+<meta name="theme-color" content="#1c1c1e">
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html" class="here">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What mobile and cross-platform cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Choosing an approach</a></li><li class="l3"><a href="#3b">B. App structure</a></li><li class="l3"><a href="#3c">C. Mobile UI</a></li><li class="l3"><a href="#3d">D. Data and offline</a></li><li class="l3"><a href="#3e">E. Device features and permissions</a></li><li class="l3"><a href="#3f">F. Performance</a></li><li class="l3"><a href="#3g">G. Testing mobile apps</a></li><li class="l3"><a href="#3h">H. Releasing</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-data-on-the-device">Data on the device</a></li><li class="l3"><a href="#4-network">Network</a></li><li class="l3"><a href="#4-the-app-itself">The app itself</a></li><li class="l3"><a href="#4-login-and-permissions">Login and permissions</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="mo">Mobile and cross-platform</h1>
+<p><strong>Mobile development</strong> = building apps for phones and tablets (iOS and Android). <strong>Cross-platform</strong> = one codebase that runs on both, using React Native (with Expo) or Flutter, instead of writing two separate native apps.
+APIs, login and data are on the Backend page; general UI/UX is on the Frontend page. This page covers what's different on mobile.
+Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What mobile and cross-platform cover</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Choosing an approach</td>
+<td>Responsive web, PWA, React Native/Expo, Flutter, native (Swift, Kotlin)</td>
+</tr>
+<tr>
+<td>App structure</td>
+<td>Navigation, screens, state, project folders</td>
+</tr>
+<tr>
+<td>Mobile UI</td>
+<td>Platform guidelines, touch targets, safe areas, gestures, dark mode, accessibility</td>
+</tr>
+<tr>
+<td>Data and offline</td>
+<td>Calling APIs on slow networks, caching, offline mode, sync</td>
+</tr>
+<tr>
+<td>Device features</td>
+<td>Push notifications, camera, location, biometrics, deep links, permissions</td>
+</tr>
+<tr>
+<td>Performance</td>
+<td>Startup time, smooth scrolling, app size, battery</td>
+</tr>
+<tr>
+<td>Release</td>
+<td>Builds, signing, App Store and Google Play review, over-the-air updates, versions</td>
+</tr>
+<tr>
+<td>Mobile security</td>
+<td>Secure storage, certificate checks, reverse engineering, OWASP Mobile Top 10</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>How to build a mobile app from idea to the stores.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Choose approach</td>
+<td>Decide web/PWA, React Native, Flutter or native</td>
+<td>Choice and reason written</td>
+<td><a href="#3a">Choosing an approach</a></td>
+</tr>
+<tr>
+<td>2. Set up project</td>
+<td>Create the app (e.g., Expo), TypeScript, lint, folder structure, environments</td>
+<td>App runs on a phone and a simulator</td>
+<td><a href="#3b">App structure</a></td>
+</tr>
+<tr>
+<td>3. Navigation</td>
+<td>Set up screens, tabs, stacks and deep links</td>
+<td>All main screens reachable</td>
+<td><a href="#3b">App structure</a></td>
+</tr>
+<tr>
+<td>4. Design</td>
+<td>Follow iOS and Android guidelines; build shared components</td>
+<td>Components work on both platforms, light and dark</td>
+<td><a href="#3c">Mobile UI</a></td>
+</tr>
+<tr>
+<td>5. Login</td>
+<td>Login with secure token storage, biometrics if needed</td>
+<td>Tokens in secure storage; logout clears them</td>
+<td><a href="#4-data-on-the-device">Security: Data on the device</a></td>
+</tr>
+<tr>
+<td>6. Data</td>
+<td>API calls with caching, loading/error states, offline handling</td>
+<td>App works on slow and no network</td>
+<td><a href="#3d">Data and offline</a></td>
+</tr>
+<tr>
+<td>7. Device features</td>
+<td>Push notifications, camera, location — ask permission at the right moment</td>
+<td>Each permission asked only when needed</td>
+<td><a href="#3e">Device features and permissions</a></td>
+</tr>
+<tr>
+<td>8. Performance</td>
+<td>Check startup, scrolling, app size on a cheap Android phone</td>
+<td>Smooth on low-end devices</td>
+<td><a href="#3f">Performance</a></td>
+</tr>
+<tr>
+<td>9. Testing</td>
+<td>Unit, component and E2E tests on real devices</td>
+<td>Tests pass in CI</td>
+<td><a href="#3g">Testing mobile apps</a></td>
+</tr>
+<tr>
+<td>10. Security review</td>
+<td>Go through Section 4</td>
+<td>All checks pass</td>
+<td><a href="#s4">All security checks</a></td>
+</tr>
+<tr>
+<td>11. Store setup</td>
+<td>Icons, screenshots, privacy labels, signing, test tracks</td>
+<td>TestFlight and Play internal testing builds work</td>
+<td><a href="#3h">Releasing</a></td>
+</tr>
+<tr>
+<td>12. Release</td>
+<td>Staged rollout; monitor crashes; OTA updates for JS fixes</td>
+<td>Crash-free rate watched</td>
+<td><a href="#3h">Releasing</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools:</strong> Expo (EAS Build, EAS Update), React Native, Expo Router · Flutter, Dart · Swift/SwiftUI, Kotlin/Jetpack Compose · TanStack Query · Maestro, Detox (E2E) · Firebase Cloud Messaging, APNs · Sentry, Crashlytics · TestFlight, Google Play Console</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. Choosing an approach</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Good for</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Responsive website</strong></td>
+<td>Content and simple tools; no install needed</td>
+<td>No app store presence; limited device features</td>
+</tr>
+<tr>
+<td><strong>PWA (installable web app)</strong></td>
+<td>Web apps people use often; offline support</td>
+<td>iOS limits some features; less discoverable</td>
+</tr>
+<tr>
+<td><strong>React Native + Expo</strong></td>
+<td>Teams who know React/TypeScript; most business apps</td>
+<td>Some native modules need extra setup</td>
+</tr>
+<tr>
+<td><strong>Flutter</strong></td>
+<td>Custom, highly designed UI; one look on all platforms</td>
+<td>Dart language; app size</td>
+</tr>
+<tr>
+<td><strong>Native (Swift / Kotlin)</strong></td>
+<td>Heavy device use, top performance, platform-first features</td>
+<td>Two codebases, two teams</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>For a React/TypeScript developer, <strong>React Native with Expo</strong> is the usual default. Expo is the framework React Native itself recommends.</li>
+<li>Share business logic and API types with the web app where possible.</li>
+<li>Start with a responsive website first if you're not sure people need an app.</li>
+</ul>
+<h3 id="3b">B. App structure</h3>
+<ul>
+<li>Use a file-based router (Expo Router) or a standard navigation library; tabs + stacks are the common pattern.</li>
+<li>Support <strong>deep links</strong> (open a screen from a URL, email or notification) from the start.</li>
+<li>Keep screens thin: data fetching in hooks, business logic in plain functions.</li>
+<li>Separate config per environment (development, staging, production) with different API URLs and app IDs.</li>
+<li>Use TypeScript (or Dart's types) strictly.</li>
+<li>Handle the app going to the background and coming back (refresh data, re-check login).</li>
+</ul>
+<h3 id="3c">C. Mobile UI</h3>
+<ul>
+<li>Follow the platform guidelines: <strong>Apple Human Interface Guidelines</strong> and <strong>Material Design 3</strong> (Android). Back buttons, tabs and gestures should feel native.</li>
+<li>Touch targets at least <strong>44×44 points (iOS) / 48×48 dp (Android)</strong>.</li>
+<li>Respect <strong>safe areas</strong> (notch, home indicator, status bar).</li>
+<li>Support dark mode and the user's text size settings (Dynamic Type / font scale).</li>
+<li>Keyboard handling: inputs stay visible above the keyboard; right keyboard type for each field.</li>
+<li>Show loading skeletons, empty states, errors with "Try again", and pull-to-refresh where it makes sense.</li>
+<li>Accessibility: labels for screen readers (VoiceOver, TalkBack), enough contrast, don't rely on color alone.</li>
+<li>Test on small and large phones and tablets, portrait and landscape if supported.</li>
+</ul>
+<h3 id="3d">D. Data and offline</h3>
+<ul>
+<li>Assume the network is <strong>slow or missing</strong>. Show cached data first, then refresh.</li>
+<li>Use a data library (TanStack Query or similar) for caching, retries and refetching.</li>
+<li>Make write actions safe to retry (idempotency keys) — mobile requests often get cut off.</li>
+<li>For offline-first apps: store data locally (SQLite), queue changes, sync when back online, and decide how to handle conflicts.</li>
+<li>Paginate lists; never download everything.</li>
+<li>Compress images; upload large files in the background with progress.</li>
+</ul>
+<h3 id="3e">E. Device features and permissions</h3>
+<ul>
+<li>Ask for a permission <strong>at the moment it's needed</strong>, with a short explanation first — never all at launch.</li>
+<li>Handle "denied" gracefully: the app still works, and explains how to enable it in settings.</li>
+<li><strong>Push notifications:</strong> ask after the user sees value; let them choose types; don't spam. Store push tokens on the server per device and remove invalid ones.</li>
+<li>Location: ask for "while using" unless background location is truly needed.</li>
+<li>Use biometrics (Face ID, fingerprint) to unlock stored login, not as the only login.</li>
+<li>Universal Links (iOS) and App Links (Android) so your web links open in the app.</li>
+</ul>
+<h3 id="3f">F. Performance</h3>
+<ul>
+<li>Test on a <strong>cheap Android phone</strong> — not just the latest iPhone.</li>
+<li>Fast startup: load only what the first screen needs; show the first screen quickly.</li>
+<li>Use virtualized lists (FlatList/FlashList, ListView.builder) for long lists.</li>
+<li>Keep animations on the UI/native thread; aim for 60 fps (or 120 on high-refresh screens).</li>
+<li>Resize and cache images; use modern formats.</li>
+<li>Watch app download size; remove unused libraries and assets.</li>
+<li>Avoid unnecessary background work — it drains the battery.</li>
+</ul>
+<h3 id="3g">G. Testing mobile apps</h3>
+<ul>
+<li>Unit tests for logic; component tests for screens (React Native Testing Library / Flutter widget tests).</li>
+<li>E2E tests on real flows with <strong>Maestro</strong> or Detox (Flutter: integration_test).</li>
+<li>Test on real devices, not only simulators: different OS versions, screen sizes, slow network, airplane mode.</li>
+<li>Test permission denied, app killed and restored, notifications opening the right screen, and upgrade from the previous version.</li>
+<li>Beta test with TestFlight and Google Play internal/closed testing before release.</li>
+</ul>
+<h3 id="3h">H. Releasing</h3>
+<ul>
+<li>Automate builds and signing in CI (Expo EAS or Fastlane). Keep signing keys in a secret manager — losing the Android upload key or Apple certificates blocks updates.</li>
+<li>Follow <strong>semantic versioning</strong> for the user-facing version; increase the build number on every build.</li>
+<li>Prepare store listings: icon, screenshots, description, <strong>privacy labels</strong> (App Store) and <strong>Data safety form</strong> (Google Play) — they must match what the app really collects.</li>
+<li>Read and follow App Store Review Guidelines and Google Play policies (payments for digital goods, account deletion inside the app, permissions).</li>
+<li>Use <strong>staged rollouts</strong> (e.g., 5% → 20% → 100%) and watch crash rates.</li>
+<li><strong>Over-the-air (OTA) updates</strong> (EAS Update) can fix JavaScript/asset bugs without store review — but not native code, and must follow store rules.</li>
+<li>Support older app versions for a while; add a "please update" screen for versions you must stop supporting.</li>
+<li>Monitor crashes and errors (Sentry, Crashlytics); aim for 99%+ crash-free users.</li>
+</ul>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<p>Based on the <strong>OWASP Mobile Top 10 (2024)</strong> and <strong>OWASP MASVS</strong>.</p>
+<h3 id="4-data-on-the-device">Data on the device</h3>
+<ul>
+<li>Tokens and secrets in <strong>secure storage</strong> (iOS Keychain, Android Keystore / EncryptedSharedPreferences, <code>expo-secure-store</code>) — never in plain AsyncStorage or files.</li>
+<li>Store as little personal data on the device as possible; clear it on logout.</li>
+<li>No sensitive data in logs, screenshots of the app switcher (hide sensitive screens), or the clipboard.</li>
+</ul>
+<h3 id="4-network">Network</h3>
+<ul>
+<li>HTTPS only; no exceptions for "just this server".</li>
+<li>Consider <strong>certificate pinning</strong> for high-risk apps (banking, health), with a plan to rotate pins.</li>
+<li>Never trust the app: every check that matters is repeated on the server.</li>
+</ul>
+<h3 id="4-the-app-itself">The app itself</h3>
+<ul>
+<li><strong>No API secrets in the app</strong> — anyone can unpack it. Use your backend as a proxy.</li>
+<li>Use obfuscation (R8/ProGuard on Android) for apps with valuable logic, knowing it only slows attackers.</li>
+<li>Detect rooted/jailbroken devices and use app attestation (App Attest, Play Integrity) for high-risk apps.</li>
+<li>Validate deep link parameters like any user input.</li>
+<li>Keep dependencies and native SDKs updated; review what third-party SDKs collect (they count in your privacy labels).</li>
+</ul>
+<h3 id="4-login-and-permissions">Login and permissions</h3>
+<ul>
+<li>Short-lived access tokens with refresh tokens; revoke on logout and password change.</li>
+<li>Biometric unlock protects the stored token, not a replacement for server-side auth.</li>
+<li>Request only the permissions you use; remove unused ones before release.</li>
+<li>Users can delete their account inside the app (required by both stores).</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. When should you build a website or PWA instead of a mobile app?</summary>When content and simple tools are enough, and people don't need deep device features or a store presence. Start there if unsure.</details>
+<details><summary>2. Why is Expo the usual default for React Native?</summary>It's the framework React Native recommends: routing, builds, updates and native modules handled for you.</details>
+<details><summary>3. Where should tokens be stored on a phone?</summary>Secure storage: iOS Keychain or Android Keystore (e.g., expo-secure-store) — never plain AsyncStorage.</details>
+<details><summary>4. When should the app ask for a permission?</summary>At the moment the feature needs it, with a short explanation first. Never all at launch.</details>
+<details><summary>5. What are the minimum touch target sizes?</summary>44×44 points on iOS, 48×48 dp on Android.</details>
+<details><summary>6. Why must you never put API secrets in a mobile app?</summary>Anyone can download and unpack the app and read them. Keep secrets on the backend.</details>
+<details><summary>7. What can OTA updates change, and what can't they?</summary>They can update JavaScript and assets without store review; native code changes need a new store build.</details>
+<details><summary>8. What is a staged rollout?</summary>Releasing to a small % of users first, watching crashes, then increasing.</details>
+<details><summary>9. How should an app handle a bad network?</summary>Show cached data first, retry safely, queue writes, show clear offline states.</details>
+<details><summary>10. What are Universal Links / App Links?</summary>Web links that open the matching screen in your app if it's installed, or the website if not.</details>
+<details><summary>11. Why test on a cheap Android phone?</summary>Many users have them; performance problems show there first.</details>
+<details><summary>12. What do the stores require about data and accounts?</summary>Accurate privacy labels / Data safety forms, and a way to delete your account inside the app.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Latest</th>
+<th>What matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://docs.expo.dev/guides/new-architecture">Expo — New Architecture</a></td>
+<td>SDK 55+</td>
+<td>React Native's New Architecture is always on; can't be turned off</td>
+</tr>
+<tr>
+<td><a href="https://reactnative.dev/blog/2025/10/08/react-native-0.82">React Native 0.82</a></td>
+<td>Oct 2025</td>
+<td>First version running entirely on the New Architecture</td>
+</tr>
+<tr>
+<td><a href="https://docs.flutter.dev/perf/impeller">Flutter — Impeller</a></td>
+<td>2026</td>
+<td>Impeller is the default renderer; the old Skia option is being removed</td>
+</tr>
+<tr>
+<td><a href="https://owasp.org/www-project-mobile-top-10/">OWASP Mobile Top 10</a></td>
+<td>2024</td>
+<td>First update since 2016; #1 Improper Credential Usage, #2 Supply Chain Security</td>
+</tr>
+<tr>
+<td><a href="https://mas.owasp.org/MASVS/">OWASP MASVS</a></td>
+<td>2.1 (Jan 2024)</td>
+<td>Mobile security requirements; pairs with the Top 10</td>
+</tr>
+<tr>
+<td><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a> / <a href="https://m3.material.io/">Material Design 3</a></td>
+<td>Current</td>
+<td>Platform design rules</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <a href="https://flutter.dev/blog/flutter-darts-2026-roadmap">Flutter &amp; Dart 2026 roadmap</a>
+- <a href="https://approov.io/info/how-to-use-the-2024-owasp-mobile-top-ten">Approov — How to use the 2024 OWASP Mobile Top 10 with MASVS</a></p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
+</script>
+</body>
+</html>

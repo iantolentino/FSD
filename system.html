@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System design and architecture — FSD</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231c1c1e'/><path d='M32 12 52 22 32 32 12 22z' fill='%23f0b400'/><path d='M14 31.5 32 40.5 50 31.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.75'/><path d='M14 41.5 32 50.5 50 41.5' fill='none' stroke='%23f0b400' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' opacity='.45'/></svg>">
+<meta name="theme-color" content="#1c1c1e">
+<style>
+:root{color-scheme:dark;--desk:#101011;--paper:#1c1c1e;--fg:#e8e8ed;--muted:#8e8e93;--line:#2f2f32;--accent:#f0b400;--soft:#262628}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:clip;margin:0;background:var(--desk);color:var(--fg);font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding:16px}
+.window{min-height:calc(100vh - 32px);background:var(--paper);border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 12px 40px rgba(0,0,0,.5);overflow:clip}
+.bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.bar nav{margin-left:auto;font-size:13px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}
+.bar nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+.bar nav a:hover,.bar nav a.here{color:var(--fg)}
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr)}
+.toc{position:sticky;top:44px;align-self:start;max-height:calc(100vh - 92px);overflow-y:auto;padding:28px 12px 28px 20px;border-right:1px solid var(--line)}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;line-height:1.35;padding:4px 8px;border-radius:6px}
+.toc a:hover{background:var(--soft);color:var(--fg)}
+.toc .l2 a{color:var(--fg);font-weight:600;margin-top:10px}
+.toc .l3 a{padding-left:18px}
+.toc a.current{background:var(--soft);color:var(--accent)}
+.page{padding:40px clamp(20px,4vw,64px) 80px;min-width:0}
+h1{font-size:clamp(24px,2.4vw,32px);font-weight:700;letter-spacing:-.02em;margin:0 0 2px}
+h2{font-size:20px;font-weight:600;letter-spacing:-.01em;margin:44px 0 10px}
+h3{font-size:16px;font-weight:600;margin:26px 0 6px}
+h1,h2,h3{scroll-margin-top:60px}
+:target{animation:flash 1.5s ease-out}
+@keyframes flash{from{background:#4a3c00}to{background:transparent}}
+.lastread{color:var(--muted);font-size:13px;margin:0 0 20px}
+p,li{max-width:90ch}
+ul{padding-left:20px}
+li{margin:3px 0}
+li::marker{color:var(--muted)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{font-weight:600}
+code{font:13px "SF Mono",ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+blockquote{margin:10px 0;padding:2px 14px;border-left:3px solid var(--accent);color:var(--muted)}
+hr{display:none}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+.tablewrap{overflow-x:auto}
+th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:500}
+details{border-bottom:1px solid var(--line);max-width:90ch}
+summary{cursor:pointer;padding:9px 0;font-weight:500;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"›";display:inline-block;width:16px;color:var(--muted);transition:transform .15s}
+details[open] summary::before{transform:rotate(90deg)}
+.answer{padding:0 0 10px 16px;color:var(--muted)}
+.home{padding:56px clamp(20px,5vw,80px) 80px}
+.home .lead{color:var(--muted);max-width:70ch;margin:6px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:block;border:1px solid var(--line);border-radius:10px;padding:20px;color:var(--fg);background:var(--paper)}
+.card.topic:hover{border-color:var(--accent)}
+.card .open{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 12px}
+.card .open:hover{text-decoration:none;border-color:var(--accent);color:var(--accent)}
+.card .lr{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:12px;color:var(--muted)}
+.card .lr input{font:inherit;font-size:13px;color:var(--fg);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:4px 6px}
+.card .lr input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.card .saved{font-size:12px;color:var(--muted);min-height:1em;margin-top:6px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card .lastread-home{margin-top:10px;font-size:12px}
+.card .go{display:inline-block;margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.card.todo{background:var(--soft);border-style:dashed}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.home h2{margin-top:48px}
+@media (max-width:1000px){.layout{display:block}.toc{display:none}}
+@media (max-width:640px){body{padding:0}.window{border-radius:0;min-height:100vh}.page,.home{padding:24px 16px 64px}.bar nav a{margin-left:12px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}:target{animation:none}}
+</style>
+</head>
+<body>
+<div class="window">
+<div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><nav><a href="index.html">Home</a><a href="frontend.html">Frontend</a><a href="backend.html">Backend</a><a href="security.html">Security</a><a href="testing.html">Testing</a><a href="devops.html">DevOps</a><a href="system.html" class="here">System design</a><a href="ai.html">AI / LLM</a><a href="mobile.html">Mobile</a><a href="team.html">Team</a></nav></div>
+<div class="layout"><aside class="toc"><ul><li class="l2"><a href="#s1">1. What system design and architecture cover</a></li><li class="l2"><a href="#s2">2. Build order — first step to last</a></li><li class="l2"><a href="#s3">3. Best practices (complete list)</a></li><li class="l3"><a href="#3a">A. Requirements and estimates</a></li><li class="l3"><a href="#3b">B. Overall shape</a></li><li class="l3"><a href="#3c">C. Data and storage</a></li><li class="l3"><a href="#3d">D. Communication between parts</a></li><li class="l3"><a href="#3e">E. Caching</a></li><li class="l3"><a href="#3f">F. Scaling</a></li><li class="l3"><a href="#3g">G. Reliability</a></li><li class="l3"><a href="#3h">H. Diagrams and decisions</a></li><li class="l2"><a href="#s4">4. Security checks</a></li><li class="l3"><a href="#4-design-level-security">Design-level security</a></li><li class="l3"><a href="#4-reliability-and-abuse">Reliability and abuse</a></li><li class="l2"><a href="#s5">5. Review questions</a></li><li class="l2"><a href="#ssources-and-what-s-new">Sources and what&#x27;s new</a></li></ul></aside><main class="page"><h1 id="top" data-doc="sy">System design and architecture</h1>
+<p><strong>System design</strong> = deciding the big parts of a system and how they work together before (and while) you build it: what services exist, where data lives, how parts talk, and how it handles more users and failures. <strong>Architecture</strong> = those decisions written down and kept consistent over time.
+Code structure inside one app is on the Backend page; hosting and monitoring are on the DevOps page.
+Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.</p>
+<hr />
+<h2 id="s1">1. What system design and architecture cover</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What it includes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Requirements</td>
+<td>What the system must do, how many users, how fast, how reliable, how much it can cost</td>
+</tr>
+<tr>
+<td>Overall shape</td>
+<td>Monolith, modular monolith, microservices, serverless</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Choosing databases, splitting data, caching, consistency</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>REST, GraphQL, gRPC, queues, events, real-time</td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td>Handling more users: load balancers, more servers, read replicas, CDNs</td>
+</tr>
+<tr>
+<td>Reliability</td>
+<td>What happens when parts fail: retries, timeouts, backups, multiple zones</td>
+</tr>
+<tr>
+<td>Decisions</td>
+<td>Writing down decisions (ADRs), diagrams (C4), trade-offs</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="s2">2. Build order — first step to last</h2>
+<p>How to design a system, from the first idea to a design the team can build.
+The "Where to read" column tells you which section below explains how to do that step.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What you do</th>
+<th>Done when</th>
+<th>Where to read</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Requirements</td>
+<td>List what users must be able to do, and the numbers: users, requests per second, data size, speed, uptime</td>
+<td>Functional and non-functional requirements written</td>
+<td><a href="#3a">Requirements and estimates</a></td>
+</tr>
+<tr>
+<td>2. Estimate</td>
+<td>Rough math for traffic, storage and bandwidth</td>
+<td>Numbers show which parts are hard</td>
+<td><a href="#3a">Requirements and estimates</a></td>
+</tr>
+<tr>
+<td>3. Pick the shape</td>
+<td>Start with a modular monolith unless there's a strong reason not to</td>
+<td>Choice written as an ADR</td>
+<td><a href="#3b">Overall shape</a></td>
+</tr>
+<tr>
+<td>4. Draw it</td>
+<td>Context and container diagrams (C4)</td>
+<td>Team agrees on the diagram</td>
+<td><a href="#3h">Diagrams and decisions</a></td>
+</tr>
+<tr>
+<td>5. Data design</td>
+<td>Choose databases, main tables, who owns which data</td>
+<td>Data model and ownership written</td>
+<td><a href="#3c">Data and storage</a></td>
+</tr>
+<tr>
+<td>6. Communication</td>
+<td>Decide sync calls vs queues/events between parts</td>
+<td>Each connection has a reason</td>
+<td><a href="#3d">Communication between parts</a></td>
+</tr>
+<tr>
+<td>7. Caching</td>
+<td>Decide what to cache, where, and for how long</td>
+<td>Cache plan with invalidation rules</td>
+<td><a href="#3e">Caching</a></td>
+</tr>
+<tr>
+<td>8. Scaling plan</td>
+<td>How it grows from 100 to 100,000 users</td>
+<td>Bottlenecks named, with the fix for each</td>
+<td><a href="#3f">Scaling</a></td>
+</tr>
+<tr>
+<td>9. Failure plan</td>
+<td>What happens when each part fails</td>
+<td>Timeouts, retries and fallbacks defined</td>
+<td><a href="#3g">Reliability</a></td>
+</tr>
+<tr>
+<td>10. Security review</td>
+<td>Threat model the design</td>
+<td>Top risks fixed in the design</td>
+<td><a href="#4-design-level-security">Security: Design-level security</a></td>
+</tr>
+<tr>
+<td>11. Write it down</td>
+<td>Design doc + ADRs, reviewed by the team</td>
+<td>Doc approved</td>
+<td><a href="#3h">Diagrams and decisions</a></td>
+</tr>
+<tr>
+<td>12. Revisit</td>
+<td>Check the design against real traffic and update it</td>
+<td>Reviewed after launch and on big changes</td>
+<td><a href="#3h">Diagrams and decisions</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Common tools:</strong> Excalidraw, draw.io, Structurizr (C4 diagrams) · ADR templates in the repo · PostgreSQL, Redis, S3 · RabbitMQ, Amazon SQS, Kafka (queues/events) · Cloudflare (CDN) · k6 (load tests)</p>
+<hr />
+<h2 id="s3">3. Best practices (complete list)</h2>
+<h3 id="3a">A. Requirements and estimates</h3>
+<ul>
+<li><strong>Functional requirements:</strong> what the system does ("users can upload a photo and share a link").</li>
+<li><strong>Non-functional requirements:</strong> how well it does it — speed (e.g., 95% of requests under 300 ms), uptime (e.g., 99.9%), scale, security, cost, compliance.</li>
+<li>Ask the numbers: daily active users, reads vs writes, peak traffic, data size per year.</li>
+<li><strong>Back-of-the-envelope math:</strong> 1 million requests/day ≈ 12 per second on average; plan for peaks of 5–10× the average.</li>
+<li>Useful sizes: a day ≈ 86,400 seconds; 1 KB × 1 million = 1 GB.</li>
+<li>Know rough speeds: memory read ≈ nanoseconds, SSD ≈ microseconds, network in the same data center ≈ 0.5 ms, across the world ≈ 150 ms.</li>
+<li>Design for the next 10×, not 1000×. Over-designing early is as bad as under-designing.</li>
+</ul>
+<h3 id="3b">B. Overall shape</h3>
+<ul>
+<li><strong>Monolith:</strong> one app, one deploy. Simplest to build, test and run. Best start for most teams.</li>
+<li><strong>Modular monolith:</strong> one deploy, but code split into clear modules (billing, users, orders) that talk through defined interfaces. Easy to split later.</li>
+<li><strong>Microservices:</strong> separate services deployed independently, each with its own data. Good for big teams and parts with very different scaling needs; costs a lot in complexity (network failures, tracing, data consistency, deployment).</li>
+<li><strong>Serverless:</strong> functions run on demand. Good for uneven traffic and small tasks; watch time limits and cold starts.</li>
+<li>Rule of thumb: <strong>split by business area</strong>, not by technical layer. Split only when a team or a scaling need forces it.</li>
+<li>Each part has <strong>one owner</strong> and a clear contract (API) with the rest.</li>
+</ul>
+<h3 id="3c">C. Data and storage</h3>
+<ul>
+<li>Default to <strong>PostgreSQL</strong> for business data; add other stores only for a real need (Redis for cache/queues, S3 for files, a search engine for full-text search, a vector index for AI search).</li>
+<li><strong>Each service owns its data</strong>; others ask through its API, never by reading its tables.</li>
+<li><strong>Read replicas</strong> handle more reads; writes still go to the main database.</li>
+<li><strong>Partitioning/sharding</strong> splits huge tables or databases by a key (e.g., customer ID). Only when one database truly can't keep up.</li>
+<li><strong>Consistency:</strong> strong (everyone sees the latest data right away) vs eventual (copies catch up after a moment). Money and inventory need strong; feeds and counts can be eventual.</li>
+<li><strong>CAP:</strong> when the network between copies breaks, a system must choose between staying available or staying consistent.</li>
+<li>Keep files, logs and analytics out of the main database.</li>
+</ul>
+<h3 id="3d">D. Communication between parts</h3>
+<ul>
+<li><strong>Synchronous</strong> (REST, GraphQL, gRPC): the caller waits for the answer. Simple, but a slow or down service slows or breaks the caller.</li>
+<li><strong>Asynchronous</strong> (queues, events): the caller sends a message and moves on. Better for slow work, spikes and loose coupling.</li>
+<li><strong>Queues</strong> (one job, one worker): emails, image processing, reports.</li>
+<li><strong>Events / pub-sub</strong> (one event, many listeners): "order placed" → billing, email and analytics react separately.</li>
+<li><strong>Outbox pattern:</strong> save the database change and the event in the same transaction, then publish — so you never save without publishing or publish without saving.</li>
+<li>Messages can arrive twice or out of order: consumers must be idempotent.</li>
+<li><strong>Real-time</strong> to browsers: Server-Sent Events or WebSockets.</li>
+<li>Version every API and event format; never break existing consumers.</li>
+</ul>
+<h3 id="3e">E. Caching</h3>
+<ul>
+<li>Cache what's read often and changes rarely.</li>
+<li>Layers: browser → CDN → app memory → Redis → database.</li>
+<li><strong>Cache-aside:</strong> check the cache, on a miss read the database and store the result.</li>
+<li>Every cached item needs a <strong>TTL</strong> (expiry) and a rule for when to clear it after changes.</li>
+<li>Beware a <strong>cache stampede</strong> (many requests rebuilding the same item at once): use locks or serve slightly old data while one request refreshes.</li>
+<li>Never cache personal data where other users could get it (shared CDN caches).</li>
+</ul>
+<h3 id="3f">F. Scaling</h3>
+<ul>
+<li><strong>Vertical scaling:</strong> a bigger server. Easy, but has a limit.</li>
+<li><strong>Horizontal scaling:</strong> more servers behind a <strong>load balancer</strong>. Needs <strong>stateless</strong> app servers — sessions and files live in Redis, the database or object storage, not on the server.</li>
+<li>Find the <strong>bottleneck</strong> first (usually the database), then fix that: indexes, caching, read replicas, queues.</li>
+<li>Use a <strong>CDN</strong> for static files and cached pages.</li>
+<li><strong>Rate limit</strong> to protect the system from spikes and abuse.</li>
+<li><strong>Autoscaling</strong> adds servers on load — set a maximum to control cost.</li>
+<li>Load test before big launches (see the Testing page).</li>
+</ul>
+<h3 id="3g">G. Reliability</h3>
+<ul>
+<li>Assume every part will fail. Ask "what happens when X is down?" for each part.</li>
+<li><strong>Timeouts</strong> on every network call; <strong>retries</strong> with increasing delay and a limit.</li>
+<li><strong>Circuit breaker:</strong> stop calling a failing service for a while instead of piling up requests.</li>
+<li><strong>Graceful degradation:</strong> if recommendations are down, show the page without them.</li>
+<li><strong>No single point of failure</strong> for critical parts: run at least 2 copies across availability zones.</li>
+<li><strong>Backups</strong> and a tested restore; know your <strong>RPO</strong> (how much data you can lose) and <strong>RTO</strong> (how long you can be down).</li>
+<li><strong>Idempotency keys</strong> so retried requests don't double-charge or double-create.</li>
+<li>Run critical workloads in more than one zone; multi-region only when the business truly needs it (it's expensive).</li>
+</ul>
+<h3 id="3h">H. Diagrams and decisions</h3>
+<ul>
+<li>Use the <strong>C4 model</strong> for diagrams: Context (system and its users), Containers (apps, databases, queues), Components (inside one app), Code (rarely needed).</li>
+<li>Write an <strong>ADR (Architecture Decision Record)</strong> for every important decision: context, decision, options considered, consequences. Store them in the repo.</li>
+<li>Write a short <strong>design doc</strong> before big features: goal, requirements, design, alternatives, risks. Get it reviewed.</li>
+<li>Every design is a <strong>trade-off</strong>: write what you gave up, not just what you gained.</li>
+<li>Keep diagrams and ADRs up to date; old ones are marked "superseded", not deleted.</li>
+</ul>
+<hr />
+<h2 id="s4">4. Security checks</h2>
+<h3 id="4-design-level-security">Design-level security</h3>
+<ul>
+<li>Threat model done on the design (see the Security page).</li>
+<li>Trust boundaries marked; every boundary checks authentication and input.</li>
+<li>Services talk to each other with authentication (not "it's internal so it's safe").</li>
+<li>Least privilege: each service can reach only the data and services it needs.</li>
+<li>Sensitive data stored in as few places as possible, encrypted, and not copied into caches, logs or events without need.</li>
+</ul>
+<h3 id="4-reliability-and-abuse">Reliability and abuse</h3>
+<ul>
+<li>Rate limits and size limits on public entry points.</li>
+<li>Queues and retries have limits so one bad message can't loop forever (dead-letter queue).</li>
+<li>Backups are separate from production access, so one hacked account can't delete both.</li>
+</ul>
+<hr />
+<h2 id="s5">5. Review questions</h2>
+<details><summary>1. Functional vs non-functional requirements?</summary>Functional: what the system does. Non-functional: how well — speed, uptime, scale, security, cost.</details>
+<details><summary>2. Roughly how many requests per second is 1 million requests per day?</summary>About 12 per second on average (1,000,000 ÷ 86,400). Plan for peaks of 5–10×.</details>
+<details><summary>3. Why start with a modular monolith?</summary>It's simplest to build, test and deploy, while clear modules let you split out services later if you truly need to.</details>
+<details><summary>4. When are microservices worth it?</summary>Big teams that need to deploy independently, or parts with very different scaling needs. They add network failures, tracing and data consistency problems.</details>
+<details><summary>5. Synchronous vs asynchronous communication?</summary>Sync: the caller waits (REST, gRPC). Async: the caller sends a message and moves on (queues, events) — better for slow work and spikes.</details>
+<details><summary>6. What does the outbox pattern solve?</summary>Saving data and publishing an event reliably together: both are written in one database transaction, then the event is published.</details>
+<details><summary>7. Why must app servers be stateless to scale horizontally?</summary>So any server can handle any request; sessions and files live in shared stores (Redis, database, object storage).</details>
+<details><summary>8. Strong vs eventual consistency?</summary>Strong: everyone sees the latest data immediately (money, inventory). Eventual: copies catch up after a moment (feeds, counts).</details>
+<details><summary>9. What is a circuit breaker?</summary>It stops calling a failing service for a while, so requests fail fast instead of piling up.</details>
+<details><summary>10. RPO vs RTO?</summary>RPO: how much data you can afford to lose. RTO: how long you can afford to be down.</details>
+<details><summary>11. What are the four C4 diagram levels?</summary>Context, Containers, Components, Code.</details>
+<details><summary>12. What goes in an ADR?</summary>Context, the decision, options considered, and consequences (trade-offs).</details>
+<details><summary>13. What is a cache stampede and how do you prevent it?</summary>Many requests rebuilding the same expired item at once. Prevent with locks, or serve slightly old data while one request refreshes it.</details>
+
+<hr />
+<h2 id="ssources-and-what-s-new">Sources and what's new</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Latest</th>
+<th>What matters here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://c4model.com/">C4 model</a></td>
+<td>Current</td>
+<td>Simple diagram levels for software architecture</td>
+</tr>
+<tr>
+<td><a href="https://adr.github.io/">ADR (Architecture Decision Records)</a></td>
+<td>Current</td>
+<td>Templates for writing down decisions</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected Framework</a></td>
+<td>Current</td>
+<td>Six pillars: operations, security, reliability, performance, cost, sustainability</td>
+</tr>
+<tr>
+<td><a href="https://sre.google/sre-book/table-of-contents/">Google SRE book</a></td>
+<td>Classic</td>
+<td>Reliability, SLOs, handling overload</td>
+</tr>
+<tr>
+<td><a href="https://learn.microsoft.com/en-us/azure/architecture/patterns/">Microsoft — Cloud design patterns</a></td>
+<td>Current</td>
+<td>Circuit breaker, cache-aside, outbox and other patterns explained</td>
+</tr>
+</tbody>
+</table>
+<p>More reading:
+- <em>Designing Data-Intensive Applications</em> by Martin Kleppmann (2nd edition in progress)
+- <a href="https://martinfowler.com/bliki/MonolithFirst.html">Martin Fowler — Monolith First</a></p></main></div>
+</div>
+<script>
+// Indent answers.
+document.querySelectorAll('details').forEach(d=>{const s=d.querySelector('summary'),w=document.createElement('div');w.className='answer';
+  while(s.nextSibling)w.appendChild(s.nextSibling);d.appendChild(w)});
+// Let wide tables scroll sideways on small screens.
+document.querySelectorAll('.page table').forEach(t=>{const w=document.createElement('div');w.className='tablewrap';t.before(w);w.appendChild(t)});
+// Highlight the current section in the side menu.
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('.toc a').forEach(a=>a.classList.toggle('current',a.getAttribute('href')==='#'+e.target.id));}}),
+  {rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('.page h2[id],.page h3[id]').forEach(h=>obs.observe(h));
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(!window.gsap) return;
+  const win=document.querySelector('.window');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isHome=p=>/(^|\/)(index\.html)?$/.test(p);
+  const dir=sessionStorage.getItem('fsd-dir');
+  sessionStorage.removeItem('fsd-dir');
+  if(dir && !reduce){
+    gsap.fromTo(win,{xPercent:dir==='back'?-100:100,opacity:0.4},
+      {xPercent:0,opacity:1,duration:0.45,ease:'power3.out',clearProps:'transform,opacity'});
+  }
+  addEventListener('pageshow',e=>{ if(e.persisted) gsap.set(win,{clearProps:'transform,opacity'}); });
+  document.addEventListener('click',e=>{
+    const a=e.target.closest('a[href]');
+    if(!a||reduce||e.metaKey||e.ctrlKey||e.shiftKey||a.target) return;
+    const href=a.getAttribute('href');
+    if(!/^[\w-]+\.html$/.test(href)) return;
+    if(href===location.pathname.split('/').pop()) return;
+    e.preventDefault();
+    const back=isHome(href);
+    sessionStorage.setItem('fsd-dir',back?'back':'forward');
+    gsap.to(win,{xPercent:back?100:-100,opacity:0.4,duration:0.35,ease:'power3.in',
+      onComplete:()=>{location.href=href;}});
+  });
+})();
+</script>
+</body>
+</html>
