@@ -1,4 +1,4 @@
-# Testing — Reviewer
+# Testing
 
 **Last Read:** 12/20/2026
 

@@ -1,4 +1,4 @@
-# Frontend + UI/UX — Reviewer
+# Frontend + UI/UX
 
 **Last Read:** 12/20/2026
 

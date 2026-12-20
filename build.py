@@ -1,4 +1,4 @@
-"""Build the reviewer pages from the .md files in this folder.
+"""Build the FSD pages from the .md files in this folder.
 
 Run:  python build.py
 Creates index.html (landing page) plus one page per topic (frontend.html, backend.html).
@@ -146,7 +146,7 @@ HOME_SCRIPT = """
 const served=['127.0.0.1','localhost'].includes(location.hostname);
 const note=document.querySelector('.connect');
 note.textContent=served?'Changing a date saves it to GitHub automatically.'
-  :'Dates you change here are kept in this browser only. To save them to GitHub, open the reviewer on your computer with start.bat.';
+  :'Dates you change here are kept in this browser only. To save them to GitHub, open FSD on your computer with start.bat.';
 document.querySelectorAll('.lr input').forEach(inp=>{
   const md=inp.dataset.md, msg=inp.closest('.card').querySelector('.saved');
   const local=!served&&localStorage.getItem('fsd-lastread-'+md);
@@ -242,22 +242,22 @@ def main():
             f'<li class="l{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc
         )
         content = f'<div class="layout"><aside class="toc"><ul>{items}</ul></aside><main class="page">{body}</main></div>'
-        write(page, f"{title} — FSD Reviewer", content, TOPIC_SCRIPT)
+        write(page, f"{title} — FSD", content, TOPIC_SCRIPT)
 
     ready = "".join(
-        f'<div class="card topic"><span class="tag">Reviewer</span><h3>{title}</h3><p>{html.escape(desc)}</p>'
+        f'<div class="card topic"><h3>{title}</h3><p>{html.escape(desc)}</p>'
         f'<a class="open" href="{page}">Open {title} →</a>'
         f'<label class="lr">Last Read <input type="date" value="{last_read(md)}" data-md="{md}"></label>'
         f'<div class="saved" aria-live="polite"></div></div>'
         for md, page, p, title, desc in TOPICS
     )
     todo = "".join(
-        f'<div class="card todo"><span class="tag">Not written yet</span><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>'
+        f'<div class="card todo"><h3>{html.escape(t)}</h3><p>{html.escape(d)}</p></div>'
         for t, d in MISSING
     )
     content = (
-        '<main class="home"><h1>FSD Reviewer</h1>'
-        '<p class="lead">Full Stack Development (FSD) and AI/LLM developer reviewer, based on current industry standards. '
+        '<main class="home"><h1>FSD</h1>'
+        '<p class="lead">Full Stack Development and AI/LLM development, based on current industry standards. '
         'Pick a topic to review.</p>'
         f'<div class="cards">{ready}</div>'
         '<p class="connect"></p>'
@@ -265,12 +265,7 @@ def main():
         '<p class="lead">Topics to write next. Each one gets its own page in the same format.</p>'
         f'<div class="cards">{todo}</div></main>'
     )
-    write("index.html", "FSD Reviewer", content, HOME_SCRIPT)
-
-    old = ROOT / "reviewer.html"
-    if old.exists():
-        old.unlink()
-        print("Removed reviewer.html (replaced by index.html + topic pages)")
+    write("index.html", "FSD", content, HOME_SCRIPT)
 
 
 if __name__ == "__main__":

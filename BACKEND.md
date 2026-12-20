@@ -1,4 +1,4 @@
-# Backend — Reviewer
+# Backend
 
 **Last Read:** 12/20/2026
 

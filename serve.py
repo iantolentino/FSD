@@ -1,4 +1,4 @@
-"""Run the FSD Reviewer locally and auto-save Last Read to GitHub.
+"""Run FSD locally and auto-save Last Read to GitHub.
 
 Start:  python serve.py   (or double-click start.bat)
 Opens http://127.0.0.1:8765 in your browser. When you change a Last Read date on the home page,
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     build.main()
     url = f"http://127.0.0.1:{PORT}/index.html"
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"FSD Reviewer running at {url}  (press Ctrl+C to stop)")
+    print(f"FSD running at {url}  (press Ctrl+C to stop)")
     webbrowser.open(url)
     try:
         server.serve_forever()
