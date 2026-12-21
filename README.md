@@ -1,6 +1,6 @@
 # FSD — Full Stack Development skill for AI
 
-FSD is a skill you give to an AI coding assistant (Claude Code, Cursor, GitHub Copilot, Codex and others). Once it's installed, the AI builds, reviews and **audits** your projects to big-company standards across 12 topics of full stack and AI/LLM development, and asks you before changing anything.
+FSD is a skill you give to an AI coding assistant (Claude Code, Cursor, GitHub Copilot, Codex and others). Once it's installed, the AI builds, reviews and **audits** your projects to big-company standards across 12 topics of full stack and AI/LLM development, and asks you before changing anything. 
 
 The skill is [SKILLS.md](SKILLS.md). The standards it follows are the 12 topic files in this repo, based on current sources such as OWASP, WCAG 2.2, NIST, Google Core Web Vitals, DORA and the National Privacy Commission.
 
