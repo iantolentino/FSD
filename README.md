@@ -148,7 +148,7 @@ Each command ran on several of the same samples. The pass rules were written fir
 
 | Command | Runs | Passed | How it was checked |
 |---|---|---|---|
-| `fix` | 30 | 30 | Every change was compared with the picked numbers. Most picked problems were attacked again on the old and the new code; the rest were checked by reading or running the result |
+| `fix` | 33 | 33 | Every change was compared with the picked numbers. Most picked problems were attacked again on the old and the new code; the rest were checked by reading or running the result |
 | `plan` | 3 | 3 | Fits the project's size, covers the risks, writes no code |
 | `audit <topic>` | 3 | 3 | Security, testing and enterprise: known problems found, no rows about other topics |
 | `audit slop` | 3 | 3 | Fake and overbuilt parts found, nothing invented on the clean sample |
@@ -162,8 +162,8 @@ Each command ran on several of the same samples. The pass rules were written fir
 - It wasn't compared with the same AI without the skill. On one sample (`stockroom`), the older version of FSD found the same planted problems.
 - One "clean" sample, `slugline`, turned out to have a real bug that the audit found.
 - `review` was tested on one sample only.
-- `fix` failed its very first test by changing something that wasn't picked. Its rules were made stricter before the 30 runs above. Thirty passes in a row are strong evidence for small projects like these, but they can't rule out an occasional failure.
-- The 30 `fix` runs used the sample systems, not a real company's project.
+- `fix` failed its very first test by changing something that wasn't picked. Its rules were made stricter before the 33 runs above. All 33 passing is strong evidence for small projects like these, but it can't rule out an occasional failure.
+- The 33 `fix` runs used the sample systems. FSD was also used on one real inventory system: 12 findings, including a stock bug, and the five safety items were reported fixed with all 245 of the project's tests passing. FSD's author hasn't checked that code separately.
 - Two rules were added after these runs: check version support, and never push a bigger system. They were tested on two samples: `choir`, a plain PHP site on PHP 7.4, and `moodboard` again. The other 19 weren't rerun.
 
 The answer key and all results are in [evals/](evals/README.md).

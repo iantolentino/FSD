@@ -138,6 +138,8 @@ Copy this list and tick it off as you go:
 
 Critical and High need a real way to cause harm. "Best practice says so" is Medium at most. A secret in Git is Critical even if you can't tell whether it still works: say so, and never try the key.
 
+If a problem matches an example in this table, use that severity, even if the project isn't live yet. Write "not live yet" next to it instead of lowering it. Unsupported versions follow their own rule in step 3.
+
 **Missing parts** use the labels from SIZING.md: **Needed now** (also gets a severity), **Needed before [next stage]**, **Not needed yet**.
 
 **Report format**
@@ -260,7 +262,7 @@ Only the numbers the user typed are approved. Nothing else, even if it's close b
 3. Show the problem first where possible: a failing test or steps.
 4. Make the smallest fix for the cause that suits the project's stage, following SLOP.md. Don't add features or access nobody asked for. If the same mistake is in other places, or a picked fix needs one that wasn't picked, **report it and ask**.
 5. If a fix needs details you don't have (a payment provider's rules, for example), close the hole, don't guess the rest, and say what stops working until it's finished.
-6. Run the checks again. Install packages in a temporary copy if that would add files to the project.
+6. Run the checks again. Try anything that saves, deletes or attacks on a temporary copy with made-up data, never on the user's own database, even a local one. Install packages in a temporary copy if that would add files to the project.
 7. **Compare the full diff with the two lists.** Every change, including new tests, must belong to a picked number; undo what doesn't.
 8. Report each number as **Fixed**, **Partly fixed** or **Not fixed**, with proof, and update their status in `FSD-AUDIT.md` if it exists.
 9. Tell the user what only they can do: revoke leaked keys, end login sessions and check logs if data was exposed, check old records the bug may have affected, change hosting settings, contact customers. A leaked secret isn't fixed until it's revoked.
