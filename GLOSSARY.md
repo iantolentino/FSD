@@ -2,6 +2,8 @@
 
 Every important term in FSD, with a one-line plain meaning and the page that explains it. Use your browser's search (Ctrl+F) to find a term fast.
 
+**Contents:** A – B · C – D · E – H · I – M · N – R · S – Z
+
 ---
 
 ## A – B
@@ -36,14 +38,16 @@ Every important term in FSD, with a one-line plain meaning and the page that exp
 - **Container** — an app packaged with everything it needs to run the same anywhere (Docker). *DevOps*
 - **Core Web Vitals** — Google's page experience metrics: LCP, INP, CLS. *Frontend*
 - **CORS** — how a server allows other websites to read its responses. *Frontend*
-- **CSRF** — tricking a logged-in user's browser into sending a request they didn't mean. *Frontend*
 - **CSR / SSR / SSG** — page built in the browser / on the server per request / ahead of time. *Frontend*
+- **CSRF** — tricking a logged-in user's browser into sending a request they didn't mean. *Frontend*
 - **Dark pattern** — a design that tricks users. *Team*
 - **Data inventory** — a list of the personal data you hold, why and where. *Security*
+- **Data residency** — keeping data in an agreed country or region. *Enterprise*
 - **Deadlock** — two tasks waiting for each other forever. *Foundations*
 - **Definition of done** — the team's checklist for "finished". *Team*
 - **Dependency injection** — passing dependencies into code instead of creating them inside. *Fundamentals*
 - **Deprecation** — marking something as going away, with a timeline. *Maintenance*
+- **Disaster recovery** — getting a system back after a major failure, within agreed targets. *Enterprise*
 - **DNS** — turns a domain name into an IP address. *DevOps*
 - **DORA metrics** — five measures of delivery speed and stability. *DevOps*
 - **DPO** — Data Protection Officer, required under the Philippine Data Privacy Act. *Security*
@@ -51,6 +55,7 @@ Every important term in FSD, with a one-line plain meaning and the page that exp
 ## E – H
 
 - **Embedding** — numbers that represent the meaning of text, used for search. *AI*
+- **Enterprise-ready** — big companies can buy it, connect it, check its security and depend on it. *Enterprise*
 - **Error budget** — the failures an SLO allows; when used up, fix reliability first. *DevOps*
 - **ETL / ELT** — copying data into one place for analysis and transforming it. *Backend*
 - **Evals** — tests for AI features. *AI*
@@ -80,17 +85,20 @@ Every important term in FSD, with a one-line plain meaning and the page that exp
 - **LCP** — Core Web Vital for when the main content appears (good ≤ 2.5 s). *Frontend*
 - **Least privilege** — give only the access needed, nothing more. *Security*
 - **Legacy code** — working code that's hard to change. *Maintenance*
+- **Legal hold** — pausing deletion of specific data because lawyers require it. *Enterprise*
 - **Load balancer** — spreads traffic across servers. *System design*
 - **MCP** — Model Context Protocol, the open standard for connecting AI to tools and data. *AI*
 - **MFA** — logging in with a second factor (app code, passkey, security key). *Security*
 - **Microservices** — many small services deployed separately. *System design*
 - **Migration** — a versioned change to the database structure. *Backend*
 - **Modular monolith** — one app split into clear modules. *System design*
+- **Multi-tenancy** — many customer organizations use one system without seeing each other's data. *Enterprise*
 - **MVP** — the smallest product that tests whether an idea works. *Team*
 
 ## N – R
 
 - **N+1 query** — loading a list, then one extra query per item. *Backend*
+- **Noisy neighbor** — one customer using so much that others slow down. *Enterprise*
 - **NPC** — National Privacy Commission (Philippines). *Security*
 - **OAuth / OIDC** — standards for "sign in with…" and delegated access. *Backend, Mobile*
 - **Observability** — being able to understand a system from its logs, metrics and traces. *DevOps*
@@ -106,28 +114,36 @@ Every important term in FSD, with a one-line plain meaning and the page that exp
 - **Process / thread** — a running program / a path of execution inside it. *Foundations*
 - **Prompt injection** — hidden instructions that try to hijack an AI model. *AI*
 - **PWA** — a website that can be installed and work offline. *Mobile*
-- **RAG** — giving an AI model relevant pieces of your documents to answer from. *AI*
 - **Race condition** — two operations change the same data at once; one is lost. *Foundations*
+- **RAG** — giving an AI model relevant pieces of your documents to answer from. *AI*
 - **Rate limit** — maximum requests allowed per time. *Backend*
 - **Read replica** — a read-only copy of the database. *System design*
 - **Refactoring** — improving code without changing what it does. *Fundamentals*
+- **Row-level security** — database rules that decide which rows each user or customer can reach. *Enterprise*
 - **RPO / RTO** — how much data you can lose / how long you can be down. *System design*
 
 ## S – Z
 
+- **SAML** — an older, widely used standard for company single sign-on. *Enterprise*
 - **SAST / DAST** — scanning code / scanning a running app for security bugs. *Testing, Security*
 - **SBOM** — a list of everything inside your software. *Security*
+- **SCIM** — a standard for adding, changing and removing users automatically from a company directory. *Enterprise*
 - **Secret manager** — a safe store for keys and passwords. *Security*
 - **Semantic versioning** — MAJOR.MINOR.PATCH version numbers. *DevOps*
+- **SLA** — the uptime or service level promised in a contract. *Enterprise*
 - **SLO** — a reliability target users care about. *DevOps*
+- **SLSA** — a standard for proving where a build came from. *Enterprise*
 - **SOLID** — five design principles for maintainable code. *Fundamentals*
 - **SQL injection** — attacker input changes your database query. *Backend*
+- **SSO (single sign-on)** — logging in to many apps with one company account. *Enterprise*
 - **Staging** — an environment that copies production for final checks. *DevOps*
 - **Stateless** — a server that keeps no user data in memory between requests. *System design*
 - **Strangler fig** — replace a system gradually beside the old one. *Maintenance*
 - **STRIDE** — six kinds of security threats for threat modeling. *Security*
 - **Structured output** — AI response forced into a JSON schema. *AI*
+- **Subprocessor** — an outside company that handles your customers' data for you. *Enterprise*
 - **Technical debt** — shortcuts that make future changes slower or riskier. *Maintenance*
+- **Tenant** — one customer organization in a shared system. *Enterprise*
 - **Threat modeling** — thinking like an attacker before building. *Security*
 - **TLS** — the encryption behind HTTPS. *Foundations*
 - **Token (AI)** — a piece of a word; prices and limits count tokens. *AI*
@@ -136,8 +152,10 @@ Every important term in FSD, with a one-line plain meaning and the page that exp
 - **Unit test** — tests one small piece of logic alone. *Testing*
 - **UTF-8** — the standard text encoding; use it everywhere. *Foundations*
 - **Vertical slice** — a small feature piece through every layer. *Team*
+- **Warm standby** — a small running copy of the system, ready to take over. *Enterprise*
 - **WCAG** — the accessibility standard (FSD targets 2.2 AA). *Frontend*
 - **Webhook** — an HTTP request another service sends you when something happens. *Backend*
 - **Window function** — SQL that calculates across related rows (rank, running total). *Backend*
 - **XSS** — attacker script runs in your users' browsers. *Frontend*
 - **Zero downtime deploy** — releasing without users noticing an outage. *DevOps*
+- **Zero trust** — being on the internal network gives no access by itself; every request is checked. *Enterprise*

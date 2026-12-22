@@ -11,6 +11,7 @@ When I last read each topic. Edit only the **Last Read** column, as MM/DD/YYYY (
 | Testing | TESTING.md | 12/20/2026 |
 | DevOps, cloud and hosting | DEVOPS.md |  |
 | System design and architecture | SYSTEM.md |  |
+| Enterprise readiness | ENTERPRISE.md |  |
 | AI / LLM development | AI.md |  |
 | Mobile and cross-platform | MOBILE.md |  |
 | Team and process | TEAM.md |  |

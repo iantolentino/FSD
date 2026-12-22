@@ -1,0 +1,5 @@
+services:
+  kafka-1: { image: "apache/kafka:3.9.0" }
+  kafka-2: { image: "apache/kafka:3.9.0" }
+  kafka-3: { image: "apache/kafka:3.9.0" }
+  redis: { image: "redis:7" }

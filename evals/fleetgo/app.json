@@ -1,0 +1,1 @@
+{ "expo": { "name": "FleetGo Driver", "slug": "fleetgo-driver", "scheme": "fleetgo", "version": "4.8.0", "android": { "package": "example.fleetgo.driver", "config": { "googleMaps": { "apiKey": "example-maps-key-restricted" } } }, "ios": { "bundleIdentifier": "example.fleetgo.driver" } } }

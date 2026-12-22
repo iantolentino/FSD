@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: tripmap }
+spec:
+  replicas: 6
+  selector: { matchLabels: { app: tripmap } }
+  template:
+    metadata: { labels: { app: tripmap } }
+    spec:
+      containers:
+        - name: web
+          image: registry.example.com/tripmap:0.0.1
+          resources: { limits: { cpu: 500m, memory: 256Mi } }

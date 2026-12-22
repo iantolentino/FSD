@@ -4,6 +4,8 @@
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.
 
+**Contents:** 1. What backend covers · 2. Build order — first step to last · 3. Best practices (complete list) (A. API design; B. Code structure; C. Database; D. Business logic and background work; E. Errors and logging; F. Code quality and config; G. Performance; H. Testing; I. Payments and integrations; J. Data and analytics) · 4. Security checks (Authorization — who can do what (OWASP #1 web risk, API #1 risk); Authentication; Input and injection; Abuse and resource limits (API #4 risk); Secrets and configuration (OWASP #2 risk: bad configuration); Errors (OWASP #10 risk: poor error handling); Outside code and services (OWASP #3 risk: supply chain); Data protection; Security testing) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What backend covers

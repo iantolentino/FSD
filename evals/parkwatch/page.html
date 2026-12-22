@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parkwatch</title></head>
+<body>
+  <h1>Free spaces right now</h1>
+  <p>Live from 2 car parks</p>
+  <ul id="lots"></ul>
+  <script>
+    fetch("/api/lots").then((r) => r.json()).then((lots) => {
+      for (const lot of lots) {
+        const line = document.createElement("li");
+        line.textContent = `${lot.name}: ${lot.free} of ${lot.total} free`;
+        document.getElementById("lots").append(line);
+      }
+    });
+  </script>
+</body>
+</html>

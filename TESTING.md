@@ -4,6 +4,8 @@
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.
 
+**Contents:** 1. What testing covers · 2. Build order — first step to last · 3. Best practices (complete list) (A. Strategy; B. Static checks; C. Unit tests; D. Integration tests; E. End-to-end tests; F. Non-functional tests; G. Test data; H. CI and test process) · 4. Security checks (Permission tests; Input and login tests; Automated security scanning; Test environment safety) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What testing covers

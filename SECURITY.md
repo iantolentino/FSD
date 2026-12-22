@@ -4,6 +4,8 @@
 This page covers security for the **whole system and team**. Security inside the code is on the Frontend and Backend pages.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What security, privacy and compliance cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Threat modeling; B. Security requirements; C. Secure development lifecycle; D. Access control for the team; E. Secrets and keys; F. Infrastructure and cloud; G. Privacy by design; H. Laws and compliance; I. Detecting and responding) · 4. Security checks (Before every release; Before launch; Team and access; Privacy and compliance) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What security, privacy and compliance cover
@@ -146,7 +148,7 @@ The "Where to read" column tells you which section below explains how to do that
 - **PCI DSS** (card payments): never store card numbers yourself — use Stripe/PayMongo hosted checkout so card data never touches your servers.
 - **Accessibility laws** (e.g., European Accessibility Act): see the Frontend page.
 - **Open-source licenses:** check the license of every dependency. MIT, Apache 2.0 and BSD are safe for most products; GPL/AGPL can require you to publish your own code if you distribute it (AGPL even when run as a web service). Use a license scanner in CI and keep a list (your SBOM helps).
-- **SOC 2** and **ISO 27001**: security certifications business customers often ask for. They check that you have security policies and actually follow them.
+- **SOC 2** and **ISO 27001**: security certifications business customers often ask for. They check that you have security policies and actually follow them (details: Enterprise page).
 - Keep **proof**: policies, access reviews, scan results, training records, incident reports — compliance means being able to show it.
 
 ### I. Detecting and responding

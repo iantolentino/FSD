@@ -3,6 +3,7 @@
 Run:  python build.py
 Creates index.html (landing page) plus one page per topic (frontend.html, backend.html).
 Edit the .md files, then run this again to refresh the pages.
+It also refreshes the "Contents" line in each topic file and checks the links in SKILLS.md.
 To add a topic: write its .md file, add it to TOPICS, and remove it from MISSING.
 """
 import html
@@ -29,6 +30,8 @@ TOPICS = [
      "Git workflow, CI/CD, Docker, environments, releases and rollbacks, hosting choices, cloud basics, DNS, HTTPS, CDN, costs."),
     ("SYSTEM.md", "system.html", "sy", "System design and architecture",
      "Requirements and estimates, monolith vs microservices, data, queues and events, caching, scaling, reliability, C4 diagrams, ADRs."),
+    ("ENTERPRISE.md", "enterprise.html", "en", "Enterprise readiness",
+     "Separating customers, single sign-on, SCIM, custom roles, customer audit logs, SLAs, disaster recovery, change control, data location, SOC 2."),
     ("AI.md", "ai.html", "ai", "AI / LLM development",
      "Prompting, calling models, structured output, RAG, tools and agents, MCP, evals, cost and speed, OWASP LLM Top 10."),
     ("MOBILE.md", "mobile.html", "mo", "Mobile and cross-platform",
@@ -206,8 +209,40 @@ def slug(text):
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
 
 
+CONTENTS = re.compile(r"^\*\*Contents:\*\* .*\n\n?", re.M)
+
+
+def refresh_contents(path):
+    """Keep a one-line list of sections near the top of a topic file, so an AI reading part of it sees the rest."""
+    old = path.read_text(encoding="utf-8")
+    text = CONTENTS.sub("", old)
+    parts = []
+    for level, name in re.findall(r"^(##|###) (.+)$", text, re.M):
+        if level == "##":
+            parts.append([name, []])
+        elif parts:
+            parts[-1][1].append(name)
+    line = " · ".join(name + (f" ({'; '.join(subs)})" if subs else "") for name, subs in parts)
+    text = text.replace("\n---\n", f"\n**Contents:** {line}\n\n---\n", 1)
+    if text != old:
+        path.write_text(text, encoding="utf-8")
+
+
+def check_skill():
+    """Every file must be linked from SKILLS.md, and every link must point to the main branch."""
+    skill = (ROOT / "SKILLS.md").read_text(encoding="utf-8")
+    version = re.search(r"^Version: (v\d+\.\d+\.\d+)$", skill, re.M).group(1)
+    links = re.findall(r"raw\.githubusercontent\.com/iantolentino/FSD/([^/]+)/([A-Z]+\.md)", skill)
+    wrong = [f"{name} ({ref})" for ref, name in links if ref != "main" or not (ROOT / name).exists()]
+    missing = {md for md, *_ in TOPICS} | {"SIZING.md", "SLOP.md"}
+    missing -= {name for _, name in links}
+    if wrong or missing:
+        raise SystemExit(f"SKILLS.md: wrong links {wrong}, not linked {sorted(missing)} (version {version})")
+    print("Skill", version, "OK")
+
+
 def build_doc(md_text, p):
-    md_text = re.sub(r"^\*\*Last Read:\*\*.*\n", "", md_text, flags=re.M)
+    md_text = CONTENTS.sub("", md_text)  # the page has its own contents menu
     body = markdown.markdown(md_text, extensions=["tables", "fenced_code", "sane_lists"])
     toc, state = [], {"section": ""}
 
@@ -251,7 +286,7 @@ def nav(current):
     if current == "index.html":
         return ""
     short = {"frontend.html": "Frontend", "security.html": "Security", "devops.html": "DevOps", "fundamentals.html": "Fundamentals", "foundations.html": "Foundations", "maintenance.html": "Maintenance",
-             "system.html": "System design", "ai.html": "AI / LLM", "mobile.html": "Mobile", "team.html": "Team"}
+             "system.html": "System design", "enterprise.html": "Enterprise", "ai.html": "AI / LLM", "mobile.html": "Mobile", "team.html": "Team"}
     items = [("index.html", "Home")] + [(page, short.get(page, title)) for _, page, _, title, _ in TOPICS]
     out = []
     for href, label in items:
@@ -304,7 +339,9 @@ def write(name, title, content, script):
 
 
 def main():
+    check_skill()
     for md, page, p, title, _ in TOPICS:
+        refresh_contents(ROOT / md)
         body, toc = build_doc((ROOT / md).read_text(encoding="utf-8"), p)
         items = "".join(
             f'<li class="l{lvl}"><a href="#{hid}">{html.escape(text)}</a></li>' for lvl, hid, text in toc

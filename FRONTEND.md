@@ -4,6 +4,8 @@
 Read each section, then test yourself with the review questions.
 Sources and what's new are at the bottom.
 
+**Contents:** 1. What frontend covers · 2. Build order — first step to last · 3. Best practices (complete list) (A. Page structure (HTML); B. Accessibility — usable by everyone (WCAG 2.2 level AA); C. Page speed (Google Core Web Vitals); D. Text and fonts; E. Design consistency; F. Screen states; G. Forms; H. Search engines and link previews (SEO); I. Code quality; J. Testing; K. UI/UX design; L. How the web works; M. Languages, regions and time; N. Product analytics and experiments) · 4. Security checks (Stop malicious scripts (XSS); Browser safety settings (security headers — OWASP #2 risk: bad configuration); Secrets and sessions; Outside code you depend on (supply chain — OWASP #3 risk, new in 2025); Login screens; Permissions (OWASP #1 risk); Links and redirects) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What frontend covers
@@ -230,6 +232,7 @@ The full testing guide is on the Testing page. Frontend-specific must-haves:
 
 ### Secrets and sessions
 - No secret keys in frontend code — anything sent to the browser can be read by anyone.
+- Some keys must be visible in the browser (e.g., maps). Use a separate key for that, limited to your website address and the APIs it needs, with a spending limit. Moving it to an env file doesn't hide it.
 - Store login sessions in secure cookies (`HttpOnly`, `Secure`, `SameSite`), not in `localStorage`.
 - Protect forms and actions against **CSRF** (fake requests sent from another site using the user's cookies) — `SameSite` cookies help, plus CSRF tokens from your framework.
 - Don't put personal data in page addresses (URLs).

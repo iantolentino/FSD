@@ -1,0 +1,3 @@
+CREATE TABLE api_keys (id BIGSERIAL PRIMARY KEY, company_id BIGINT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL CHECK (role IN ('viewer', 'operator')), key TEXT NOT NULL UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT now());
+CREATE TABLE breakers (id BIGSERIAL PRIMARY KEY, company_id BIGINT NOT NULL, name TEXT NOT NULL, state TEXT NOT NULL CHECK (state IN ('open', 'closed')));
+CREATE TABLE commands (id BIGSERIAL PRIMARY KEY, company_id BIGINT NOT NULL, breaker_id BIGINT NOT NULL REFERENCES breakers(id), key_id BIGINT NOT NULL REFERENCES api_keys(id), state TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT now());

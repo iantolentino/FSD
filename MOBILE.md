@@ -4,6 +4,8 @@
 APIs, login and data are on the Backend page; general UI/UX is on the Frontend page. This page covers what's different on mobile.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What mobile and cross-platform cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Choosing an approach; B. App structure; C. Mobile UI; D. Data and offline; E. Device features and permissions; F. Performance; G. Testing mobile apps; H. Releasing) · 4. Security checks (Data on the device; Network; The app itself; Login and permissions) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What mobile and cross-platform cover

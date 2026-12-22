@@ -1,0 +1,10 @@
+{
+  "name": "tally",
+  "version": "1.0.0",
+  "description": "Count words in text files",
+  "type": "module",
+  "bin": { "tally": "src/cli.js" },
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}

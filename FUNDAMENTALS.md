@@ -4,6 +4,8 @@
 Team rules for code review are on the Team page; testing is on the Testing page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What programming fundamentals cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Clean code; B. Design principles; C. Design patterns; D. Data structures; E. Algorithms and Big O; F. Problem solving; G. Language skills; H. Refactoring and debugging) · 4. Security checks (Secure coding habits) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What programming fundamentals cover

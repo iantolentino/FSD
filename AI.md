@@ -4,6 +4,8 @@
 The model is one part of the system; most of the work is the code around it: prompts, data, tools, testing (evals), safety, cost and monitoring.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What AI / LLM development covers · 2. Build order — first step to last · 3. Best practices (complete list) (A. LLM basics; B. Prompting; C. Calling models in code; D. RAG — search over your data; E. Tools and agents; F. Evals; G. Cost, speed and production; H. Responsible AI) · 4. Security checks (Prompt injection (LLM01); Data leaks (LLM02, LLM07); Unsafe output (LLM05); Excessive agency (LLM06); Supply chain, poisoning and vectors (LLM03, LLM04, LLM08); Misinformation and cost abuse (LLM09, LLM10)) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What AI / LLM development covers

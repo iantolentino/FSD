@@ -4,6 +4,8 @@
 Most real jobs are mostly maintenance. Refactoring techniques are on the Fundamentals page; database migrations basics are on the Backend page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What maintenance and legacy code cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Learning a codebase; B. Changing code safely; C. Upgrades; D. Deprecation and removal; E. Data migrations; F. Rewrites; G. Technical debt; H. Ownership) · 4. Security checks (Keeping old systems safe) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What maintenance and legacy code cover

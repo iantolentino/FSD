@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moodboard</title>
+  <style>body { font: 16px sans-serif; margin: 1rem } .note { padding: .75rem; margin: .5rem 0; background: #ffe9a8; color: #222 }</style>
+</head>
+<body>
+  <h1>Moodboard</h1>
+  <form id="add"><label>Note <input id="text" required maxlength="200"></label> <button>Pin</button></form>
+  <main id="board"></main>
+  <button id="share">Copy link</button>
+  <button id="cloud">Save to cloud</button>
+  <p id="message" role="status"></p>
+  <script src="board.js"></script>
+</body>
+</html>

@@ -4,6 +4,8 @@
 Backups, secrets, team access and cloud account security are on the Security page; this page points there instead of repeating them.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What DevOps, cloud and hosting cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Git workflow; B. Continuous integration; C. Containers; D. Environments and config; E. Delivery and releases; F. Hosting choices; G. Cloud basics; H. Domains, DNS, HTTPS and CDN; I. Infrastructure as code; J. Costs; K. Measuring delivery (DORA metrics); L. Monitoring and observability) · 4. Security checks (CI/CD pipeline; Containers; Hosting and cloud; Domains and DNS) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What DevOps, cloud and hosting cover

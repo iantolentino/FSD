@@ -4,6 +4,8 @@
 How the web works (URLs, HTTP, cookies) is on the Frontend page; DNS, HTTPS setup and CDNs are on the DevOps page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What computer and network foundations cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Operating systems; B. Concurrency; C. Memory and performance; D. Networking; E. The command line; F. Data, numbers and text; G. Statistics for developers) · 4. Security checks (System and network safety) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What computer and network foundations cover

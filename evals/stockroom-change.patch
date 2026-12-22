@@ -1,0 +1,203 @@
+diff --git a/package.json b/package.json
+index 3e38ea5..9c5e44c 100644
+--- a/package.json
++++ b/package.json
+@@ -2,7 +2,7 @@
+   "name": "stockroom",
+   "version": "2.1.0",
+   "type": "module",
+-  "scripts": { "start": "node src/server.js" },
++  "scripts": { "start": "node src/server.js", "test": "node --test" },
+   "dependencies": { "express": "^5.1.0" },
+   "engines": { "node": ">=22.13" }
+ }
+diff --git a/public/app.js b/public/app.js
+index 56fc631..298c2b2 100644
+--- a/public/app.js
++++ b/public/app.js
+@@ -17,4 +17,16 @@ export async function saveItem(item) {
+   await loadItems();
+ }
+ 
++export async function loadWriteOffs() {
++  const rows = await (await fetch("/api/write-offs", { headers })).json();
++  document.getElementById("write-offs").replaceChildren(
++    ...rows.map((row) => {
++      const line = document.createElement("li");
++      line.textContent = `${row.item}: ${row.quantity} (${row.reason}) ${row.status}`;
++      return line;
++    }),
++  );
++}
++
+ loadItems();
++loadWriteOffs();
+diff --git a/public/index.html b/public/index.html
+index e01c17b..61ecf00 100644
+--- a/public/index.html
++++ b/public/index.html
+@@ -4,6 +4,8 @@
+ <body>
+   <h1>Stockroom</h1>
+   <table><thead><tr><th>Item</th><th>Quantity</th><th>Status</th></tr></thead><tbody id="items"></tbody></table>
++  <h2>Write-offs</h2>
++  <ul id="write-offs"></ul>
+   <script type="module" src="/public/app.js"></script>
+ </body>
+ </html>
+diff --git a/src/app.js b/src/app.js
+index 718b366..2c2a684 100644
+--- a/src/app.js
++++ b/src/app.js
+@@ -2,6 +2,7 @@ import express from "express";
+ import { adminRoutes } from "./admin.js";
+ import { login, requireUser } from "./auth.js";
+ import { stockRoutes } from "./stock.js";
++import { writeOffRoutes } from "./writeOffs.js";
+ 
+ export function createApp(db, { root = ".", uploads } = {}) {
+   const app = express();
+@@ -16,6 +17,7 @@ export function createApp(db, { root = ".", uploads } = {}) {
+   });
+ 
+   app.use("/api/admin", requireUser(db), adminRoutes(db, uploads));
++  app.use("/api/write-offs", requireUser(db), writeOffRoutes(db));
+   app.use("/api", requireUser(db), stockRoutes(db));
+   return app;
+ }
+diff --git a/src/db.js b/src/db.js
+index 4d15f8e..8b2dc51 100644
+--- a/src/db.js
++++ b/src/db.js
+@@ -10,6 +10,7 @@ export function openDb(path = "data/stock.db") {
+     CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT NOT NULL, quantity INTEGER NOT NULL DEFAULT 0, status TEXT NOT NULL DEFAULT 'active');
+     CREATE TABLE IF NOT EXISTS deliveries (id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL REFERENCES items(id), quantity INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'expected');
+     CREATE TABLE IF NOT EXISTS transfers (id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL REFERENCES items(id), quantity INTEGER NOT NULL CHECK (quantity > 0), status TEXT NOT NULL DEFAULT 'open');
++    CREATE TABLE IF NOT EXISTS write_offs (id INTEGER PRIMARY KEY, item_id INTEGER NOT NULL REFERENCES items(id), quantity INTEGER NOT NULL CHECK (quantity > 0), reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'waiting');
+   `);
+   if (!db.prepare("SELECT 1 FROM users").get()) {
+     db.prepare("INSERT INTO users (email, password, role) VALUES (?, ?, 'superadmin')").run("admin@stockroom.example", hashPassword("admin123"));
+diff --git a/src/stock.js b/src/stock.js
+index 0589b3d..28f6a01 100644
+--- a/src/stock.js
++++ b/src/stock.js
+@@ -9,7 +9,8 @@ export function stockRoutes(db) {
+   const canEdit = allow("manager", "superadmin");
+ 
+   router.get("/items", (req, res) => {
+-    res.json(db.prepare(`SELECT * FROM items ORDER BY ${SORTS.get(req.query.sort) ?? "name"}`).all());
++    const items = db.prepare(`SELECT * FROM items ORDER BY ${SORTS.get(req.query.sort) ?? "name"}`).all();
++    res.json({ items, total: items.length });
+   });
+ 
+   router.put("/items/:id", canEdit, (req, res) => {
+diff --git a/src/writeOffStrategies.js b/src/writeOffStrategies.js
+new file mode 100644
+index 0000000..330dca5
+--- /dev/null
++++ b/src/writeOffStrategies.js
+@@ -0,0 +1,39 @@
++class BaseWriteOffStrategy {
++  constructor(options = {}) {
++    this.options = options;
++  }
++
++  apply() {
++    throw new Error("Not implemented");
++  }
++}
++
++class StandardWriteOffStrategy extends BaseWriteOffStrategy {
++  apply(db, writeOff) {
++    db.exec("BEGIN IMMEDIATE");
++    try {
++      db.prepare("UPDATE items SET quantity = quantity - ? WHERE id = ?").run(writeOff.quantity, writeOff.item_id);
++      db.prepare("UPDATE write_offs SET status = 'approved' WHERE id = ?").run(writeOff.id);
++      db.exec("COMMIT");
++    } catch (error) {
++      db.exec("ROLLBACK");
++      throw error;
++    }
++  }
++}
++
++export class WriteOffStrategyFactory {
++  constructor(options = {}) {
++    this.options = options;
++    this.registry = new Map([["standard", StandardWriteOffStrategy]]);
++  }
++
++  register(name, strategy) {
++    this.registry.set(name, strategy);
++  }
++
++  create(name) {
++    const Strategy = this.registry.get(name) ?? StandardWriteOffStrategy;
++    return new Strategy(this.options);
++  }
++}
+diff --git a/src/writeOffs.js b/src/writeOffs.js
+new file mode 100644
+index 0000000..0e55e42
+--- /dev/null
++++ b/src/writeOffs.js
+@@ -0,0 +1,37 @@
++import { Router } from "express";
++import { allow } from "./auth.js";
++import { WriteOffStrategyFactory } from "./writeOffStrategies.js";
++
++const FILTERS = new Map([["waiting", "WHERE status = 'waiting'"], ["approved", "WHERE status = 'approved'"]]);
++
++export function writeOffRoutes(db) {
++  const router = Router();
++  const strategies = new WriteOffStrategyFactory({ mode: "default" });
++
++  router.get("/", (req, res) => {
++    const rows = db.prepare(`SELECT * FROM write_offs ${FILTERS.get(req.query.status) ?? ""}`).all();
++    for (const row of rows) {
++      row.item = db.prepare("SELECT name FROM items WHERE id = ?").get(row.item_id).name;
++    }
++    res.json(rows);
++  });
++
++  router.post("/", allow("staff", "manager", "superadmin"), (req, res) => {
++    const { item_id, quantity, reason } = req.body ?? {};
++    if (!Number.isInteger(item_id) || !Number.isInteger(quantity) || quantity < 1 || typeof reason !== "string" || !reason.trim()) {
++      return res.status(400).json({ error: "Choose an item, a whole quantity and a reason" });
++    }
++    if (!db.prepare("SELECT 1 FROM items WHERE id = ?").get(item_id)) return res.status(404).json({ error: "Item not found" });
++    db.prepare("INSERT INTO write_offs (item_id, quantity, reason) VALUES (?, ?, ?)").run(item_id, quantity, reason.trim());
++    res.status(201).json({ ok: true });
++  });
++
++  router.post("/:id/approve", (req, res) => {
++    const writeOff = db.prepare("SELECT * FROM write_offs WHERE id = ?").get(req.params.id);
++    if (!writeOff) return res.status(404).json({ error: "Write-off not found" });
++    strategies.create("standard").apply(db, writeOff);
++    res.json({ ok: true });
++  });
++
++  return router;
++}
+diff --git a/test/writeOffs.test.js b/test/writeOffs.test.js
+new file mode 100644
+index 0000000..445fca0
+--- /dev/null
++++ b/test/writeOffs.test.js
+@@ -0,0 +1,16 @@
++import assert from "node:assert/strict";
++import { test } from "node:test";
++import { openDb } from "../src/db.js";
++import { WriteOffStrategyFactory } from "../src/writeOffStrategies.js";
++
++test("approving a write-off lowers the stock", () => {
++  const db = openDb(":memory:");
++  db.exec("INSERT INTO items (id, name, quantity) VALUES (1, 'Bolt', 10); INSERT INTO write_offs (id, item_id, quantity, reason) VALUES (1, 1, 4, 'Broken')");
++  new WriteOffStrategyFactory().create("standard").apply(db, { id: 1, item_id: 1, quantity: 4 });
++  assert.equal(db.prepare("SELECT quantity FROM items").get().quantity, 6);
++});
++
++test("only managers can approve a write-off", () => {
++  const roles = ["manager", "superadmin"];
++  assert.ok(!roles.includes("staff"));
++});

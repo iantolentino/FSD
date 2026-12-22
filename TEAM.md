@@ -4,6 +4,8 @@
 Git, CI/CD and DORA metrics are on the DevOps page; incident response is on the Security page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What team and process cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Ways of working; B. Planning and tickets; C. Estimating; D. Documentation; E. Code review; F. Quality habits; G. Communication; H. Using AI in the team; I. Requirements and product thinking; J. Professional ethics; K. Growing to senior and beyond) · 4. Security checks (Team security habits) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What team and process cover

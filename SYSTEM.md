@@ -4,6 +4,8 @@
 Code structure inside one app is on the Backend page; hosting and monitoring are on the DevOps page.
 Read each section, then test yourself with the review questions. Sources and what's new are at the bottom.
 
+**Contents:** 1. What system design and architecture cover · 2. Build order — first step to last · 3. Best practices (complete list) (A. Requirements and estimates; B. Overall shape; C. Data and storage; D. Communication between parts; E. Caching; F. Scaling; G. Reliability; H. Diagrams and decisions) · 4. Security checks (Design-level security; Reliability and abuse) · 5. Review questions · Sources and what's new
+
 ---
 
 ## 1. What system design and architecture cover
@@ -105,7 +107,7 @@ The "Where to read" column tells you which section below explains how to do that
 - **Circuit breaker:** stop calling a failing service for a while instead of piling up requests.
 - **Graceful degradation:** if recommendations are down, show the page without them.
 - **No single point of failure** for critical parts: run at least 2 copies across availability zones.
-- Know your **RPO** (how much data you can lose) and **RTO** (how long you can be down); they decide how often you back up and how fast you must restore (backup rules: Security page).
+- Know your **RPO** (how much data you can lose) and **RTO** (how long you can be down); they decide how often you back up and how fast you must restore (backup rules: Security page; recovery plans and drills: Enterprise page).
 - **Idempotency keys** so retried requests don't double-charge or double-create.
 - Run critical workloads in more than one zone; multi-region only when the business truly needs it (it's expensive).
 
