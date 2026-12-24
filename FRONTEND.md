@@ -138,36 +138,45 @@ The full testing guide is on the Testing page. Frontend-specific must-haves:
 - Test in Chrome, Safari and Firefox, and on a real phone.
 
 ### K. UI/UX design
-**Understand users first**
-- Talk to real users before designing: what are they trying to do, what frustrates them today?
-- Write the main user goals and tasks (e.g., "a clinic owner books a staff shift in under 1 minute").
-- Organize pages and menus the way users think, not the way the database is built (information architecture). Use the words your users use.
+**Make it easy for anyone.** Many adults only manage simple computer tasks, so design for someone who isn't technical, is on a phone, and won't read much.
 
-**Visual design basics**
-- **Hierarchy:** the most important thing on the screen is the biggest, boldest or highest. One primary button per screen.
-- **Alignment:** everything lines up to a grid; left-align text.
-- **Proximity:** related items sit close together; unrelated items have more space between them.
-- **Contrast:** important things stand out; everything else stays calm and neutral.
-- **White space:** empty space is not wasted — it makes the page easier to read and feel premium.
-- **Consistency:** the same thing always looks and behaves the same way everywhere.
+| Part | Do this |
+|------|---------|
+| **First screen** | Show what people came for (the menu, today's orders), not a welcome banner. Use the words your users say, not the names in the database |
+| **One main job** | Each screen has one main task and one main button. The button says what happens: "Book 10:30", "Pay ₱450", not "Submit" or "OK" |
+| **Steps** | Up to about 5 short fields: one page. Longer, or when one answer changes the next: one question or one small group per screen, with Back, and keep the answers. Show "Step 2 of 4" only if the number is true; it doesn't make a long form short |
+| **Choices** | Show them, so nobody has to remember or guess. Up to about 7: buttons or radio buttons, not a dropdown. Show only what can be chosen, such as free times. Fill in the usual answer |
+| **Numbers** | Write them the way people say them: "₱1,250", "45 min", "Tue 6 Jan, 2:30 PM", never `2026-01-06T14:30`. Add the unit, line numbers up on the right in tables, and show the total while people choose |
+| **Text** | A clear title, a label for each field, and one short hint only where people get stuck. If a screen needs a paragraph to explain it, change the screen |
+| **Before it counts** | Before an order, payment or delete, show a short summary with a way to change each part. Offer undo or cancel where possible |
+| **After** | Say what happened and what comes next: "Order 1042 is in. Pick it up today at 6:15 PM", plus how to change it |
+| **Errors** | Next to the field, in plain words, with how to fix it. Keep everything that was typed |
+| **Finding the way** | The same menu in the same place, the current page marked, and a way back. Status in words ("Ready"), not only a color |
 
-**Usability rules (Nielsen's 10 heuristics — the industry standard checklist)**
-1. Show what's happening (loading, saved, step 2 of 3).
-2. Use the user's words and real-world conventions, not technical terms.
-3. Let users undo, cancel and go back easily.
-4. Be consistent with your own app and with common patterns users already know.
-5. Prevent errors before they happen (disable invalid options, confirm deletes).
-6. Show options instead of making users remember them.
-7. Add shortcuts for frequent users without confusing new users.
-8. Keep screens minimal — remove anything not needed.
-9. Error messages: plain language, say what happened and how to fix it.
-10. Help should be easy to find and focused on tasks, but the design should need little explanation.
+**Make it look clear**
+- **Order:** the most important thing is the biggest or highest. Everything else stays calm and neutral.
+- **Spacing:** related items sit close together, groups have more space between them, everything lines up to one grid, text starts on the left.
+- **Sameness:** the same thing looks and works the same on every screen.
+
+For staff and daily users, add speed: enough rows on one screen, search, filters and shortcuts. If you can, watch one real person use it. For a full check, use Nielsen's 10 usability heuristics (see Sources).
 
 **Avoid AI slop (what makes a design look generated)**
-- Avoid: purple-blue gradients everywhere, glowing blobs, glass cards, three identical cards with emoji icons, everything centered, fake dashboards and stock 3D people.
-- Avoid copy like "Unlock", "Elevate", "Seamless", "Revolutionize", "Supercharge", "Next-level", and vague claims with no numbers.
-- Instead: specific headlines (who + result), real numbers, real screenshots and photos, varied layouts, one accent color, and copy that sounds like a person talking.
-- Study well-crafted sites: Stripe, Linear, Vercel, Notion, Basecamp, Cal.com.
+
+One of these can be a good choice. Several together, with no reason that fits the product, is slop.
+
+| Where | Looks generated | Do this instead |
+|-------|-----------------|-----------------|
+| Colors | Purple-blue gradients, gradient text, glowing blobs, glass cards; cream background with an orange-brown accent; near-black with one neon color | One accent color with a reason that fits the business; the rest neutral |
+| Layout | Everything centered; three identical cards with icons; the same rounded card and shadow around everything; a colored stripe on the side of each card | Size and spacing show what matters. Lists, tables and calendars for data; a card only for something that stands alone |
+| Text style | A small capital-letter label above every title; pill badges everywhere; numbers like 01, 02, 03 without a real order | A clear title. A label only when it adds information |
+| Icons | Emoji as icons, an icon next to every heading, mixed icon styles | One icon set, only where it helps people find something |
+| App screens | Four number cards on top that nobody asked for, a "Welcome back!" banner, charts with no question behind them, big empty spaces in a tool used all day | Today's work first, the main action easy to see, and enough rows on one screen |
+| Copy | "Unlock", "Elevate", "Seamless", "Revolutionize", "Supercharge", "Next-level"; vague claims; text that explains the interface | Short words the users say; specific headlines (who + result) |
+| Content | Fake reviews, logos, statistics and dashboards; stock 3D people | Real content, or a clearly marked gap for the owner to fill |
+| Details | Default browser date picker, buttons and alerts mixed with styled ones; text touching edges; items that don't line up; every item moves on hover | The same style for every control; one grid; movement only to explain a change |
+
+- **The swap test:** change the logo and name. If the page could belong to any other business, it's still generic.
+- Study well-crafted sites: Stripe, Linear, Vercel, Notion, Basecamp, Cal.com. Learn from their order and spacing; don't copy their look.
 
 **Testing designs**
 - Test with **5 users** per round: watch them try real tasks without helping them. Five users find most of the big problems; fix them, then test again with 5 new people.
@@ -299,6 +308,8 @@ The full testing guide is on the Testing page. Frontend-specific must-haves:
 | [NIST SP 800-63B](https://pages.nist.gov/800-63-4/sp800-63b/authenticators) — password rules | Rev. 4 (July 2025) | 15 chars password-only, 8 with MFA; no forced complexity |
 | [Core Web Vitals](https://web.dev/articles/defining-core-web-vitals-thresholds) — page speed | Current | Targets unchanged |
 | [Nielsen's 10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/) | Since 1994, still the standard | The checklist used by UX teams to review designs |
+| [GOV.UK Design System](https://design-system.service.gov.uk/patterns/) | Current | Tested patterns for everyone: one question per page, check answers, confirmation pages, dropdowns only as a last resort |
+| [Computer skills of adults (NN/g on OECD data)](https://www.nngroup.com/articles/computer-skill-levels/) | 2016 | Many adults only manage simple computer tasks |
 | [Testing with 5 users (NN/g)](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) | Still the guideline | Many small tests beat one big test |
 | [Trusted Types](https://caniuse.com/trusted-types) | Baseline early 2026 | Now supported in Chrome, Edge, Firefox 148+, Safari 26+ |
 

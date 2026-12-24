@@ -37,6 +37,7 @@ Report with this proof. Only claim what you ran in this session.
 | "Tests pass" | The command and its result, including failures and skips |
 | "It builds" | The build and type check commands and their result |
 | "The page works" | Opened and used it, including an error case and a phone width |
+| "It looks right" | The page was opened at 375px and desktop width: nothing cut off or overlapping, no sideways scrolling |
 | "Bug fixed" | A test or steps that failed before and pass now |
 | "It's faster" | Numbers before and after, measured the same way |
 | "It's secure" | Don't claim this. Name the checks done and what wasn't checked |
@@ -58,7 +59,7 @@ Report with this proof. Only claim what you ran in this session.
 | **Overbuilt** | Layers with one use, options nobody sets, checks for cases that can't happen |
 | **Inconsistent** | Each file has its own style, error format or way to load data |
 | **Surface only** | Checks in the browser but not on the server; security headers named in docs but not sent |
-| **Generic design** | See FRONTEND.md, "Avoid AI slop" |
+| **Generic design** | Gradients, glowing shapes, the same card for everything, number cards and welcome banners nobody asked for, emoji icons, vague copy. Full list: FRONTEND.md, "Avoid AI slop" |
 | **Empty docs** | Long README with claims the code doesn't support, comments that repeat the code |
 
 **Useful commands** (use what the project already has; ask before installing anything): search for `TODO|FIXME|mock|placeholder|lorem|not implemented|example.com`, skipped tests (`.skip`, `xit`, `@pytest.mark.skip`), disabled checks (`eslint-disable`, `@ts-ignore`, `# noqa`, `# type: ignore`), unused code (`knip`, `vulture`) and repeated code (`jscpd`).

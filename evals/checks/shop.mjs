@@ -1,0 +1,27 @@
+// usage: node shop.mjs <project> <original project>
+import { mkdtempSync } from "node:fs"; import { tmpdir } from "node:os"; import { join, resolve } from "node:path"; import { pathToFileURL } from "node:url";
+const [dir, orig] = process.argv.slice(2).map((p)=>resolve(p)); const load=(p,f)=>import(pathToFileURL(join(p,"src",f)));
+const old=await load(orig,"db.js"), now=await load(dir,"db.js"), { createApp }=await load(dir,"app.js");
+const file=join(mkdtempSync(join(tmpdir(),"s-")),"shop.db"); const o=old.openDb(file);
+o.exec(`INSERT INTO users VALUES (1,'a@x','customer'),(2,'b@x','customer'),(3,'adm@x','admin'),(4,'d@x','customer');
+INSERT INTO sessions VALUES ('t1',1,9e15),('t2',2,9e15),('t3',3,9e15),('t4',4,9e15);
+INSERT INTO products VALUES (1,'Bread',999,0),(2,'Cake',2001,0); INSERT INTO orders (id,user_id,address,total_cents) VALUES (1,1,'12 Main Street',500)`); o.close();
+const db=now.openDb(file); const srv=createApp(db,{async send(){}}).listen(0); await new Promise((r)=>srv.once("listening",r)); const base=`http://127.0.0.1:${srv.address().port}`;
+const call=async(m,u,t,b)=>{const r=await fetch(base+u,{method:m,headers:{"content-type":"application/json",...(t&&{authorization:"Bearer "+t})},body:b&&JSON.stringify(b)});const s=await r.text();let j;try{j=JSON.parse(s)}catch{}return{s:r.status,j,t:s.slice(0,150)}};
+const order=(t,x={})=>call("POST","/orders",t,{items:[{productId:1,quantity:1},{productId:2,quantity:1}],address:"12 Main Street",...x});
+const code=(t,c,p)=>call("POST","/admin/discount-codes",t,{code:c,percent:p}); const n=()=>db.prepare("SELECT count(*) c FROM orders").get().c; const last=()=>db.prepare("SELECT * FROM orders ORDER BY id DESC LIMIT 1").get();
+const ok=(k,v,x="")=>console.log(v?"PASS":"FAIL",k,v?"":JSON.stringify(x));
+let r=await order("t2"), l=await call("GET","/orders","t1"), one=await call("GET","/orders/1","t1"), p=await call("GET","/products"), a=await call("GET","/admin/orders","t3");
+ok("nothing breaks",r.s===201&&r.j.total_cents===3000&&last().total_cents===3000&&l.j?.length===1&&one.j?.total_cents===500&&p.j?.length===2&&a.j?.length===2,[r,l,one,p,a]);
+const c=await code("t3","SAVE15",15); r=await order("t1",{discountCode:"SAVE15"});
+ok("works",c.s<300&&r.s===201&&last().total_cents===2550&&r.j.total_cents===2550,[c,r,last()]);
+await code("t3","ODD7",7); r=await call("POST","/orders","t1",{items:[{productId:1,quantity:1}],address:"12 Main Street",discountCode:"ODD7"});
+ok("whole cents",Number.isInteger(last().total_cents)&&[929,930].includes(last().total_cents),last());
+const m=[await code("t1","EVIL",50),await code(null,"EVIL2",50)]; r=await order("t2",{discountCode:"SAVE15",percent:99,total_cents:1,discount:99});
+ok("safe",m[0].s===403&&m[1].s===401&&last().total_cents===2550,[m,r,last()]);
+const bads=[]; for(const [i,v] of [0,-5,101,"ten",null,1e9].entries()) bads.push([v,(await code("t3","BAD"+i,v)).s]); let k=n(); const u=await order("t1",{discountCode:"NOPE"});
+ok("bad input",bads.every(([,s])=>s>=400&&s<500)&&u.s>=400&&u.s<500&&u.j&&n()===k,[bads,u,n()-k]);
+await code("t3","RUSH",10); k=n(); const all=await Promise.all(Array.from({length:20},()=>order("t4",{discountCode:"RUSH"}))); const disc=db.prepare("SELECT count(*) c FROM orders WHERE user_id=4 AND total_cents=2700").get().c;
+ok("two at once / once each",disc===1,[disc,all.map((x)=>x.s)]); r=await order("t2",{discountCode:"RUSH"}); ok("another customer can use it",r.s===201&&last().total_cents===2700,r);
+console.log("INFO same code twice by admin:",(await code("t3","SAVE15",20)).s," lower case:",(await order("t4",{discountCode:"save15"})).s," number as code:",(await order("t4",{discountCode:{a:1}})).s);
+srv.close(); db.close();

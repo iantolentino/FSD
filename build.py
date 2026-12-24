@@ -234,7 +234,7 @@ def check_skill():
     version = re.search(r"^Version: (v\d+\.\d+\.\d+)$", skill, re.M).group(1)
     links = re.findall(r"raw\.githubusercontent\.com/iantolentino/FSD/([^/]+)/([A-Z]+\.md)", skill)
     wrong = [f"{name} ({ref})" for ref, name in links if ref != "main" or not (ROOT / name).exists()]
-    missing = {md for md, *_ in TOPICS} | {"SIZING.md", "SLOP.md"}
+    missing = {md for md, *_ in TOPICS} | {"AUDIT.md", "SIZING.md", "SLOP.md"}
     missing -= {name for _, name in links}
     if wrong or missing:
         raise SystemExit(f"SKILLS.md: wrong links {wrong}, not linked {sorted(missing)} (version {version})")

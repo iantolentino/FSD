@@ -1,7 +1,7 @@
 # Project sizing
 
 How the FSD skill decides what a project needs **now**, what it needs **next**, and what it should **not** build yet.
-Used by `audit`, `review` and `plan`. The stages are FSD's own working model, not an official standard.
+Used by `audit` and `review`, and when building something new. The stages are FSD's own working model, not an official standard.
 
 **Contents:** 1. Find the stage · 2. Find the risk level · 3. What each stage needs · 4. How to label missing parts · 5. Signs of overbuilding
 
@@ -20,7 +20,7 @@ Pick the stage from **how the project is used**, not from how much code it has.
 | **Enterprise** | Companies with contracts, security reviews or regulators | Organizations/tenants, SSO, SLA, audit log, compliance documents |
 
 **Rules**
-- **Decide from the project itself** and show the evidence; don't ask first (see SKILLS.md, "Project profile"). Code can't show the number of users, contracts or plans, so the user can correct the guess.
+- **Decide from the project itself** and show the evidence; don't ask first (see AUDIT.md, "Project profile"). Code can't show the number of users, contracts or plans, so the user can correct the guess.
 - One signal isn't enough to move up a stage; look for at least two. Daily use by a small team alone is still an **MVP**.
 - If signals disagree, choose the lower stage for features and name what points higher. Example: a booking app run by one person for a few local clinics is an **MVP**, even with paying customers; it becomes Growth when more developers join or an outage costs real money.
 - A **small tool** isn't a step towards the other stages. Judge only what it promises.

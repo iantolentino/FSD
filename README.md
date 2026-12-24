@@ -41,7 +41,7 @@ The skill is [SKILLS.md](SKILLS.md). It fits its advice to the size of the proje
 
 Every topic file has the same five parts, which the AI uses in this order:
 1. **What it covers**
-2. **Build order** (used for planning)
+2. **Build order** (used when building something new)
 3. **Best practices** (used while building)
 4. **Security checks** (used before calling work done)
 5. **Review questions**
@@ -60,17 +60,18 @@ The AI saves it where it keeps skills or project instructions. For example, Clau
 
 The AI reads the topic files from GitHub only when a task needs them. It always gets the latest topic files. To update the skill's own instructions and commands, send the same message again.
 
-**Use it:** type `/fsd` in Claude Code, or just say the commands below, such as `audit`, `audit security`, `plan login page` or `review`. The AI also uses the skill on its own for full stack work.
+**Use it:** type `/fsd` in Claude Code, or just say the commands below, such as `audit`, `audit security` or `review`. The AI also uses the skill on its own when it builds something.
 
 ---
 
 ## Commands
 
-Type these to the AI as plain messages, or after `/fsd`. Only `fix` changes your code.
+Type these to the AI as plain messages, or after `/fsd`. Of these, only `fix` changes your code.
+
+**Building needs no command.** Say what you want, such as "make me a booking app". The AI follows the standards, adds the parts AI often leaves out, and ends with a report of what is done, partly done and not done.
 
 | When | Command | What you get |
 |------|---------|--------------|
-| Before building | `plan <feature>` | The steps, each with its "Done when", before any code |
 | After changing code | `review` | Your current changes and what they affect: correct, secure, saves safely, usable, ready to grow, simple. Ends with what wasn't checked |
 | Any time | `audit` | The project's size, findings by severity, missing parts, overbuilt parts and AI slop |
 | After an audit or review | `fix <numbers>` | Only the findings you picked, fixed and checked again, with proof. Example: `fix 1, 3` |
@@ -113,7 +114,30 @@ It can miss problems, and it can't see your hosting dashboards or contracts. It 
 
 ---
 
-## Tested on 20 systems
+## Tests of v2.1.0
+
+On 12/24/2026, v2.1.0 was compared with v2.0.0. The AI model was Claude Haiku 5.5, a smaller one than in the older tests below. The pass rules were written first.
+
+| Test | v2.0.0 | v2.1.0 |
+|---|---|---|
+| Build a restaurant ordering app: 12 parts AI often leaves out, 24 points | 16.3 (3 apps) | **20.6** (5 apps) |
+| Same apps: easy to use, 8 points | 6.7 | **7.8** |
+| `audit` on 5 samples: planted problems found | **28 of 28** | 26 of 28 |
+| `review` on one change with 6 planted mistakes | 6 of 6 (1 run) | 6 of 6 (2 runs) |
+| Tokens: build / audit / review | 210,000 / 170,000 / 115,000 | 250,000 / 158,000 / 203,000 |
+
+All 8 apps worked and were safe in the basic checks. No safe code was reported as a problem.
+
+**What isn't good yet**
+
+- **v2.1.0 didn't pass all of its own release rules.** It missed 2 planted problems in the first audits, and the build reports of the first 3 apps said "Done" 2 times when it wasn't (the limit was 1). A table was added to the audit after that. It then found both problems, but one was rated lower than the answer key says.
+- **`fix` wasn't a clear pass** in 2 runs. The problems it called fixed were really gone, and no database was changed. But it left duplicate orders unfixed to ask about a database change first, and in another project it edited the database setup file before asking.
+- One `review` was too long and didn't follow its own report layout.
+- None of the 8 apps had a privacy notice, and only 1 had automatic backups.
+- Two of the five v2.1.0 apps were built with one extra rule that was tested and then removed.
+- These are few runs, made and scored by FSD's author with AI help.
+
+## Tests of v2.0.0 on 20 systems
 
 On 12/22/2026, `audit` ran once on each of 20 sample systems, four per size. The AI model was Claude Opus 5.6. The test agents weren't told that problems were planted.
 
@@ -149,7 +173,7 @@ Each command ran on several of the same samples. The pass rules were written fir
 | Command | Runs | Passed | How it was checked |
 |---|---|---|---|
 | `fix` | 33 | 33 | Every change was compared with the picked numbers. Most picked problems were attacked again on the old and the new code; the rest were checked by reading or running the result |
-| `plan` | 3 | 3 | Fits the project's size, covers the risks, writes no code |
+| `plan` (removed in v2.1.0) | 3 | 3 | Fits the project's size, covers the risks, writes no code |
 | `audit <topic>` | 3 | 3 | Security, testing and enterprise: known problems found, no rows about other topics |
 | `audit slop` | 3 | 3 | Fake and overbuilt parts found, nothing invented on the clean sample |
 | `audit launch` | 3 | 3 | No-go for two unsafe projects, Go for the safe one |
@@ -159,9 +183,9 @@ Each command ran on several of the same samples. The pass rules were written fir
 - The skill's author, with AI help, also made the samples and scored the reports. Nobody independent has checked them.
 - "Size" means how a system is used. All 20 have little code, so this says nothing about huge codebases.
 - The reports list 238 findings in total. Only the 61 planted ones were checked one by one; the others may include mistakes. None of the safe code marked as a trap was reported as a problem.
-- It wasn't compared with the same AI without the skill. On one sample (`stockroom`), the older version of FSD found the same planted problems.
+- **The same AI without the skill does almost as well on samples this small.** On 12/24/2026, three audits and three small features were each done once with FSD and once without. FSD got 64 of 65 points and the plain AI 59. Both found every planted problem, and all six features worked and were safe. FSD rated severity closer to the answer key and was better at saying what it hadn't checked, but used about 47% more tokens. That's too small a difference, from too few runs, to call it a clear win.
 - One "clean" sample, `slugline`, turned out to have a real bug that the audit found.
-- `review` was tested on one sample only.
+- `review` was tested on one sample only, also for v2.1.0.
 - `fix` failed its very first test by changing something that wasn't picked. Its rules were made stricter before the 33 runs above. All 33 passing is strong evidence for small projects like these, but it can't rule out an occasional failure.
 - The 33 `fix` runs used the sample systems. FSD was also used on one real inventory system: 12 findings, including a stock bug, and the five safety items were reported fixed with all 245 of the project's tests passing. FSD's author hasn't checked that code separately.
 - Two rules were added after these runs: check version support, and never push a bigger system. They were tested on two samples: `choir`, a plain PHP site on PHP 7.4, and `moodboard` again. The other 19 weren't rerun.
@@ -179,7 +203,8 @@ The same standards are a study book you can read in the browser.
 
 | File | What it is |
 |------|------------|
-| `SKILLS.md` | The skill: how the AI uses the standards, and the commands |
+| `SKILLS.md` | The skill: how the AI uses the standards when it builds, and the commands |
+| `AUDIT.md` | How `audit`, `review` and `fix` work. The AI reads it for those commands |
 | `SIZING.md` | Project stages, risk levels and what each stage needs |
 | `SLOP.md` | Anti-slop rules for building and checking |
 | Topic `.md` files | The standards. Edit these |
@@ -205,4 +230,4 @@ python build.py
 2. In `SKILLS.md`, change the `Version:` line, then run `python build.py`. It stops if a link is wrong.
 3. Commit and push to `main`.
 
-**Topic changes reach the website and everyone who uses the skill as soon as you push**, so check them first. Changes to `SKILLS.md` reach users when they send the install message again.
+**Topic changes reach the website and everyone who uses the skill as soon as you push**, so check them first. `AUDIT.md`, `SIZING.md` and `SLOP.md` work the same way. Changes to `SKILLS.md` reach users when they send the install message again.
